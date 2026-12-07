@@ -53,7 +53,7 @@ export default function FundCard({ fund }) {
           ? ` · ${String(fund.name).split(' - ')[0]}`
           : ''}
         {attr && attr.tone === 'fund' && isNum(sel)
-          ? ` · ${sel < 0 ? 'behind' : 'ahead of'} similar funds by ${pp(Math.abs(sel))}`
+          ? ` · ${sel < 0 ? 'behind' : 'ahead of'} similar funds by ${pp(Math.abs(sel)).replace('+', '')} this week`
           : ''}
       </p>
       <ol className="fund-sentences">
