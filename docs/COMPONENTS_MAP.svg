@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1316" viewBox="0 0 2000 1316" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
-<title>Components Map: Meera's Mutual Fund Tracker</title>
+<title>Components Map: Mutual Feeling</title>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4d4d48"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d7261e"/></marker></defs>
 <rect x="0" y="0" width="2000" height="1316" fill="#fafaf7"/>
-<text x="32.0" y="44.0" font-size="26" font-weight="bold" fill="#111111" text-anchor="start">Components Map: Meera&#x27;s Mutual Fund Tracker</text>
+<text x="32.0" y="44.0" font-size="26" font-weight="bold" fill="#111111" text-anchor="start">Components Map: Mutual Feeling</text>
 <text x="32.0" y="70.0" font-size="14" font-weight="normal" fill="#4d4d48" text-anchor="start">The job: every Saturday, in under two minutes, Meera knows whether each of her five funds is doing its job and whether she needs to act.</text>
 <text x="32.0" y="90.0" font-size="14" font-weight="normal" fill="#4d4d48" text-anchor="start">Her real question: &quot;Is my fund bad, or is the market bad?&quot;  Every number is computed by rules; the AI only turns those numbers into plain sentences.</text>
 <rect x="24.0" y="108.0" width="1952.0" height="112.0" rx="4" fill="#f1f1ec" stroke="#cfcfc8" stroke-width="1.0"/>
@@ -104,16 +104,21 @@
 <text x="1410.0" y="379.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
 <text x="1422.0" y="379.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Cannot change a number or the label;</text>
 <text x="1422.0" y="396.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">hedges headlines</text>
+<text x="1410.0" y="412.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1422.0" y="412.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Without a Gemini key the checked</text>
+<text x="1422.0" y="429.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">template writes the report</text>
 <line x1="1673.0" y1="388.0" x2="1700.0" y2="388.0" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
 <rect x="1704.0" y="306.0" width="272.0" height="164.0" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
 <text x="1716.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
-<text x="1728.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Telegram note: label first, what</text>
-<text x="1728.0" y="346.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">changed, 3 sentences per fund, not-</text>
-<text x="1728.0" y="363.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">advice line</text>
+<text x="1728.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Report and history pages: label</text>
+<text x="1728.0" y="346.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">first, what changed, 3 sentences per</text>
+<text x="1728.0" y="363.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">fund, not-advice line</text>
 <text x="1716.0" y="379.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
-<text x="1728.0" y="379.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Report and history pages</text>
-<text x="1716.0" y="396.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
-<text x="1728.0" y="396.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Saved for next week&#x27;s comparison</text>
+<text x="1728.0" y="379.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Saved in Supabase for next week&#x27;s</text>
+<text x="1728.0" y="396.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">comparison</text>
+<text x="1716.0" y="412.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1728.0" y="412.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Optional Telegram note (needs a bot</text>
+<text x="1728.0" y="429.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">token)</text>
 <line x1="1394.0" y1="414.0" x2="1367.0" y2="414.0" stroke="#d7261e" stroke-width="1.8" marker-end="url(#ahr)"/>
 <text x="1381.0" y="432.0" font-size="11" font-weight="normal" fill="#d7261e" text-anchor="middle" font-style="italic">check</text>
 <rect x="24.0" y="484.0" width="136.0" height="114.5" rx="4" fill="#33332f" stroke="#111111" stroke-width="1.0"/>
@@ -204,12 +209,15 @@
 <text x="1728.0" y="636.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Fund saved or removed; history kept</text>
 <text x="1716.0" y="653.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
 <text x="1728.0" y="653.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Next Saturday&#x27;s report includes it</text>
+<text x="1716.0" y="669.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1728.0" y="669.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Every change listed in the public</text>
+<text x="1728.0" y="686.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">edit log</text>
 <rect x="24.0" y="754.5" width="1952.0" height="64.0" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.0"/>
 <text x="40.0" y="776.5" font-size="13" font-weight="bold" fill="#111111" text-anchor="start">TOOLS</text>
 <text x="92.0" y="776.5" font-size="12.5" font-weight="normal" fill="#4d4d48" text-anchor="start" font-style="italic">chosen last, once the six components were settled</text>
 <text x="40.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Vercel Cron + Next.js 16 on Vercel</text>
 <text x="40.0" y="811.5" font-size="11" font-weight="normal" fill="#1d4ed8" text-anchor="start" font-family="'SFMono-Regular', Menlo, Consolas, monospace">vercel.json</text>
-<text x="280.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Neon Postgres</text>
+<text x="280.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Supabase Postgres</text>
 <text x="280.0" y="811.5" font-size="11" font-weight="normal" fill="#1d4ed8" text-anchor="start" font-family="'SFMono-Regular', Menlo, Consolas, monospace">db/schema.sql</text>
 <text x="520.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">mfapi.in</text>
 <text x="520.0" y="811.5" font-size="11" font-weight="normal" fill="#1d4ed8" text-anchor="start" font-family="'SFMono-Regular', Menlo, Consolas, monospace">lib/sources/mfapi.ts</text>
@@ -221,7 +229,7 @@
 <text x="1240.0" y="811.5" font-size="11" font-weight="normal" fill="#1d4ed8" text-anchor="start" font-family="'SFMono-Regular', Menlo, Consolas, monospace">lib/sources/news.ts</text>
 <text x="1480.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Gemini Flash</text>
 <text x="1480.0" y="811.5" font-size="11" font-weight="normal" fill="#1d4ed8" text-anchor="start" font-family="'SFMono-Regular', Menlo, Consolas, monospace">lib/gemini.ts</text>
-<text x="1720.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Telegram Bot API</text>
+<text x="1720.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Telegram (optional)</text>
 <text x="1720.0" y="811.5" font-size="11" font-weight="normal" fill="#1d4ed8" text-anchor="start" font-family="'SFMono-Regular', Menlo, Consolas, monospace">lib/telegram.ts</text>
 <rect x="24.0" y="836.5" width="640.0" height="174.0" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
 <text x="40.0" y="862.5" font-size="14" font-weight="bold" fill="#111111" text-anchor="start">WHAT THE SYSTEM DOES</text>
@@ -281,7 +289,7 @@
 <text x="40.0" y="1242.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
 <text x="52.0" y="1242.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Keyword watcher instead of AI: literal, checkable matches on public sources; low confidence and unconfirmed by design.</text>
 <text x="1008.0" y="1224.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
-<text x="1020.0" y="1224.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Telegram: the channel Meera already uses, free and open to bots. Neon: serverless Postgres with throwaway test copies.</text>
+<text x="1020.0" y="1224.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Supabase Postgres: one managed database, row-level security on every table, no public keys in the browser. Telegram is optional.</text>
 <text x="40.0" y="1264.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
 <text x="52.0" y="1264.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Label replay over 64 past Saturdays: measures whether the watch flag carried information before anyone relies on it.</text>
 <text x="1008.0" y="1246.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>

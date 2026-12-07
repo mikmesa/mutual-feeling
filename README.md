@@ -6,6 +6,13 @@ rule-based answer. Built on the original `meera-mf-tracker` engine. Product, arc
 security, test, deployment and limitation docs are in [docs/](docs/) (start with
 [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
+**Live:** https://mutual-feeling.vercel.app · **Code:** https://github.com/mikmesa/mutual-feeling ·
+**Components Map:** [docs/COMPONENTS_MAP.md](docs/COMPONENTS_MAP.md) · **Walkthrough:** [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) ·
+**Migrations:** `npm run db:migrate` applies [db/schema.sql](db/schema.sql); production changes are logged in [db/migrations/](db/migrations/).
+
+**Status in production:** real NAVs, returns, benchmarks, category medians and the rule-based label are live and stored in
+Supabase. Gemini is integrated but no key is set in production yet, so reports currently use the checked template.
+
 **What changed from the original:** Supabase Postgres (schema `mf`) instead of Neon, an optional owner passcode (off
 in production, so the site is public), an "Inconclusive" answer when data is missing or stale, 3m/6m/1y returns and 3y CAGR,
 version stamps on reports, and fund reactivation. The rest of this README describes the original engine and

@@ -56,7 +56,7 @@ def bullets(x, y, w, items, size=12.5, gap=16.5, fill='#33332f'):
 
 
 out.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="__H__" viewBox="0 0 {W} __H__" font-family="{FONT}">')
-out.append("<title>Components Map: Meera's Mutual Fund Tracker</title>")
+out.append("<title>Components Map: Mutual Feeling</title>")
 out.append('<defs>'
            f'<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{MUTED}"/></marker>'
            f'<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{RED}"/></marker>'
@@ -64,7 +64,7 @@ out.append('<defs>'
 out.append(f'<rect x="0" y="0" width="{W}" height="__H__" fill="{BG}"/>')
 
 # ---------------------------------------------------------------- header
-text(32, 44, "Components Map: Meera's Mutual Fund Tracker", size=26, weight='bold')
+text(32, 44, "Components Map: Mutual Feeling", size=26, weight='bold')
 text(32, 70, "The job: every Saturday, in under two minutes, Meera knows whether each of her five funds is doing its job and whether she needs to act.", size=14, fill=MUTED)
 text(32, 90, 'Her real question: "Is my fund bad, or is the market bad?"  Every number is computed by rules; the AI only turns those numbers into plain sentences.', size=14, fill=MUTED)
 
@@ -107,8 +107,8 @@ flows = [
         ['Price (NAV) history of her 5 funds', 'Up to 40 similar funds per category (AMFI)', 'Index moves: Nifty 50, Midcap 150, Smallcap', 'This week\'s market headlines'],
         ['Benchmark for each fund, with any stand-in named', 'Noise band and the watch rule (behind peers 3 of 4 weeks)', 'Last 4 to 12 weeks and last Saturday\'s report', 'Her SIP amounts, rules and check-back dates'],
         ['Week, month, year-to-date returns', 'Split each move: market, segment, this fund', 'Watch list and one of three labels', 'What changed since last Saturday', 'Check every AI number; else a fixed template'],
-        ['Gemini Flash rewrites the computed facts as 3 plain sentences per fund and the reason in plain words', 'Cannot change a number or the label; hedges headlines'],
-        ['Telegram note: label first, what changed, 3 sentences per fund, not-advice line', 'Report and history pages', 'Saved for next week\'s comparison'],
+        ['Gemini Flash rewrites the computed facts as 3 plain sentences per fund and the reason in plain words', 'Cannot change a number or the label; hedges headlines', 'Without a Gemini key the checked template writes the report'],
+        ['Report and history pages: label first, what changed, 3 sentences per fund, not-advice line', 'Saved in Supabase for next week\'s comparison', 'Optional Telegram note (needs a bot token)'],
     ]),
     ('B', 'Daily check', 'Prices and blind spots', [
         ['Vercel Cron, daily 01:00 IST, after AMFI publishes'],
@@ -124,7 +124,7 @@ flows = [
         ['Growth options only; IDCW refused', 'Benchmark map and category rules'],
         ['Check the code live on mfapi.in', 'Show name, category, price and benchmark before saving'],
         ['No AI: the check is exact'],
-        ['Fund saved or removed; history kept', 'Next Saturday\'s report includes it'],
+        ['Fund saved or removed; history kept', 'Next Saturday\'s report includes it', 'Every change listed in the public edit log'],
     ]),
 ]
 y = HY + 62
@@ -164,13 +164,13 @@ text(40, TY + 22, 'TOOLS', size=13, weight='bold')
 text(92, TY + 22, 'chosen last, once the six components were settled', size=12.5, fill=MUTED, italic=True)
 tools = [
     ('Vercel Cron + Next.js 16 on Vercel', 'vercel.json'),
-    ('Neon Postgres', 'db/schema.sql'),
+    ('Supabase Postgres', 'db/schema.sql'),
     ('mfapi.in', 'lib/sources/mfapi.ts'),
     ('AMFI NAVAll', 'lib/sources/amfi.ts'),
     ('Yahoo chart API', 'lib/sources/indices.ts'),
     ('finlight, GNews, Google News RSS', 'lib/sources/news.ts'),
     ('Gemini Flash', 'lib/gemini.ts'),
-    ('Telegram Bot API', 'lib/telegram.ts'),
+    ('Telegram (optional)', 'lib/telegram.ts'),
 ]
 tw = (W - 48 - 32) / len(tools)
 for i, (t, f) in enumerate(tools):
@@ -234,7 +234,7 @@ why = [
     'Gemini Flash only rephrases (exam rule); the number checker and the template mean a report always ships and nothing is invented.',
     '"What changed" first: most Saturdays nothing changes, so a quiet week reads in seconds instead of 15 sentences.',
     'Keyword watcher instead of AI: literal, checkable matches on public sources; low confidence and unconfirmed by design.',
-    'Telegram: the channel Meera already uses, free and open to bots. Neon: serverless Postgres with throwaway test copies.',
+    'Supabase Postgres: one managed database, row-level security on every table, no public keys in the browser. Telegram is optional.',
     'Label replay over 64 past Saturdays: measures whether the watch flag carried information before anyone relies on it.',
     'Three flows, one map: the report, the daily check and her own edits are separate triggers, so each can fail without stopping the others.',
 ]
