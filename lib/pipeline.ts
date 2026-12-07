@@ -755,15 +755,25 @@ export async function runWeekly({
         s.scheme_code,
         THRESHOLDS.persistence.window,
       );
+    // QA-03: a fund whose data could not be fetched stays in the assessment with no snapshot, so it is
+    // reported as a data gap instead of silently dropping out of a reassuring answer.
+    const failed = funds.filter((r) => errors.some((e) => e.code === r.scheme_code));
     const assessment = assess({
-      funds: facts.map((f) => ({
-        code: Number(f.schemeCode),
-        name: f.name,
-        kind: f.fund.kind,
-        canonicalCategory: f.fund.canonicalCategory,
-        monthlySip: f.monthlySip,
-        snapshot: snapshots.find((s) => s.scheme_code === Number(f.schemeCode)),
-      })),
+      funds: [
+        ...facts.map((f) => ({
+          code: Number(f.schemeCode),
+          name: f.name,
+          kind: f.fund.kind,
+          canonicalCategory: f.fund.canonicalCategory,
+          monthlySip: f.monthlySip,
+          snapshot: snapshots.find((s) => s.scheme_code === Number(f.schemeCode)),
+        })),
+        ...failed.map((r) => ({
+          code: r.scheme_code,
+          name: r.name || `Scheme ${r.scheme_code}`,
+          monthlySip: r.monthly_sip ?? null,
+        })),
+      ],
       history,
     });
 

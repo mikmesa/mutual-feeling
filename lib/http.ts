@@ -24,43 +24,85 @@ export interface FetchOptions extends HttpRequestInit {
 
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
-export async function fetchWithRetry(url: string, opts: FetchOptions = {}): Promise<HttpResponse> {
+/** Longest wait honoured from a Retry-After header; a longer ask is treated as "give up this run". */
+const MAX_RETRY_AFTER_MS = 5000;
+const noop = (): void => undefined;
+
+function retryAfterMs(res: HttpResponse): number | null {
+  const h = res.headers?.get('retry-after');
+  if (!h) return null;
+  const secs = Number(h);
+  return Number.isFinite(secs) && secs >= 0 ? secs * 1000 : null;
+}
+
+/**
+ * One request with a timeout that covers the body as well as the headers, retried on 408/429/5xx,
+ * network errors, timeouts and unreadable bodies. Backoff doubles each attempt (400 ms, 800 ms, ...) and
+ * honours Retry-After up to 5 s. The loop is bounded by `retries`, so it can never spin forever.
+ */
+async function attempt<T>(
+  url: string,
+  opts: FetchOptions,
+  read: (res: HttpResponse) => Promise<T>,
+): Promise<T> {
   const { fetchImpl = globalThis.fetch, retries = 2, timeoutMs = 20000, backoffMs = 400, ...init } = opts;
+  const where = url.split('?')[0] ?? url;
   let lastErr: unknown;
-  for (let attempt = 0; attempt <= retries; attempt++) {
+  for (let i = 0; i <= retries; i++) {
     const ctrl = new AbortController();
+    let onTimeout: (e: Error) => void = noop;
+    // Rejects when the timer fires, so a fetch implementation that ignores the abort signal while the
+    // body streams still cannot hang the job.
+    const expired = new Promise<never>((_, reject) => {
+      onTimeout = reject;
+    });
+    expired.catch(noop);
     const timer = setTimeout(() => {
+      const e = new Error('aborted');
+      e.name = 'AbortError';
+      onTimeout(e);
       ctrl.abort();
     }, timeoutMs);
+    let wait = backoffMs * 2 ** i;
     try {
-      const res = await fetchImpl(url, { ...init, signal: ctrl.signal });
-      if (res.ok) return res;
-      const err = new HttpError(`HTTP ${res.status} for ${url.split('?')[0] ?? url}`, res.status);
+      const res = await Promise.race([fetchImpl(url, { ...init, signal: ctrl.signal }), expired]);
+      if (res.ok) return await Promise.race([read(res), expired]);
+      const err = new HttpError(`HTTP ${res.status} for ${where}`, res.status);
       if (!RETRY_STATUS.has(res.status)) throw err;
+      const ra = retryAfterMs(res);
+      if (ra != null && ra > MAX_RETRY_AFTER_MS) {
+        clearTimeout(timer);
+        throw Object.assign(err, { giveUp: true });
+      }
+      if (ra != null) wait = Math.max(wait, ra);
       lastErr = err;
     } catch (e) {
-      if (e instanceof HttpError && !RETRY_STATUS.has(e.status)) throw e;
+      if (e instanceof HttpError && (!RETRY_STATUS.has(e.status) || 'giveUp' in e)) throw e;
       lastErr =
         e instanceof Error && e.name === 'AbortError'
-          ? new Error(`timeout for ${url.split('?')[0] ?? url}`)
-          : e;
+          ? new Error(`timeout for ${where}`)
+          : e instanceof SyntaxError
+            ? new Error(`unreadable response from ${where}`)
+            : e;
     } finally {
       clearTimeout(timer);
     }
-    if (attempt < retries && backoffMs > 0) await sleep(backoffMs * (attempt + 1));
+    if (i < retries && backoffMs > 0) await sleep(wait);
   }
   throw lastErr;
 }
 
-/** GET (or POST) and parse JSON. The result is `unknown`: callers validate it before use. */
-export async function fetchJson(url: string, opts?: FetchOptions): Promise<unknown> {
-  const res = await fetchWithRetry(url, opts);
-  return res.json();
+export async function fetchWithRetry(url: string, opts: FetchOptions = {}): Promise<HttpResponse> {
+  return attempt(url, opts, async (res) => res);
 }
 
-export async function fetchText(url: string, opts?: FetchOptions): Promise<string> {
-  const res = await fetchWithRetry(url, opts);
-  return res.text();
+/** GET (or POST) and parse JSON. The result is `unknown`: callers validate it before use. */
+export async function fetchJson(url: string, opts: FetchOptions = {}): Promise<unknown> {
+  return attempt(url, opts, async (res): Promise<unknown> => res.json());
+}
+
+export async function fetchText(url: string, opts: FetchOptions = {}): Promise<string> {
+  return attempt(url, opts, async (res) => res.text());
 }
 
 /** Run `fn` over `items` with at most `limit` in flight. Results keep input order. */

@@ -31,6 +31,7 @@ export interface Env {
 export interface HttpResponse {
   readonly ok: boolean;
   readonly status: number;
+  readonly headers?: { get(name: string): string | null };
   json(): Promise<unknown>;
   text(): Promise<string>;
 }
@@ -329,7 +330,11 @@ export interface AssessSnapshot {
   selection?: number | null;
   wow?: number | null;
   bm_wow?: number | null;
+  /** Benchmark staleness in days (as stored on weekly_snapshots.lag_days). */
   lag_days?: number | null;
+  /** The fund's own NAV date and the report's week ending; their gap is the fund's staleness. */
+  as_of?: string | null;
+  week_ending?: string;
 }
 
 export interface AssessFund {
@@ -734,7 +739,7 @@ export interface RunInput {
 
 export interface PeerReturnsRow {
   scheme_code: number;
-  as_of?: string;
+  as_of?: string | null;
   wow: number | null;
   mom: number | null;
   ytd: number | null;

@@ -4,7 +4,7 @@ import { json, fail, errorText } from '../../../_server/http';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 // Vercel Cron, 19:30 UTC daily (about 01:00 IST, after AMFI publishes): fetch each fund's latest NAV.
 async function handle(request) {

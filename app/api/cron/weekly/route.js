@@ -4,7 +4,7 @@ import { json, fail, errorText } from '../../../_server/http';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 // Vercel Cron, 02:30 UTC Saturday (08:00 IST): weekly snapshots, the Saturday report and the Telegram message.
 async function handle(request) {

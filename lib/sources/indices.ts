@@ -47,7 +47,7 @@ export function parseYahoo(json: unknown): NavPoint[] {
   const byDate = new Map<string, number>();
   r.timestamp.forEach((t, i) => {
     const c = closes[i];
-    if (typeof c !== 'number' || !Number.isFinite(c)) return;
+    if (typeof c !== 'number' || !Number.isFinite(c) || c <= 0) return; // QA-05: a 0 close is not a price
     byDate.set(new Date((t + offset) * 1000).toISOString().slice(0, 10), c);
   });
   return [...byDate.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, nav]) => ({ d, nav }));

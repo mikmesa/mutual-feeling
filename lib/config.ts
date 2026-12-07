@@ -71,5 +71,5 @@ export const MARKET_KEYS: readonly MarketIndexKey[] = ['NIFTY50', 'MIDCAP150', '
 export const FOOTER = 'This is a plain-language summary of public data, not investment advice.';
 
 // Versions stamped on every stored report, so an old report says which rules and maths produced it.
-export const CALC_VERSION = 'calc-2026.12.1';
-export const RULES_VERSION = 'rules-2026.12.1';
+export const CALC_VERSION = 'calc-2026.12.2';
+export const RULES_VERSION = 'rules-2026.12.2';

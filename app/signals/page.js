@@ -112,7 +112,7 @@ export default async function SignalsPage(props) {
                   <p className="feed-note" data-testid="signal-note-text">
                     {s.note}
                   </p>
-                  {s.source_url ? (
+                  {s.source_url && /^https?:\/\//i.test(s.source_url) ? (
                     <p className="small">
                       <a href={s.source_url} rel="noopener noreferrer" target="_blank">
                         Source

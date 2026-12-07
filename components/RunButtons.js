@@ -28,7 +28,11 @@ export default function RunButtons() {
         result.status === 'partial'
           ? ` Some funds could not be updated: ${(result.errors || []).length} problem(s).`
           : '';
-      setMsg({ good: true, text: (result.demo ? result.note : job.done) + partial });
+      const warn =
+        Array.isArray(result.warnings) && result.warnings.length > 0
+          ? ` Note: ${result.warnings.join(' ')}`
+          : '';
+      setMsg({ good: !warn, text: (result.demo ? result.note : job.done) + partial + warn });
     } else {
       setMsg({
         good: false,

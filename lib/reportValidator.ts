@@ -39,6 +39,31 @@ const FORBIDDEN: readonly { re: RegExp; word: string }[] = [
 ];
 const TOL = 0.01 + 1e-9;
 
+// QA-12: advice beyond buy/sell/redeem, and causal claims the facts cannot support. Checked on the text
+// with cited headline titles removed, because a headline is quoted source material, not our claim.
+const ADVICE: readonly { re: RegExp; word: string }[] = [
+  { re: /\b(switch|switching|switched)\b/i, word: 'switch' },
+  { re: /\b(exit|exiting)\b/i, word: 'exit' },
+  {
+    re: /\b(stop|pause|increase|reduce|start)\s+(the\s+|your\s+|her\s+|this\s+)?SIPs?\b/i,
+    word: 'SIP instruction',
+  },
+  { re: /\b(invest more|top up|add more|move (your|the|her) money)\b/i, word: 'allocation instruction' },
+  {
+    re: /\b(recommend|recommends|recommended|recommendation|we suggest|you should|she should)\b/i,
+    word: 'recommendation',
+  },
+];
+const CAUSAL: readonly { re: RegExp; word: string }[] = [
+  {
+    re: /\b(because of|due to|caused by|driven by|on the back of|as a result of|thanks to|owing to|triggered by|blamed on)\b/i,
+    word: 'causal claim',
+  },
+  { re: /\bfund manager'?s?\b|\bmanager'?s (decision|call|picks?|choices?)\b/i, word: 'fund-manager claim' },
+];
+const UP_WORD = /\b(up|rose|gained|grew|increased|climbed|higher by)\s*$/i;
+const DOWN_WORD = /\b(down|fell|dropped|declined|lost|slipped|lower by)\s*$/i;
+
 /** Every number appearing anywhere in the input facts (values and digits inside strings), as absolute values. */
 export function collectNumbers(obj: unknown, out: Set<number> = new Set<number>()): Set<number> {
   if (obj == null) return out;
@@ -77,6 +102,50 @@ function numbersOk(text: string, allowed: ReadonlySet<number>): number[] {
     if (!ok) bad.push(n);
   }
   return bad;
+}
+
+/** Numbers for one fund: its own fact, plus market and headline facts it may cite (QA-11). */
+function fundNumbers(fact: FundFact, facts: ReportFacts): Set<number> {
+  const out = collectNumbers(fact);
+  collectNumbers(facts.market ?? [], out);
+  collectNumbers(facts.headlines ?? [], out);
+  collectNumbers(facts.weekEnding, out);
+  return out;
+}
+
+/** Signed values a fund's sentences may describe as up or down. */
+function signedValues(fact: FundFact): number[] {
+  const r = fact.returns;
+  const b = fact.benchmark;
+  const m = fact.category.median;
+  return [r.wow, r.mom, r.ytd, b.wow, b.mom, b.ytd, m.wow, m.mom, m.ytd].filter(
+    (x): x is number => typeof x === 'number' && Number.isFinite(x),
+  );
+}
+
+/**
+ * "up 1.25%" next to a value that is -1.25 in the facts is a wrong direction (QA-11). Only checked when
+ * every fact value with that magnitude has the same sign, so a coincidental match cannot cause a false alarm.
+ */
+export function directionClash(text: string, values: readonly number[]): string | null {
+  const re = /\d[\d,]*(?:\.\d+)?/g;
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    const n = Number(m[0].replace(/,/g, ''));
+    if (!(n >= 0.005)) continue;
+    const before = text.slice(Math.max(0, m.index - 24), m.index);
+    const said = UP_WORD.test(before) ? 1 : DOWN_WORD.test(before) ? -1 : 0;
+    if (said === 0) continue;
+    const signs = new Set(values.filter((v) => Math.abs(Math.abs(v) - n) <= TOL).map((v) => Math.sign(v)));
+    if (signs.size === 1 && [...signs][0] === -said)
+      return `says ${said > 0 ? 'up' : 'down'} ${m[0]} but the computed value is ${said > 0 ? 'negative' : 'positive'}.`;
+  }
+  return null;
+}
+
+function stripHeadlines(text: string, facts: ReportFacts): string {
+  let t = text;
+  for (const h of facts.headlines ?? []) if (h.title && h.title.length > 3) t = t.split(h.title).join(' ');
+  return t;
 }
 
 function escapeRe(s: string): string {
@@ -177,7 +246,7 @@ export function validateReport(report: ReportDraft | null | undefined, facts: Re
   const got = report.funds;
   const byCode = new Map(got.map((f) => [f.schemeCode, f]));
   if (got.length !== want.length) v.push(`Expected ${want.length} fund entries, got ${got.length}.`);
-  const texts: { where: string; text: string }[] = [];
+  const texts: { where: string; text: string; allowed?: Set<number> }[] = [];
   for (const code of want) {
     const f = byCode.get(code);
     if (!f) {
@@ -188,11 +257,14 @@ export function validateReport(report: ReportDraft | null | undefined, facts: Re
       v.push(`Fund ${code}: expected exactly 3 sentences, got ${f.sentences.length}.`);
       continue;
     }
+    const fact = facts.funds.find((x) => x.schemeCode === code);
+    const own = fact ? fundNumbers(fact, facts) : allowed;
     f.sentences.forEach((s, i) => {
       if (!isOneSentence(s, names)) v.push(`Fund ${code} sentence ${i + 1} is not exactly one sentence.`);
-      texts.push({ where: `Fund ${code} sentence ${i + 1}`, text: s || '' });
+      texts.push({ where: `Fund ${code} sentence ${i + 1}`, text: s || '', allowed: own });
+      const dir = fact ? directionClash(stripHeadlines(s || '', facts), signedValues(fact)) : null;
+      if (dir) v.push(`Fund ${code} sentence ${i + 1} ${dir}`);
     });
-    const fact = facts.funds.find((x) => x.schemeCode === code);
     const cls = fact ? fact.attribution.class : undefined;
     const clash = classClash(cls, f.sentences[2]);
     if (clash) v.push(`Fund ${code} sentence 3 ${clash}`);
@@ -212,11 +284,21 @@ export function validateReport(report: ReportDraft | null | undefined, facts: Re
   if (!report.headline.trim()) v.push('Headline is empty.');
   texts.push({ where: 'Headline', text: report.headline || '' });
 
-  for (const { where, text } of texts) {
+  for (const { where, text, allowed: scope } of texts) {
     // Names and headline titles may legitimately contain digits ("Nifty 50"); they are in the input anyway.
-    const bad = numbersOk(text, allowed);
-    if (bad.length > 0) v.push(`${where}: number(s) ${bad.join(', ')} not found in the input.`);
-    for (const f of FORBIDDEN) if (f.re.test(text)) v.push(`${where}: forbidden word "${f.word}".`);
+    // A fund sentence may only use that fund's numbers (plus market and headline facts), so another
+    // fund's return cannot be passed off as this one's.
+    const bad = numbersOk(text, scope ?? allowed);
+    if (bad.length > 0)
+      v.push(
+        `${where}: number(s) ${bad.join(', ')} not found in ${scope ? "this fund's facts" : 'the input'}.`,
+      );
+    // QA-14: jargon and advice words inside a fund, index or headline name ("Nifty Alpha 50") are not
+    // the model's own words, so names are masked first; otherwise such a fund would fail every report.
+    const masked = maskNames(text, names);
+    for (const f of FORBIDDEN) if (f.re.test(masked)) v.push(`${where}: forbidden word "${f.word}".`);
+    const own = stripHeadlines(masked, facts);
+    for (const f of [...ADVICE, ...CAUSAL]) if (f.re.test(own)) v.push(`${where}: not allowed: ${f.word}.`);
   }
   return { ok: v.length === 0, violations: v };
 }

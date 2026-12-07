@@ -9,6 +9,7 @@
 
 import { THRESHOLDS, LABELS, RULES_VERSION } from './config';
 import { round2 } from './returns';
+import { daysBetween } from './dates';
 import { orZero } from './guards';
 import type {
   AssessFund,
@@ -157,8 +158,15 @@ export function assess({ funds = [], history = {} }: AssessInput = {}): Assessme
     if (!s) return [{ code: f.code, name, issue: 'no data for this week' }];
     if (s.wow == null && s.ytd == null)
       return [{ code: f.code, name, issue: 'returns could not be calculated' }];
+    // QA-02: the fund's own NAV can be stale (delayed publication, suspended or merged scheme) even when
+    // its benchmark is fresh. lag_days only measures the benchmark, so the fund is checked separately.
+    const fundLag = s.as_of && s.week_ending ? daysBetween(s.as_of, s.week_ending) : null;
+    if (fundLag != null && fundLag > THRESHOLDS.staleLagDays)
+      return [
+        { code: f.code, name, issue: `latest NAV is ${fundLag} days old (${s.as_of ?? 'unknown date'})` },
+      ];
     if (s.lag_days != null && s.lag_days > THRESHOLDS.staleLagDays)
-      return [{ code: f.code, name, issue: `latest NAV is ${s.lag_days} days old` }];
+      return [{ code: f.code, name, issue: `benchmark data is ${s.lag_days} days old` }];
     if (s.bm_wow == null && s.bm_ytd == null)
       return [{ code: f.code, name, issue: 'benchmark comparison unavailable' }];
     return [];
@@ -170,6 +178,15 @@ export function assess({ funds = [], history = {} }: AssessInput = {}): Assessme
     reason =
       `Inconclusive: ${dataIssues.map((d) => `${d.name} (${d.issue})`).join('; ')}. ` +
       'Nothing in the data that is available points to a problem, but with these gaps this week cannot be called reassuring.';
+  } else if (dataIssues.length > 0) {
+    // A watch or review label stands on the data that exists, but the gaps are still named (QA-03).
+    reason += ` Not fully assessed this week: ${dataIssues.map((d) => `${d.name} (${d.issue})`).join('; ')}.`;
+  }
+  if (label === LABELS.none && !inconclusive) {
+    // "No fund has trailed its peers" is only true for funds that had peers to compare with (QA-10).
+    const unpeered = statuses.filter((s) => s.weeksConsidered === 0 && s.ytdSelection == null);
+    if (unpeered.length > 0)
+      reason += ` Peer comparison was not available for ${unpeered.map((s) => s.name).join(', ')}, so for ${unpeered.length === 1 ? 'that fund' : 'those funds'} only the benchmark was checked.`;
   }
 
   return {

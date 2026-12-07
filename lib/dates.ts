@@ -41,12 +41,20 @@ function fromUtc(ms: number): string {
 export function parseMfDate(s: string | null | undefined): string | null {
   const t = (s ?? '').trim();
   let m = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(t);
-  if (m) return toIso(Number(m[3]), Number(m[2]), Number(m[1]));
+  if (m) return validYmd(Number(m[3]), Number(m[2]), Number(m[1]));
   m = /^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/.exec(t);
   const month = m ? MONTHS[(m[2] ?? '').toLowerCase()] : undefined;
-  if (m && month !== undefined) return toIso(Number(m[3]), month, Number(m[1]));
-  if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+  if (m && month !== undefined) return validYmd(Number(m[3]), month, Number(m[1]));
+  m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t);
+  if (m) return validYmd(Number(m[1]), Number(m[2]), Number(m[3]));
   return null;
+}
+
+/** A real calendar date as ISO, or null: rejects 31-02, month 13, day 0 (QA-04). */
+function validYmd(y: number, m: number, d: number): string | null {
+  if (y < 1990 || y > 2100 || m < 1 || m > 12 || d < 1) return null;
+  if (d > new Date(Date.UTC(y, m, 0)).getUTCDate()) return null;
+  return toIso(y, m, d);
 }
 
 function daysInMonth(y: number, m: number): number {

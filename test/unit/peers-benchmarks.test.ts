@@ -114,10 +114,12 @@ test('categoryAverage: median and mean, peer count, cache, stale peers dropped',
   assert.equal(r.limited, false);
   assert.equal(r.peers.includes(12), false);
   assert.equal(store.has(`2:${AS_OF}`), true);
-  // Second run is served from the cache: no new fetches.
+  // QA-09: a peer that had not published for asOf is never cached, so a later run re-fetches it and can
+  // pick up the complete week. Complete peers are served from the cache: only the stale one is fetched.
+  assert.equal(store.has(`12:${AS_OF}`), false);
   const before = fetched.length;
   await categoryAverage({ fund: FUND, universe, getSeries, asOf: AS_OF, cache });
-  assert.equal(fetched.length, before);
+  assert.deepEqual(fetched.slice(before), [12]);
 });
 
 test('categoryAverage: peer count guard below 5 flags limited peer data', async () => {

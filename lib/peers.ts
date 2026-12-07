@@ -109,7 +109,9 @@ export async function categoryAverage({
       const series = await getSeries(p.code);
       const r = returnsFor(series, asOf);
       const value: PeerReturns = { wow: r.wow, mom: r.mom, ytd: r.ytd, lagDays: r.lagDays };
-      if (cache) await cache.set(key, value);
+      // A peer that has not yet published its NAV for asOf is not cached, so a later run picks up the
+      // complete week instead of reusing a shorter window forever (QA-09).
+      if (cache && value.lagDays === 0) await cache.set(key, value);
       return { code: p.code, ...value };
     } catch {
       return null;

@@ -51,6 +51,12 @@ export async function passcodeMatches(secret: string, attempt: string): Promise<
 /** Auth mode: 'on' when APP_PASSCODE is set (owner sign-in on every page and API); 'open' otherwise, so the
  * site is publicly readable and usable by anyone with the link. Mutual Feeling runs open in production by the
  * owner's decision (2026-12-07); setting APP_PASSCODE turns sign-in back on without a code change. */
-export function authMode(env: Record<string, string | undefined> = process.env): 'on' | 'open' {
-  return env.APP_PASSCODE ? 'on' : 'open';
+/**
+ * 'open'   no passcode: everything public (the current production choice).
+ * 'on'     passcode set: every page and API route needs the owner session.
+ * 'writes' passcode set and PUBLIC_READS=1: anyone can read, only the owner can change anything (QA-18).
+ */
+export function authMode(env: Record<string, string | undefined> = process.env): 'on' | 'open' | 'writes' {
+  if (!env.APP_PASSCODE) return 'open';
+  return env.PUBLIC_READS === '1' ? 'writes' : 'on';
 }

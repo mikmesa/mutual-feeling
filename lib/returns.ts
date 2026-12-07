@@ -6,6 +6,13 @@ import type { NavSeries, ReturnWindow, ReturnsResult, WindowDates } from './type
 
 export const WINDOWS: readonly ReturnWindow[] = ['wow', 'mom', 'ytd'];
 
+/**
+ * Longest allowed gap, in days, between a window's target base date and the NAV actually used as the
+ * base. Indian markets close for at most a long weekend plus one or two holidays, so a wider gap means
+ * history is missing and the number would silently cover a longer period than its label (QA-01).
+ */
+export const BASE_GAP_DAYS: Readonly<Record<ReturnWindow, number>> = { wow: 5, mom: 7, ytd: 7 };
+
 export function round2(x: number | null | undefined): number | null {
   return x == null || !Number.isFinite(x) ? null : Math.round(x * 100) / 100;
 }
@@ -39,8 +46,16 @@ export function returnsFor(seriesAsc: NavSeries, asOf: string): ReturnsResult {
   for (const w of WINDOWS) {
     const base = navOnOrBefore(seriesAsc, targets[w]);
     out.bases[w] = { target: targets[w], d: base ? base.d : null, nav: base ? base.nav : null };
-    // The base must be strictly before the end point, otherwise the window is empty.
-    if (base && base.d < end.d) out[w] = round2((end.nav / base.nav - 1) * 100);
+    // The base must be strictly before the end point and close to its target date, otherwise the window
+    // is empty (null) rather than a number that covers a different period than its label.
+    if (
+      base &&
+      base.d < end.d &&
+      daysBetween(base.d, targets[w]) <= BASE_GAP_DAYS[w] &&
+      base.nav > 0 &&
+      end.nav > 0
+    )
+      out[w] = round2((end.nav / base.nav - 1) * 100);
   }
   return out;
 }

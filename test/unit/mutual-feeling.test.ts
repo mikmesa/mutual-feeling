@@ -102,10 +102,27 @@ test('DQ-1: clean data and nothing on watch -> No action needed, not inconclusiv
   assert.equal(a.details.rulesVersion, RULES_VERSION);
 });
 
-test('DQ-1: a stale NAV makes a quiet week inconclusive and names the fund', () => {
+test('QA-18: PUBLIC_READS=1 with a passcode keeps reads public and locks writes', () => {
+  assert.equal(authMode({ APP_PASSCODE: 'x', PUBLIC_READS: '1' }), 'writes');
+  assert.equal(authMode({ APP_PASSCODE: 'x' }), 'on');
+  assert.equal(authMode({ PUBLIC_READS: '1' }), 'open');
+});
+
+test('DQ-1: a stale benchmark makes a quiet week inconclusive and names the fund', () => {
   const a = assess({ funds: [quiet(1), quiet(2, { lag_days: 6 })] });
   assert.equal(a.details.inconclusive, true);
-  assert.match(a.reason, /^Inconclusive: Fund 2 \(latest NAV is 6 days old\)/);
+  assert.match(a.reason, /^Inconclusive: Fund 2 \(benchmark data is 6 days old\)/);
+});
+
+test('QA-02: a stale fund NAV is a data gap even when its benchmark is fresh', () => {
+  const a = assess({
+    funds: [quiet(1), quiet(2, { lag_days: 0, as_of: '2026-11-20', week_ending: '2026-12-04' })],
+  });
+  assert.equal(a.details.inconclusive, true);
+  assert.match(a.reason, /Fund 2 \(latest NAV is 14 days old \(2026-11-20\)\)/);
+  // A normal one-day holiday lag is not a gap.
+  const ok = assess({ funds: [quiet(1, { as_of: '2026-12-03', week_ending: '2026-12-04' })] });
+  assert.equal(ok.details.inconclusive, false);
 });
 
 test('DQ-1: missing returns or missing benchmark are data gaps', () => {
