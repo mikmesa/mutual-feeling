@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Crest from './Crest';
 
 const NAV = [
   { href: '/', key: 'report', label: 'Report' },
@@ -11,23 +12,17 @@ const NAV = [
   { href: '/about', key: 'about', label: 'How it works' },
 ];
 
-export default function SiteHeader({ current, title, purpose, children }) {
+// Masthead on every page: crest, wordmark and navigation on a navy band. With `hero` (the opening page)
+// the band grows into a full crest-and-title banner and the small brand in the bar is hidden.
+export default function SiteHeader({ current, title, purpose, children, hero = false }) {
   return (
     <>
-      <header className="page-header">
-        <div className="title-block">
-          <div className="memphis" aria-hidden="true">
-            <span className="m-square" />
-            <span className="m-circle" />
-            <span className="m-dots" />
-          </div>
-          <p className="kicker">Mutual Feeling</p>
-          <h1 data-testid="page-title">
-            {title}
-            {purpose ? <span className="purpose">{purpose}</span> : null}
-          </h1>
-        </div>
-        <div className="header-side">
+      <header className={`masthead${hero ? ' masthead-hero' : ''}`}>
+        <div className="masthead-bar">
+          <Link href="/" className="brand" aria-label="Mutual Feeling, home">
+            <Crest size={34} id="crest-bar" />
+            <span className="wordmark wordmark-sm">Mutual Feeling</span>
+          </Link>
           <nav aria-label="Main" className="main-nav" data-testid="main-nav">
             {NAV.map((n) => (
               <Link
@@ -40,10 +35,27 @@ export default function SiteHeader({ current, title, purpose, children }) {
               </Link>
             ))}
           </nav>
-          {children}
         </div>
+        {hero ? (
+          <div className="hero">
+            <Crest size={112} id="crest-hero" className="hero-crest" />
+            <p className="wordmark wordmark-lg">Mutual Feeling</p>
+            <div className="hero-rule" aria-hidden="true">
+              <span />
+              <i />
+              <span />
+            </div>
+            <p className="hero-tagline">Your mutual funds, explained with clarity. Every Saturday.</p>
+          </div>
+        ) : null}
       </header>
-      <hr className="header-rule" aria-hidden="true" />
+      <div className="page-head">
+        <div className="page-head-text">
+          <h1 data-testid="page-title">{title}</h1>
+          {purpose ? <p className="purpose">{purpose}</p> : null}
+        </div>
+        {children ? <div className="page-head-side">{children}</div> : null}
+      </div>
     </>
   );
 }

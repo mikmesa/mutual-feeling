@@ -36,6 +36,7 @@ export default async function ReportPage() {
     return (
       <>
         <SiteHeader
+          hero
           current="report"
           title="Saturday report"
           purpose="A plain-language look at Meera's five funds, every week."
@@ -70,6 +71,7 @@ export default async function ReportPage() {
   return (
     <>
       <SiteHeader
+        hero
         current="report"
         title="Saturday report"
         purpose={
@@ -119,8 +121,6 @@ export default async function ReportPage() {
           <MarketStrip indices={market.indices} />
           <MarketHeadlines items={market.headlines} />
         </Section>
-
-        <div className="dot-strip" aria-hidden="true" />
 
         <Section
           id="funds"

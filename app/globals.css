@@ -1054,3 +1054,488 @@ textarea.native {
   padding: 12px 16px;
   margin: 12px 0;
 }
+
+/* =====================================================================================================
+   Mutual Feeling theme: royal navy and gold, ivory paper, hairline rules, card surfaces.
+   Layered last so it refines the base layout above without changing structure.
+   ===================================================================================================== */
+:root {
+  --navy: #0b1a2e;
+  --navy-2: #12263f;
+  --navy-3: #1b3354;
+  --gold: #c9a24a;
+  --gold-light: #e8d39a;
+  --gold-deep: #8a6a1f; /* gold for text on light backgrounds (AA) */
+  --bg: #f6f4ee;
+  --paper: #ffffff;
+  --ink: #14202f;
+  --muted: #5a6473;
+  --rule: #d9d3c4;
+  --rule-soft: #ebe6da;
+  --red: #8c2f2f;
+  --yellow: #a8781a;
+  --blue: #1f5a4c;
+  --red-tint: #f6e7e4;
+  --yellow-tint: #f7efdb;
+  --blue-tint: #e3efea;
+  --skel: #ece8de;
+  --shadow: 0 1px 2px rgba(11, 26, 46, 0.06), 0 8px 24px -12px rgba(11, 26, 46, 0.18);
+  --radius: 10px;
+  --font: var(--font-ui), 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --display: var(--font-display), 'Cormorant Garamond', Georgia, serif;
+  --regal: var(--font-regal), 'Cinzel', 'Trajan Pro', Georgia, serif;
+}
+body {
+  font-size: 15px;
+  line-height: 1.5;
+  font-feature-settings: 'cv11', 'ss01';
+}
+a {
+  color: var(--navy-3);
+  text-decoration-color: rgba(138, 106, 31, 0.5);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--gold-deep);
+  text-decoration-color: var(--gold-deep);
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ---- Masthead ---- */
+.masthead {
+  background:
+    radial-gradient(1200px 400px at 50% -120px, rgba(201, 162, 74, 0.16), transparent 70%),
+    linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+  color: #fff;
+  border-bottom: 1px solid rgba(201, 162, 74, 0.55);
+  box-shadow: inset 0 -3px 0 -2px rgba(201, 162, 74, 0.25);
+}
+.masthead-bar {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #fff;
+}
+.brand:hover {
+  color: #fff;
+}
+.masthead-hero .brand {
+  display: none;
+}
+.masthead-hero .masthead-bar {
+  justify-content: center;
+  padding-top: 18px;
+}
+.wordmark {
+  margin: 0;
+  font-family: var(--regal);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  background: linear-gradient(180deg, #f7ebc6 0%, #e2c27a 45%, #b88d34 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.wordmark-sm {
+  font-size: 17px;
+}
+.wordmark-lg {
+  font-size: clamp(36px, 6.2vw, 76px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-shadow: 0 2px 18px rgba(201, 162, 74, 0.18);
+}
+.main-nav {
+  gap: 2px 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.main-nav a {
+  padding: 8px 12px;
+  color: rgba(255, 255, 255, 0.82);
+  border-bottom: 0;
+  border-radius: 999px;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.main-nav a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.main-nav a[aria-current='page'] {
+  color: var(--navy);
+  background: linear-gradient(180deg, #f1dfa6, #d2ac57);
+  font-weight: 600;
+}
+
+/* ---- Hero (opening page) ---- */
+.hero {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 8px 32px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.hero-crest {
+  filter: drop-shadow(0 6px 24px rgba(201, 162, 74, 0.35));
+  margin-bottom: 18px;
+}
+.hero-rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 14px;
+}
+.hero-rule span {
+  display: block;
+  width: min(120px, 18vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.hero-rule span:last-child {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.hero-rule i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.hero-tagline {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---- Page heading ---- */
+.page-head {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 40px 32px 8px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+}
+.page-head h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 46px;
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--navy);
+}
+.page-head .purpose {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 72ch;
+}
+.page-head-text::before {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin-bottom: 14px;
+  background: var(--gold);
+}
+
+/* ---- Sections ---- */
+.wrap {
+  padding-top: 8px;
+}
+.row {
+  padding: 36px 0;
+  border-top: 1px solid var(--rule);
+}
+.row-first {
+  border-top: 0;
+}
+.row-label h2 {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--navy);
+}
+.row-label p {
+  font-size: 13.5px;
+}
+.row-extra {
+  font-weight: 600;
+}
+.memphis,
+.m-half,
+.m-square,
+.m-circle,
+.m-dots,
+.dot-strip {
+  display: none;
+}
+.footer-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.site-footer p {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* ---- Overall assessment ---- */
+.assessment .row-body {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.assessment .row-body::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--blue);
+}
+.assessment-watch .row-body::before {
+  background: var(--yellow);
+}
+.assessment-review .row-body::before {
+  background: var(--red);
+}
+.assessment-label {
+  font-family: var(--display);
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.05;
+  padding-left: 0;
+  border-left: 0;
+  color: var(--navy);
+}
+.assessment-watch .assessment-label {
+  color: #6f4e0f;
+}
+.assessment-review .assessment-label {
+  color: var(--red);
+}
+.assessment-reason {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ---- Market strip ---- */
+.market-index {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--navy);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.market-index:nth-child(2) {
+  border-top-color: var(--gold);
+}
+.market-index:nth-child(3) {
+  border-top-color: var(--navy-3);
+}
+.kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.kpi-value {
+  font-size: 38px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ---- Fund cards ---- */
+.fund-grid {
+  gap: 24px;
+}
+.fund-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-top: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 24px 18px;
+  position: relative;
+}
+.fund-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  border-radius: 0 0 2px 2px;
+}
+.fund-name {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--navy);
+}
+.fund-sentences {
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.tag {
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.tag-market {
+  background: var(--blue-tint);
+  color: var(--blue);
+}
+.tag-segment {
+  background: var(--yellow-tint);
+  color: #6f4e0f;
+}
+.tag-fund {
+  background: var(--navy);
+  color: var(--gold-light);
+}
+.returns thead th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+}
+.returns .num-lead {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ---- Notices, tables, forms ---- */
+.notice {
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  border-left-width: 4px;
+}
+.inconclusive-banner {
+  border-radius: 8px;
+}
+.data-table thead th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fund-row:first-child {
+  border-top: 1px solid var(--rule);
+}
+.preview {
+  border-radius: var(--radius);
+}
+.solid-btn.ant-btn,
+button.solid-btn {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.solid-btn.ant-btn:not(:disabled):hover {
+  background: var(--navy-3);
+  border-color: var(--navy-3);
+  color: var(--gold-light);
+}
+.login-form button {
+  background: var(--navy);
+}
+
+@media (max-width: 860px) {
+  .masthead-bar {
+    padding: 12px 16px;
+  }
+  .main-nav {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
+    margin: 0 -4px;
+  }
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .main-nav a {
+    flex: none;
+  }
+  .hero {
+    padding: 0 16px 40px;
+  }
+  .hero-tagline {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+  .page-head {
+    padding: 28px 16px 4px;
+  }
+  .page-head h1 {
+    font-size: 36px;
+  }
+  .assessment .row-body {
+    padding: 22px 20px;
+  }
+  .assessment-label {
+    font-size: 32px;
+  }
+  .fund-card {
+    padding: 20px 18px 16px;
+  }
+}
+
+.wrap h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 0;
+  color: var(--navy);
+}
