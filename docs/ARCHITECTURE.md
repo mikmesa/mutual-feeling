@@ -13,7 +13,7 @@ sensible set of things.
 | --- | --- | --- |
 | Name and look | Renamed to Mutual Feeling; calmer palette (teal, muted amber, muted rust) | Calm, trustworthy, less red/green |
 | Database | `pg` driver added; any non-Neon `DATABASE_URL` (Supabase) uses it; tables live in schema `mf` | Brief requires Supabase; Neon still works |
-| Auth | Owner passcode, signed HttpOnly cookie, `proxy.js` guard, Origin check, login rate limit | Personal financial data must not be open |
+| Access | Public by the owner's decision; optional owner passcode (signed HttpOnly cookie, `proxy.js` guard, login rate limit) when `APP_PASSCODE` is set; Origin check always on | Public reports, with a switch to make them private |
 | Data quality | Rule DQ-1: missing or stale data turns "No action needed" into "Inconclusive" | Never falsely reassure |
 | Provenance | Reports store `calc_version`, `rules_version`, `inconclusive`; funds store `amc`, `option`, `removed_at` | Old reports stay explainable |
 | Fund lifecycle | Re-adding a removed fund reactivates it and keeps its added date | Brief 3.1 |
@@ -36,7 +36,7 @@ Persistence                  lib/store/index.ts → Supabase Postgres (schema mf
 - Gemini via REST (`generativelanguage.googleapis.com`), model from `GEMINI_MODEL`.
 
 ## Request flow
-1. `proxy.js` checks the session cookie on every page and API (except `/login`, `/api/login`, `/api/health`,
-   `/api/cron/*`). Mutating requests from another origin are refused.
+1. `proxy.js` refuses mutating requests from another origin. Only when `APP_PASSCODE` is set does it also
+   check the session cookie (all routes except `/login`, `/api/login`, `/api/health`, `/api/cron/*`).
 2. Pages read the latest report and snapshots from the store (server-side only).
 3. Cron routes check `Authorization: Bearer $CRON_SECRET` and run the pipeline.

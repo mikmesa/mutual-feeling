@@ -1,5 +1,5 @@
-// Mutual Feeling access control (Next.js 16 proxy). Every page and API route needs the owner session,
-// except the sign-in page, health, and the cron routes (which check CRON_SECRET themselves).
+// Mutual Feeling access control (Next.js 16 proxy). The site is public unless APP_PASSCODE is set; then every
+// page and API route needs the owner session, except sign-in, health and cron (which checks CRON_SECRET).
 // Mutating requests must also come from this site (Origin check) as a CSRF guard on top of SameSite=Lax.
 import { NextResponse } from 'next/server';
 import { SESSION_COOKIE, authMode, sessionValid } from './lib/session';
@@ -20,11 +20,6 @@ export async function proxy(request) {
 
   const mode = authMode();
   if (mode === 'open') return NextResponse.next();
-  if (mode === 'misconfigured') {
-    return new NextResponse('Mutual Feeling is not configured: APP_PASSCODE is missing on the server.', {
-      status: 503,
-    });
-  }
   const ok = await sessionValid(process.env.APP_PASSCODE || '', request.cookies.get(SESSION_COOKIE)?.value);
   if (ok) return NextResponse.next();
   if (pathname.startsWith('/api/')) {

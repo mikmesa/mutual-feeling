@@ -6,10 +6,10 @@ rule-based answer. Built on the original `meera-mf-tracker` engine. Product, arc
 security, test, deployment and limitation docs are in [docs/](docs/) (start with
 [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
-**What changed from the original:** Supabase Postgres (schema `mf`) instead of Neon, an owner passcode sign-in
-on every page and API, an "Inconclusive" answer when data is missing or stale, 3m/6m/1y returns and 3y CAGR,
+**What changed from the original:** Supabase Postgres (schema `mf`) instead of Neon, an optional owner passcode (off
+in production, so the site is public), an "Inconclusive" answer when data is missing or stale, 3m/6m/1y returns and 3y CAGR,
 version stamps on reports, and fund reactivation. The rest of this README describes the original engine and
-still applies; where it says "no login", that is no longer true.
+still applies.
 
 Every night the site fetches the latest price (NAV) of Meera's five mutual funds. Every Saturday morning it
 works out each fund's return for the week, the month and the year so far, compares it with the fund's

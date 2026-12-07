@@ -154,9 +154,8 @@ test('session: passcode comparison', async () => {
   assert.equal(await passcodeMatches('abc', ''), false);
 });
 
-test('auth mode: production without a passcode fails closed', () => {
+test('auth mode: open without a passcode, sign-in on with one', () => {
   assert.equal(authMode({ APP_PASSCODE: 'x', NODE_ENV: 'production' }), 'on');
-  assert.equal(authMode({ NODE_ENV: 'production' }), 'misconfigured');
-  assert.equal(authMode({ NODE_ENV: 'production', DEMO_FIXTURE: '1' }), 'open');
+  assert.equal(authMode({ NODE_ENV: 'production' }), 'open');
   assert.equal(authMode({ NODE_ENV: 'development' }), 'open');
 });

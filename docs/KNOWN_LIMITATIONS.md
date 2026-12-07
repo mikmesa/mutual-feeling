@@ -10,7 +10,8 @@
 5. **mfapi.in is unofficial** (no SLA); AMFI is used for identity and the scheme list.
 6. **Fund-level returns only.** Meera's personal SIP XIRR needs her transactions, which v1 does not store.
 7. **IDCW options are refused** rather than supported (their NAV falls on payouts).
-8. **Single owner.** One passcode; no per-user accounts. Login rate limiting is per server instance.
+8. **Public site.** Anyone with the link can view and also edit the fund list or trigger runs. An optional
+   single passcode can lock it; there are no per-user accounts.
 9. **`market_news` table is created but not yet written**; headlines live inside each report.
 10. **Merger detection is a watcher, not a certainty**: it flags name/category changes and missing codes from
     AMFI's daily list and news keywords, marked "found automatically, not confirmed".

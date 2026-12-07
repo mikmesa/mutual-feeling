@@ -1,14 +1,17 @@
 # Security and privacy
 
 ## Access
-- **Owner passcode** (`APP_PASSCODE`, server only). `/api/login` compares it in constant time and sets
+- **The site is public** (owner's decision, 2026-12-07): anyone with the link can read the reports and use
+  every page, including adding and removing funds and running jobs. It shows public fund data and no
+  personal details. Setting `APP_PASSCODE` turns the owner sign-in below back on without a code change.
+- **Optional owner passcode** (`APP_PASSCODE`, server only). `/api/login` compares it in constant time and sets
   `mf_session` = expiry + HMAC-SHA256 signature: HttpOnly, Secure in production, SameSite=Lax, 30 days.
   Changing the passcode signs every device out.
-- `proxy.js` guards every page and API except `/login`, `/api/login`, `/api/health` (booleans only) and
+- With a passcode set, `proxy.js` guards every page and API except `/login`, `/api/login`, `/api/health` (booleans only) and
   `/api/cron/*` (which require `Authorization: Bearer $CRON_SECRET`; production fails closed without it).
-- A production server with no `APP_PASSCODE` answers 503 instead of opening up.
 - Login attempts are limited to 8 per 15 minutes per address per server instance (best effort on serverless).
-- CSRF: SameSite=Lax cookie plus an Origin check on every non-GET request.
+- CSRF: an Origin check refuses every non-GET request from another site (always on, public or not), plus the
+  SameSite=Lax cookie when sign-in is on.
 
 ## Data
 - Supabase: tables live in schema `mf`, owned by the dedicated `mf_app` login role. RLS is enabled on every

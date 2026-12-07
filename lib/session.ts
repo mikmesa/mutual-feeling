@@ -48,12 +48,9 @@ export async function passcodeMatches(secret: string, attempt: string): Promise<
   return sameString(await hmac('mf-passcode', secret), await hmac('mf-passcode', attempt));
 }
 
-/** Auth mode: 'on' with a passcode; 'open' for local dev and the sample-data test mode; 'misconfigured'
- * for a production server with no passcode, which then refuses everything except health and cron. */
-export function authMode(
-  env: Record<string, string | undefined> = process.env,
-): 'on' | 'open' | 'misconfigured' {
-  if (env.APP_PASSCODE) return 'on';
-  if (env.DEMO_FIXTURE === '1' || env.NODE_ENV !== 'production') return 'open';
-  return 'misconfigured';
+/** Auth mode: 'on' when APP_PASSCODE is set (owner sign-in on every page and API); 'open' otherwise, so the
+ * site is publicly readable and usable by anyone with the link. Mutual Feeling runs open in production by the
+ * owner's decision (2026-12-07); setting APP_PASSCODE turns sign-in back on without a code change. */
+export function authMode(env: Record<string, string | undefined> = process.env): 'on' | 'open' {
+  return env.APP_PASSCODE ? 'on' : 'open';
 }

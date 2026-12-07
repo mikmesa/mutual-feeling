@@ -27,7 +27,7 @@ sell or switch.
 Explain first, contextualise second, recommend an attention level third, never manufacture certainty.
 
 ## Screens
-- **Sign in** (`/login`): one passcode for the owner.
+- **Access:** public, no sign-in. An optional owner passcode (`APP_PASSCODE`) can switch sign-in on.
 - **Saturday report** (`/`): overall answer (or "Inconclusive" when data is incomplete), what changed since
   last week, three sentences per fund, market strip, headlines with links, data caveats, sources.
 - **History** (`/history`): 12 weeks per fund, fund vs benchmark vs category, small trend line.
