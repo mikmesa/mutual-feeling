@@ -22,6 +22,7 @@ const PUBLIC = new Set([
   'GET /api/signals',
   'GET /api/decisions',
   'GET /api/rules',
+  'GET /api/edits',
 ]);
 // Public writes: open to anyone with the link, by the owner's decision (no login in this app). Listed so a
 // new write route still has to be classified on purpose.

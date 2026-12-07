@@ -71,22 +71,29 @@ export function summarizeRun(r) {
 }
 
 /** Minutes a manual run of the same kind must wait after the last one started (QA-16). */
-export const RUN_COOLDOWN_MIN = 10;
+/** A run of the same kind still in progress and younger than this blocks a new one (two writers race). */
+export const RUN_BUSY_MIN = 10;
+/** At most this many manual-or-scheduled runs of one kind per hour (protects Gemini and news quota). */
+export const RUN_MAX_PER_HOUR = 4;
 
 /**
- * Refuses a manual run when one of the same kind started within the cooldown, so the endpoint cannot be
- * used to burn Gemini and news quota or race two writers on the same report. Stored in the database, so
- * it holds across serverless instances. Returns a message when refused, otherwise null.
+ * Refuses a manual run only when it would do harm: one of the same kind is still running, or the hourly
+ * budget is spent. A finished or failed run does not block a retry, so Meera can always try again after
+ * an error. Stored in the database, so it holds across serverless instances. Returns a message or null.
  */
-export async function manualRunBlocked(kind, now = Date.now()) {
+export async function manualRunBlocked(kind, now = Date.now(), store = getStore()) {
   if (isDemo()) return null;
   try {
-    const runs = await getStore().listRuns(20);
-    const last = runs.find((r) => r.kind === kind);
-    if (!last || !last.started_at) return null;
-    const mins = (now - Date.parse(last.started_at)) / 60000;
-    if (mins < RUN_COOLDOWN_MIN)
-      return `A ${kind} run started ${Math.max(0, Math.floor(mins))} minute(s) ago. Try again in ${Math.ceil(RUN_COOLDOWN_MIN - mins)} minute(s).`;
+    const runs = (await store.listRuns(50)).filter((r) => r.kind === kind && r.started_at);
+    const age = (r) => (now - Date.parse(r.started_at)) / 60000;
+    const busy = runs.find((r) => r.status === 'running' && age(r) < RUN_BUSY_MIN);
+    if (busy)
+      return `A ${kind} run is already in progress (started ${Math.max(0, Math.floor(age(busy)))} minute(s) ago). Wait for it to finish.`;
+    const lastHour = runs.filter((r) => age(r) < 60);
+    if (lastHour.length >= RUN_MAX_PER_HOUR) {
+      const oldest = Math.max(...lastHour.map(age));
+      return `${RUN_MAX_PER_HOUR} ${kind} runs in the last hour already. Try again in ${Math.max(1, Math.ceil(60 - oldest))} minute(s).`;
+    }
   } catch {
     return null;
   }

@@ -294,6 +294,7 @@ export async function computeFundWeek({
       benchmarkRef: bmDef.ref,
       benchmarkNote: bmDef.note,
       benchmarkError: bmError,
+      calcVersion: CALC_VERSION,
       categoryMean: cat.mean,
       longReturns: longReturnsFor(series, asOf),
       peerNote: [cat.note, universeNote].filter(Boolean).join(' ') || null,
@@ -340,7 +341,34 @@ export function weekEndingFor(now: Date = new Date()): string {
   return lastFridayOnOrBefore(istNow(now).date);
 }
 
+/** A run still marked running after this long has died (Vercel stops functions at 300 s). */
+export const STALE_RUN_MIN = 15;
+
+/** Marks runs left 'running' by a killed function as errors, so the run history does not lie. */
+export async function closeStaleRuns(store: Store, now: Date = new Date()): Promise<number> {
+  let closed = 0;
+  try {
+    for (const r of await store.listRuns(50)) {
+      if (r.status !== 'running' || !r.started_at) continue;
+      if (now.getTime() - Date.parse(r.started_at) < STALE_RUN_MIN * 60000) continue;
+      await store.saveRun({
+        id: r.id,
+        status: 'error',
+        finished_at: now.toISOString(),
+        detail: {
+          error: `did not finish: still running after ${STALE_RUN_MIN} minutes (timed out or stopped)`,
+        },
+      });
+      closed++;
+    }
+  } catch {
+    // Housekeeping only; never blocks a run.
+  }
+  return closed;
+}
+
 async function startRun(store: Store, kind: RunKind): Promise<RunRow | null> {
+  await closeStaleRuns(store);
   try {
     return await store.saveRun({ kind, started_at: new Date().toISOString(), status: 'running', detail: {} });
   } catch {

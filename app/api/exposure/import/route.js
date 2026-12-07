@@ -1,6 +1,7 @@
 import { getStore } from '../../../_server/engine';
 import { json, fail, errorText } from '../../../_server/http';
 import { fundCodeSet, parseExposureCsv } from '../../../_server/decision';
+import { withEditLog } from '../../../_server/editLog';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -11,7 +12,7 @@ const MAX_ROWS = 5000;
 // POST { csv: "..." } as JSON, or the CSV itself with content-type text/csv.
 // Columns: scheme_code,as_of,kind,name,sector,weight,source_url. All or nothing: one bad line rejects the file,
 // so a missing date or weight is never guessed.
-export async function POST(request) {
+async function handlePOST(request) {
   const type = request.headers.get('content-type') || '';
   const raw = await request.text();
   if (raw.length > MAX_BYTES) return fail(400, 'The file is too large (500 KB at most).');
@@ -54,3 +55,6 @@ export async function POST(request) {
     return fail(400, 'The exposure could not be saved: ' + errorText(e));
   }
 }
+
+// Every call is recorded in the edit log (QA-22).
+export const POST = withEditLog(handlePOST, 'Imported exposure data');

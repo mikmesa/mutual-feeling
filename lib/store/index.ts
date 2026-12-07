@@ -23,6 +23,7 @@ import {
   reportRowSchema,
   ruleSchema,
   runRowSchema,
+  editLogRowSchema,
   signalSchema,
   snapshotRowSchema,
 } from '../schemas';
@@ -49,6 +50,7 @@ import type {
   RuleInput,
   RuleKind,
   RunRow,
+  EditLogRow,
   Signal,
   SignalDirection,
   SignalFields,
@@ -241,6 +243,9 @@ const peerOut = (r: PeerReturnsRow): PeerReturns => ({
   lagDays: r.lag_days,
 });
 
+/** Edit-log entries kept by the memory and file backends (the database keeps one year). */
+const EDIT_LOG_KEEP = 2000;
+
 // ---------------------------------------------------------------- memory / file
 
 interface LocalState {
@@ -249,6 +254,7 @@ interface LocalState {
   weekly_snapshots: Record<string, SnapshotRow>;
   reports: Record<string, ReportRow>;
   runs: RunRow[];
+  edit_log: EditLogRow[];
   peer_returns: Record<string, PeerReturnsRow>;
   exposure: Record<string, ExposureRow>;
   signals: Signal[];
@@ -262,6 +268,7 @@ const emptyState = (): LocalState => ({
   weekly_snapshots: {},
   reports: {},
   runs: [],
+  edit_log: [],
   peer_returns: {},
   exposure: {},
   signals: [],
@@ -416,6 +423,25 @@ export function createLocalStore({ file }: { file?: string } = {}): Store {
       return outList(
         runRowSchema,
         [...state.runs].sort((a, b) => firstNonZero(byDesc('started_at')(a, b), b.id - a.id)).slice(0, n),
+      );
+    },
+    async addEdit(row) {
+      const saved = editLogRowSchema.parse({
+        at: nowIso(),
+        ...stripUndefined(row),
+        id: nextId(state.edit_log),
+      });
+      state.edit_log.push(saved);
+      // Retention: the newest EDIT_LOG_KEEP entries.
+      if (state.edit_log.length > EDIT_LOG_KEEP)
+        state.edit_log.splice(0, state.edit_log.length - EDIT_LOG_KEEP);
+      persist();
+      return out(editLogRowSchema, saved);
+    },
+    async listEdits(n = 100) {
+      return outList(
+        editLogRowSchema,
+        [...state.edit_log].sort((a, b) => firstNonZero(byDesc('at')(a, b), b.id - a.id)).slice(0, n),
       );
     },
     async getPeerReturns(key) {
@@ -576,6 +602,7 @@ const COLUMNS = {
     'inconclusive',
   ],
   runs: ['kind', 'started_at', 'finished_at', 'status', 'detail'],
+  edit_log: ['at', 'action', 'method', 'path', 'status', 'ok', 'place', 'client', 'device', 'detail'],
   peer_returns: ['scheme_code', 'as_of', 'wow', 'mom', 'ytd', 'lag_days', 'fetched_at'],
   exposure: ['scheme_code', 'as_of', 'kind', 'name', 'sector', 'weight', 'source_url'],
   signals: [
@@ -788,6 +815,15 @@ export function createNeonStore({ query, schema = 'public' }: { query: SqlQuery;
     },
     async listRuns(n = 20) {
       return rowsOf(runRowSchema, await select('runs', '', 'started_at desc, id desc', [], n));
+    },
+    async addEdit(row) {
+      const saved = mustFirst(editLogRowSchema, await insert('edit_log', stripUndefined(row)), 'edit_log');
+      // Retention: one year. Cheap: the table is small and indexed on `at`.
+      await run(`delete from ${t('edit_log')} where at < now() - interval '365 days'`, [], 'prune edit_log');
+      return saved;
+    },
+    async listEdits(n = 100) {
+      return rowsOf(editLogRowSchema, await select('edit_log', '', 'at desc, id desc', [], n));
     },
     async getPeerReturns(key) {
       const { scheme_code, as_of } = splitPeerKey(key);

@@ -104,7 +104,8 @@ export async function categoryAverage({
     try {
       if (cache) {
         const hit = await cache.get(key);
-        if (hit) return { code: p.code, ...hit };
+        // Only a complete value is trusted. Entries cached before this rule (lag > 0) are refetched.
+        if (hit?.lagDays === 0) return { code: p.code, ...hit };
       }
       const series = await getSeries(p.code);
       const r = returnsFor(series, asOf);

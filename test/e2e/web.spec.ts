@@ -124,7 +124,7 @@ test('pointer links render and navigate', async ({ page }) => {
   }
 });
 
-test('a signal Meera adds needs a note and is labelled Meera', async ({ page }) => {
+test('a signal added on the site needs a note and is labelled neutrally', async ({ page }) => {
   await open(page, '/signals');
   await expect(page.getByTestId('advice-banner')).toContainText(/not advice/i);
   await page.getByTestId('signal-fund').selectOption('120716');
@@ -134,9 +134,24 @@ test('a signal Meera adds needs a note and is labelled Meera', async ({ page }) 
   await expect(page.getByTestId('signal-item')).toHaveCount(0);
   await page.getByTestId('signal-note').fill('Fund manager mentioned a rising cash position');
   await page.getByTestId('signal-submit').click();
-  await expect(page.getByTestId('signal-label').first()).toHaveText('Meera');
+  await expect(page.getByTestId('signal-label').first()).toHaveText('Added on the site');
   await expect(page.getByTestId('signal-feed')).toContainText('rising cash position');
   await expect(page.getByTestId('signal-item').first()).toHaveAttribute('data-author', 'meera');
+});
+
+test('the edit log lists changes made through the site, without addresses', async ({ page, request }) => {
+  await open(page, '/signals');
+  await page.getByTestId('signal-fund').selectOption('120716');
+  await page.getByTestId('signal-direction').selectOption('down');
+  await page.getByTestId('signal-submit').click();
+  await open(page, '/edits');
+  await expect(page.getByTestId('edit-row').first()).toBeVisible();
+  const res = await request.get('/api/edits');
+  const body = (await res.json()) as { edits: Record<string, unknown>[] };
+  expect(body.edits.length).toBeGreaterThan(0);
+  for (const e of body.edits) expect(e).not.toHaveProperty('client');
+  await open(page, '/');
+  await expect(page.getByTestId('footer-edits')).toHaveAttribute('href', '/edits');
 });
 
 test('a decision needs a reason, then shows as the last decision', async ({ page }) => {

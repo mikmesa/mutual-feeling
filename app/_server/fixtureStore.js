@@ -20,6 +20,7 @@ export function createFixtureStore() {
   const signals = [];
   const decisions = [];
   const rules = [];
+  const edits = [];
   let nextId = 1;
   const newestFirst = (a, b) => String(b.created_at).localeCompare(String(a.created_at)) || b.id - a.id;
   return {
@@ -56,6 +57,14 @@ export function createFixtureStore() {
     },
     async listRuns(n = 10) {
       return runs.slice(0, n);
+    },
+    async addEdit(row) {
+      const saved = { at: new Date().toISOString(), detail: {}, ...row, id: edits.length + 1 };
+      edits.unshift(saved);
+      return clone(saved);
+    },
+    async listEdits(n = 100) {
+      return clone(edits.slice(0, n));
     },
     async recordRun(run) {
       runs.unshift({ id: runs.length + 1, ...run });

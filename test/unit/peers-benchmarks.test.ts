@@ -122,6 +122,29 @@ test('categoryAverage: median and mean, peer count, cache, stale peers dropped',
   assert.deepEqual(fetched.slice(before), [12]);
 });
 
+test('categoryAverage: a stale entry already in the cache (from before QA-09) is ignored and refetched', async () => {
+  const universe = [2, 5, 6, 10, 11].map((c) => uni(c, `Peer ${c} Mid Cap`, 'mid cap fund'));
+  const fetched: number[] = [];
+  const store = new Map<string, PeerReturns>([[`2:${AS_OF}`, { wow: 99, mom: 99, ytd: 99, lagDays: 1 }]]);
+  const cache = {
+    get: async (k: string): Promise<PeerReturns | null> => store.get(k) ?? null,
+    set: async (k: string, v: PeerReturns): Promise<unknown> => store.set(k, v),
+  };
+  const r = await categoryAverage({
+    fund: FUND,
+    universe,
+    asOf: AS_OF,
+    cache,
+    getSeries: async (code: number): Promise<NavPoint[]> => {
+      fetched.push(code);
+      return seriesWith(1);
+    },
+  });
+  assert.equal(fetched.includes(2), true);
+  assert.equal(r.median.wow, 1);
+  assert.equal(store.get(`2:${AS_OF}`)?.lagDays, 0);
+});
+
 test('categoryAverage: peer count guard below 5 flags limited peer data', async () => {
   const universe = [1, 2, 3, 4].map((i) => uni(100 + i, `P${i} Mid Cap`, 'mid cap fund'));
   const r = await categoryAverage({

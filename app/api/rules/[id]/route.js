@@ -1,10 +1,11 @@
 import { getStore } from '../../../_server/engine';
 import { json, fail, errorText } from '../../../_server/http';
+import { withEditLog } from '../../../_server/editLog';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-export async function DELETE(request, context) {
+async function handleDELETE(request, context) {
   const params = await context.params;
   const id = String(params.id || '').trim();
   if (!/^[\w-]{1,64}$/.test(id)) return fail(400, 'The rule id is not valid.');
@@ -18,3 +19,6 @@ export async function DELETE(request, context) {
     return fail(502, 'The rule could not be removed just now: ' + errorText(e));
   }
 }
+
+// Every call is recorded in the edit log (QA-22).
+export const DELETE = withEditLog(handleDELETE, 'Removed an alert rule');

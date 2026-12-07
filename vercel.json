@@ -1,7 +1,14 @@
 {
   "framework": "nextjs",
   "crons": [
-    { "path": "/api/cron/daily", "schedule": "30 19 * * *" },
-    { "path": "/api/cron/weekly", "schedule": "30 2 * * 6" }
-  ]
+    {
+      "path": "/api/cron/daily",
+      "schedule": "30 19 * * *"
+    },
+    {
+      "path": "/api/cron/weekly",
+      "schedule": "30 2 * * 6"
+    }
+  ],
+  "buildCommand": "npm run test:ci && next build"
 }

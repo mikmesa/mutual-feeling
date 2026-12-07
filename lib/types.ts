@@ -231,6 +231,8 @@ export interface SnapshotNotes {
   benchmarkRef: BenchmarkRef;
   benchmarkNote: string;
   benchmarkError: string | null;
+  /** The calculation version that produced this snapshot. */
+  calcVersion?: string;
   categoryMean: WindowValues;
   /** 3m, 6m, 1y returns and 3y CAGR with requested and actual base dates (Mutual Feeling). */
   longReturns?: LongReturns;
@@ -278,6 +280,7 @@ export interface StoredSnapshotNotes {
   benchmarkRef?: unknown;
   benchmarkNote?: string | null;
   benchmarkError?: string | null;
+  calcVersion?: string;
   categoryMean?: unknown;
   peerNote?: string | null;
   peers?: number[];
@@ -728,6 +731,37 @@ export interface RunRow {
   detail?: unknown;
 }
 
+/** One change made through the site (QA-22): what, when, the outcome and roughly where from. */
+export interface EditLogRow {
+  id: number;
+  at?: string;
+  action?: string;
+  method?: string;
+  path?: string;
+  status?: number | null;
+  ok?: boolean | null;
+  /** Approximate place from the network (city, region, country); never exact. */
+  place?: string | null;
+  /** Truncated client address (IPv4 /24, IPv6 /48). Stored, never shown on the site. */
+  client?: string | null;
+  /** Short device and browser label, not the full user agent. */
+  device?: string | null;
+  detail?: unknown;
+}
+
+export interface EditLogInput {
+  action: string;
+  method: string;
+  path: string;
+  status?: number | null;
+  ok?: boolean | null;
+  place?: string | null;
+  client?: string | null;
+  device?: string | null;
+  detail?: unknown;
+  at?: string;
+}
+
 export interface RunInput {
   id?: number;
   kind?: RunKind;
@@ -910,6 +944,8 @@ export interface Store {
   listReports(n?: number): Promise<ReportRow[]>;
   saveRun(run: RunInput): Promise<RunRow>;
   listRuns(n?: number): Promise<RunRow[]>;
+  addEdit(row: EditLogInput): Promise<EditLogRow>;
+  listEdits(n?: number): Promise<EditLogRow[]>;
   getPeerReturns(key: string): Promise<PeerReturns | null>;
   savePeerReturns(key: string, value: Partial<PeerReturns>): Promise<void>;
   upsertExposure(rows: readonly ExposureInput[] | null | undefined): Promise<number>;

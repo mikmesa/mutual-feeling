@@ -8,7 +8,7 @@ import type { FundFact, ReportDraft, ReportFacts } from './types';
 const pct = (x: number): string => `${Math.abs(x).toFixed(2)}%`;
 const pts = (x: number | null | undefined): string => Math.abs(x ?? 0).toFixed(2);
 const move = (x: number | null | undefined): string =>
-  x == null ? 'not available yet' : x >= 0 ? `up ${pct(x)}` : `down ${pct(x)}`;
+  x == null ? 'not available yet' : x === 0 ? `flat at ${pct(x)}` : x > 0 ? `up ${pct(x)}` : `down ${pct(x)}`;
 
 type Comparison = 'higher' | 'lower' | 'level';
 

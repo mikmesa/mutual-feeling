@@ -13,6 +13,7 @@ import type {
   ReportRow,
   Rule,
   RunRow,
+  EditLogRow,
   Signal,
   SnapshotRow,
   StoredMarketItem,
@@ -168,6 +169,20 @@ export const runRowSchema: z.ZodType<RunRow> = z.looseObject({
   detail: z.unknown().optional(),
 });
 
+export const editLogRowSchema: z.ZodType<EditLogRow> = z.looseObject({
+  id: num,
+  at: z.string().optional(),
+  action: z.string().optional(),
+  method: z.string().optional(),
+  path: z.string().optional(),
+  status: z.number().nullish(),
+  ok: z.boolean().nullish(),
+  place: optStr,
+  client: optStr,
+  device: optStr,
+  detail: z.unknown().optional(),
+});
+
 export const peerReturnsRowSchema: z.ZodType<PeerReturnsRow> = z.looseObject({
   scheme_code: num,
   as_of: z.string().optional(),
@@ -237,6 +252,7 @@ export const localStateSchema = z.looseObject({
   weekly_snapshots: z.record(z.string(), snapshotRowSchema).optional(),
   reports: z.record(z.string(), reportRowSchema).optional(),
   runs: z.array(runRowSchema).optional(),
+  edit_log: z.array(editLogRowSchema).optional(),
   peer_returns: z.record(z.string(), peerReturnsRowSchema).optional(),
   exposure: z.record(z.string(), exposureRowSchema).optional(),
   signals: z.array(signalSchema).optional(),

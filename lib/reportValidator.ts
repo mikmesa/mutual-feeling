@@ -43,7 +43,8 @@ const TOL = 0.01 + 1e-9;
 // with cited headline titles removed, because a headline is quoted source material, not our claim.
 const ADVICE: readonly { re: RegExp; word: string }[] = [
   { re: /\b(switch|switching|switched)\b/i, word: 'switch' },
-  { re: /\b(exit|exiting)\b/i, word: 'exit' },
+  // "exit load" is a fee, not an instruction.
+  { re: /\b(exit|exiting)\b(?!\s+loads?\b)/i, word: 'exit' },
   {
     re: /\b(stop|pause|increase|reduce|start)\s+(the\s+|your\s+|her\s+|this\s+)?SIPs?\b/i,
     word: 'SIP instruction',
@@ -55,8 +56,14 @@ const ADVICE: readonly { re: RegExp; word: string }[] = [
   },
 ];
 const CAUSAL: readonly { re: RegExp; word: string }[] = [
+  // A data caveat ("due to limited peer data", "because of a market holiday") explains the report, not
+  // the market, so it is allowed. Every other causal phrase is a claim the data cannot support.
   {
-    re: /\b(because of|due to|caused by|driven by|on the back of|as a result of|thanks to|owing to|triggered by|blamed on)\b/i,
+    re: /\b(because of|due to|owing to)\b(?!(?:\s+[\w-]+){0,4}?\s+(?:data|peers?|NAVs?|publication|holidays?)\b)/i,
+    word: 'causal claim',
+  },
+  {
+    re: /\b(caused by|driven by|on the back of|as a result of|thanks to|triggered by|blamed on)\b/i,
     word: 'causal claim',
   },
   { re: /\bfund manager'?s?\b|\bmanager'?s (decision|call|picks?|choices?)\b/i, word: 'fund-manager claim' },

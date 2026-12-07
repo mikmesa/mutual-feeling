@@ -1,5 +1,6 @@
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 import { ConfigProvider } from 'antd';
+import Link from 'next/link';
 import ReadyMarker from '../components/ReadyMarker';
 import { Cinzel, Cormorant_Garamond, Inter } from 'next/font/google';
 import './globals.css';
@@ -65,6 +66,13 @@ export default function RootLayout({ children }) {
           <div className="footer-rule" aria-hidden="true" />
           <p data-testid="footer-disclaimer">
             This is a plain-language summary of public data, not investment advice.
+          </p>
+          <p className="small">
+            Anyone with the link can make changes.{' '}
+            <Link href="/edits" data-testid="footer-edits">
+              See the edit log
+            </Link>
+            .
           </p>
         </footer>
         <ReadyMarker />

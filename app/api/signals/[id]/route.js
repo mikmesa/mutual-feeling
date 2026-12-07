@@ -1,11 +1,12 @@
 import { getStore } from '../../../_server/engine';
 import { json, fail, readBody, errorText } from '../../../_server/http';
+import { withEditLog } from '../../../_server/editLog';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 // PATCH { confirmed: true } confirms an AI-read item. Nothing else can be changed from here.
-export async function PATCH(request, context) {
+async function handlePATCH(request, context) {
   const params = await context.params;
   const id = String(params.id || '').trim();
   if (!/^[\w-]{1,64}$/.test(id)) return fail(400, 'The signal id is not valid.');
@@ -22,3 +23,8 @@ export async function PATCH(request, context) {
     return fail(502, 'The signal could not be updated just now: ' + errorText(e));
   }
 }
+
+// Every call is recorded in the edit log (QA-22).
+export const PATCH = withEditLog(handlePATCH, (b) =>
+  b.confirmed === true ? 'Confirmed a signal' : 'Changed a signal',
+);

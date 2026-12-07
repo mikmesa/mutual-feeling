@@ -607,3 +607,87 @@ test('QA-03: a fund whose NAV source fails is named in the weekly assessment, no
   });
   assert.match(r.report.reason ?? '', /no data for this week/);
 });
+
+// ------------------------------------------------------------------ follow-up: validator false rejects
+test('QA-23: data caveats and "exit load" are not rejected; market causation and exit advice still are', () => {
+  const withSentence = (s: string): ReportDraft => {
+    const d = goodDraft();
+    const f = must(d.funds[1]);
+    f.sentences = [...f.sentences.slice(0, 2), s];
+    return d;
+  };
+  for (const ok of [
+    'The comparison is rough due to limited peer data this week.',
+    'The weekly figure is missing because of a market holiday.',
+    'Some numbers are older due to late NAV publication.',
+    'The fund charges an exit load on early withdrawals.',
+  ])
+    assert.deepEqual(validateReport(withSentence(ok), FACTS).violations, [], ok);
+  for (const bad of [
+    'The fund fell due to rising bond yields.',
+    'The fund was up because of strong buying by foreign investors.',
+    'The fund rose, driven by banking stocks.',
+    'Consider an exit from this fund.',
+  ])
+    assert.equal(validateReport(withSentence(bad), FACTS).ok, false, bad);
+});
+
+// ------------------------------------------------------------------ follow-up: randomized differential test
+/** Seeded PRNG (mulberry32) so a failure is reproducible. */
+function prng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const isoAdd = (iso: string, days: number): string =>
+  new Date(Date.parse(iso) + days * 864e5).toISOString().slice(0, 10);
+const gap = (a: string, b: string): number => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+function oracleTargets(asOf: string): Record<'wow' | 'mom' | 'ytd', string> {
+  const [y, m, d] = asOf.split('-').map(Number) as [number, number, number];
+  const pm = m === 1 ? 12 : m - 1;
+  const py = m === 1 ? y - 1 : y;
+  const last = new Date(Date.UTC(py, pm, 0)).getUTCDate();
+  const mom = `${py}-${String(pm).padStart(2, '0')}-${String(Math.min(d, last)).padStart(2, '0')}`;
+  return { wow: isoAdd(asOf, -7), mom, ytd: `${y - 1}-12-31` };
+}
+
+test('QA-24: 400 random series with random holidays and outages match the independent oracle', () => {
+  const rnd = prng(20261207);
+  const LIMIT = { wow: 5, mom: 7, ytd: 7 } as const;
+  for (let k = 0; k < 400; k++) {
+    const holidays: string[] = [];
+    const start = '2024-10-01';
+    for (let i = 0; i < 40; i++) holidays.push(isoAdd(start, Math.floor(rnd() * 800)));
+    // Occasionally knock out a whole stretch (a data outage) to exercise the gap rule.
+    if (rnd() < 0.3) {
+      const from = Math.floor(rnd() * 800);
+      const len = 3 + Math.floor(rnd() * 20);
+      for (let j = 0; j < len; j++) holidays.push(isoAdd(start, from + j));
+    }
+    let nav = 10 + rnd() * 500;
+    const s = bizSeries(
+      start,
+      '2026-12-31',
+      () => (nav = Math.max(0.01, nav * (1 + (rnd() - 0.5) * 0.04))),
+      holidays,
+    );
+    const asOf = isoAdd('2025-03-01', Math.floor(rnd() * 660));
+    const got = returnsFor(s, asOf);
+    const end = [...s].reverse().find((p) => p.d <= asOf);
+    const t = oracleTargets(asOf);
+    for (const w of ['wow', 'mom', 'ytd'] as const) {
+      const base = [...s].reverse().find((p) => p.d <= t[w]);
+      const want =
+        end && base && base.d < end.d && gap(base.d, t[w]) <= LIMIT[w] ? oracle(base.nav, end.nav) : null;
+      const g = got[w];
+      if (want == null || g == null) assert.equal(g, want, `case ${k} ${w} asOf ${asOf}`);
+      // Two roundings of the same ratio can differ by one hundredth at a .xx5 boundary.
+      else assert.ok(Math.abs(g - want) <= 0.01 + 1e-9, `case ${k} ${w} asOf ${asOf}: ${g} vs ${want}`);
+    }
+  }
+});

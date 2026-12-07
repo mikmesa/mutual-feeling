@@ -12,9 +12,10 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Signals · Mutual Feeling' };
 
 function authorLabel(s) {
-  if (s.author === 'meera') return 'Meera';
+  // The site is open to anyone with the link, so nothing entered here can be attributed to Meera.
+  if (s.author === 'meera') return 'Added on the site';
   const who = s.author === 'system' ? 'Found automatically' : 'AI-read';
-  return s.confirmed ? `${who}, confirmed by Meera` : `${who}, not confirmed`;
+  return s.confirmed ? `${who}, confirmed on the site` : `${who}, not confirmed`;
 }
 
 export default async function SignalsPage(props) {

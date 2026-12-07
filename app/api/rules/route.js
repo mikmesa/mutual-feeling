@@ -1,6 +1,7 @@
 import { getStore } from '../../_server/engine';
 import { json, fail, readBody, errorText } from '../../_server/http';
 import { fundCodeSet, validateRule } from '../../_server/decision';
+import { withEditLog } from '../../_server/editLog';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -15,7 +16,7 @@ export async function GET(request) {
 }
 
 // POST { scheme_code?, kind, params?, label? }. Without scheme_code the rule applies to every fund.
-export async function POST(request) {
+async function handlePOST(request) {
   const body = await readBody(request);
   if (!body) return fail(400, 'The request body must be JSON.');
   const checked = validateRule(body, await fundCodeSet());
@@ -27,3 +28,6 @@ export async function POST(request) {
     return fail(502, 'The rule could not be saved just now: ' + errorText(e));
   }
 }
+
+// Every call is recorded in the edit log (QA-22).
+export const POST = withEditLog(handlePOST, 'Added an alert rule');

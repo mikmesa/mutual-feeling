@@ -33,7 +33,8 @@
     "prepare": "husky",
     "test:integration": "node --import tsx --test test/integration/*.test.ts",
     "db:migrate": "tsx scripts/db-migrate.ts",
-    "eval:llm": "tsx scripts/eval-llm.ts"
+    "eval:llm": "tsx scripts/eval-llm.ts",
+    "test:ci": "npm run lint && npm run typecheck && node --import tsx --test test/unit/*.test.ts test/security/proxy-modes.test.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

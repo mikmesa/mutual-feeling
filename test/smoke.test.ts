@@ -273,7 +273,7 @@ test('decide index lists the five funds', async () => {
   assert.match(html, /No decision recorded yet/);
 });
 
-test('/api/signals: validation, then a Meera entry shows in the feed and on the fund page', async () => {
+test('/api/signals: validation, then a site entry shows in the feed and on the fund page', async () => {
   const day = new Date().toISOString().slice(0, 10);
   const ok = {
     scheme_code: '120716',
@@ -301,7 +301,7 @@ test('/api/signals: validation, then a Meera entry shows in the feed and on the 
   assert.strictEqual(dig(sig, 'author'), 'meera');
   const sigId = text(dig(sig, 'id'));
   const feed = await (await get('/signals')).text();
-  assert.match(feed, /data-testid="signal-label"[^>]*>Meera</);
+  assert.match(feed, /data-testid="signal-label"[^>]*>Added on the site</);
   assert.match(feed, /Manager spoke of cash calls/);
   const filtered = await (await get('/signals?fund=127042')).text();
   assert.match(filtered, /data-testid="signal-empty"/);

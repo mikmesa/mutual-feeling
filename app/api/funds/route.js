@@ -1,6 +1,7 @@
 import { getStore, normFund, previewFund } from '../../_server/engine';
 import { json, fail, readBody, errorText } from '../../_server/http';
 import { cleanCode, CODE_MESSAGE, judgePreview, listFundsView, sipFrom } from '../../_server/funds';
+import { withEditLog } from '../../_server/editLog';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -37,7 +38,7 @@ function benchmarkFields(body) {
 // POST { code, monthlySip?, benchmarkLabel?, benchmarkRef?, clearBenchmark?, update? }
 // Without `update` it adds a fund: the code is checked live (Growth option only) before it is saved.
 // With `update: true` it changes the SIP amount or benchmark of a fund already on the list.
-export async function POST(request) {
+async function handlePOST(request) {
   const body = await readBody(request);
   if (!body) return fail(400, 'The request body must be JSON.');
   const code = cleanCode(body.code);
@@ -89,7 +90,7 @@ export async function POST(request) {
   }
 }
 
-export async function DELETE(request) {
+async function handleDELETE(request) {
   const url = new URL(request.url);
   let raw = url.searchParams.get('code');
   if (!raw) {
@@ -107,3 +108,9 @@ export async function DELETE(request) {
     return fail(502, 'The fund could not be removed just now: ' + errorText(e));
   }
 }
+
+// Every call is recorded in the edit log (QA-22).
+export const POST = withEditLog(handlePOST, (b) => (b.update ? 'Changed fund settings' : 'Added a fund'));
+
+// Every call is recorded in the edit log (QA-22).
+export const DELETE = withEditLog(handleDELETE, 'Removed a fund');

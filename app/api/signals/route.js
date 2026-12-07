@@ -1,6 +1,7 @@
 import { getStore } from '../../_server/engine';
 import { json, fail, readBody, errorText } from '../../_server/http';
 import { fundCodeSet, validateSignal } from '../../_server/decision';
+import { withEditLog } from '../../_server/editLog';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -21,7 +22,7 @@ export async function GET(request) {
 
 // POST { scheme_code?, sector?, direction, note, signal_date, source_url?, confidence? }
 // Entries made here are Meera's own: author is always "meera". AI items come only from the tagger.
-export async function POST(request) {
+async function handlePOST(request) {
   const body = await readBody(request);
   if (!body) return fail(400, 'The request body must be JSON.');
   const checked = validateSignal(body, await fundCodeSet());
@@ -33,3 +34,6 @@ export async function POST(request) {
     return fail(502, 'The signal could not be saved just now: ' + errorText(e));
   }
 }
+
+// Every call is recorded in the edit log (QA-22).
+export const POST = withEditLog(handlePOST, 'Added a signal');

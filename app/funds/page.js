@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { getStore, isDemo } from '../_server/engine';
 import { listFundsView } from '../_server/funds';
 import SiteHeader from '../../components/SiteHeader';
@@ -31,6 +32,10 @@ export default async function FundsPage() {
         >
           <RunButtons />
         </Section>
+        <p className="small muted" data-testid="funds-edits-link">
+          Anyone with the link can change these funds. Every change is recorded in the{' '}
+          <Link href="/edits">edit log</Link>.
+        </p>
       </main>
     </>
   );
