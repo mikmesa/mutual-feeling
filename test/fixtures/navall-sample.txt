@@ -1,0 +1,35 @@
+Scheme Code;ISIN Div Payout/ ISIN Growth;ISIN Div Reinvestment;Scheme Name;Plan;Option;Net Asset Value;Date
+
+Open Ended Schemes(Equity Scheme - Mid Cap Fund)
+
+HDFC Mutual Fund
+
+118989;INF179K01XQ0;-;HDFC Mid Cap Fund;Direct Plan;Growth Option;220.903;14-Oct-2026
+100001;INF000000001;-;HDFC Mid Cap Fund;Direct Plan;IDCW Option;45.1;14-Oct-2026
+
+Open Ended Schemes(Equity Schemes - Mid Cap Fund)
+
+Sample Mutual Fund
+
+100002;INF000000002;-;Sample Mid Cap Fund;direct plan;GROWTH;55.5;14-Oct-2026
+100003;INF000000003;-;Sample Mid Cap Fund;REGULAR PLAN;Growth;50.2;14-Oct-2026
+100004;INF000000004;-;Sample Mid Cap Fund Old;Direct Plan;Growth;N.A.;14-Oct-2026
+
+Open Ended Schemes(Other Scheme - FoF Domestic)
+
+Motilal Oswal Mutual Fund
+
+145552;INF247L01718;-;Motilal Oswal Nasdaq 100 Fund of Fund;;;67.7360;14-Oct-2026
+
+Open Ended Schemes(Overseas Fund of Funds - Fund of Funds investing overseas)
+
+Invesco Mutual Fund
+
+149961;INF205KA1AB2;-;Invesco India - Invesco EQQQ Nasdaq-100 ETF Fund of Fund;Direct Plan;Growth;30.1;14-Oct-2026
+
+Open Ended Schemes(Other Scheme - Index Funds)
+
+UTI Mutual Fund
+
+120716;INF789F01XA0;-;UTI Nifty 50 Index Fund;Direct Plan;Growth;159.31;14-Oct-2026
+100822;INF789F01XB8;-;UTI Nifty 50 Index Fund;Regular Plan;Growth;150.12;14-Oct-2026

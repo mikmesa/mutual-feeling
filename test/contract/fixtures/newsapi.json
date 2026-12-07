@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "source": "newsapi",
+    "url": "https://newsapi.org/v2/everything?q=Nifty&language=en&sortBy=publishedAt&pageSize=3",
+    "recorded": "2026-10-15"
+  },
+  "body": {
+    "status": "ok",
+    "totalResults": 1916,
+    "articles": [
+      {
+        "source": {
+          "id": null,
+          "name": "Business Standard"
+        },
+        "author": "Pravin Palande",
+        "title": "Nifty's 200-day moving average sounds alarm as market breadth thins",
+        "description": "Only 10 Nifty 50 stocks traded above their 200-day moving averages on Wednesday, down from 38 in January, signalling weakening market breadth despite movements in the benchmark index.",
+        "url": "https://www.business-standard.com/markets/news/nifty-s-200-day-moving-average-sounds-alarm-as-market-breadth-thins-126101401265_1.html",
+        "urlToImage": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-08/11/thumb/fitandfill/1200X628/1786442714-7395.jpeg",
+        "publishedAt": "2026-10-14T17:51:37Z",
+        "content": "Only 20% of Nifty 50 stocks traded above their 200-day moving averages on Wednesday, down from 76% in January, highlighting weakening market breadth."
+      },
+      {
+        "source": {
+          "id": null,
+          "name": "Ctinsider.com"
+        },
+        "author": "David Borges",
+        "title": "UConn men's basketball: Who stood out in preseason win over Syracuse? Breaking down lineup",
+        "description": "Na'jai Hines was 'most impressive player on the court' on Tuesday night, but what other UConn players stood out?",
+        "url": "https://www.ctinsider.com/sports/uconn-mens-basketball/article/syracuse-exhibition-win-player-breakdown-22476666.php?utm_medium=referral&amp;utm_campaign=yahoo_syndication",
+        "urlToImage": "https://s.yimg.com/lo/mysterio/api/47f2926deeccc79fe33991bf5e0a8d5f1017e96bf47bf08c725063978df2ced1/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fct_insider_187%2Fa798ee9dc4a2653ddfe109f893f4a2ae.jpg",
+        "publishedAt": "2026-10-14T17:22:38Z",
+        "content": "UNCASVILLE - It wasn't long ago that UConn men's basketball preseason scrimmages were typically shrouded in secrecy.\r\n\"Secret scrimmages,\" they were called, even though everyone knew they were occurr… [+8539 chars]"
+      },
+      {
+        "source": {
+          "id": null,
+          "name": "XDA Developers"
+        },
+        "author": "Samarveer Singh",
+        "title": "OBS is one of the most useful apps on my PC even if I've never streamed anything",
+        "description": "It's absolutely worth installing even if you never go live",
+        "url": "https://www.xda-developers.com/obs-is-one-of-the-most-useful-apps-on-my-pc-and-i-never-streamed-anything/",
+        "urlToImage": "https://static0.xdaimages.com/wordpress/wp-content/uploads/wm/2026/10/obs-studio-on-windows-11-dual-monitor-setup.png?w=1600&h=900&fit=crop",
+        "publishedAt": "2026-10-14T16:30:18Z",
+        "content": "I've had OBS Studio on my PC for as long as I can remember, and rightly so. It's one of the first applications I install on any fresh Windows build, and I also recommend it to practically anyone who … [+5785 chars]"
+      }
+    ]
+  }
+}

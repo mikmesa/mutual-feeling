@@ -1,0 +1,99 @@
+{
+  "weekEnding": "2026-10-09",
+  "funds": [
+    {
+      "schemeCode": "118551",
+      "name": "Franklin U. S. Opportunities Equity Active Fund of Funds - Direct Plan - Growth",
+      "shortName": "Franklin U. S. Opportunities Equity Active Fund of Funds",
+      "kind": "overseas",
+      "returns": {
+        "wow": 1.9,
+        "mom": 6.56,
+        "ytd": 20.48
+      },
+      "benchmark": {
+        "label": "S&P 500",
+        "kind": "index_fund_nav",
+        "wow": 2.33,
+        "mom": 4.06,
+        "ytd": 23.07
+      },
+      "category": {
+        "median": {
+          "wow": 1.52,
+          "mom": 0.21,
+          "ytd": 19.74
+        },
+        "peerCount": 40,
+        "limited": false
+      },
+      "attribution": {
+        "class": "broad_market",
+        "market": 2.33,
+        "segment": -0.81,
+        "selection": 0.38,
+        "vsBenchmark": -0.43,
+        "relation": "in_line"
+      },
+      "ytdVsPeers": 0.74,
+      "lagDays": 0,
+      "caveats": ["benchmark is a proxy"]
+    },
+    {
+      "schemeCode": "118989",
+      "name": "HDFC Mid Cap Fund - Direct Plan - Growth Option",
+      "shortName": "HDFC Mid Cap Fund",
+      "kind": "equity",
+      "returns": {
+        "wow": -1.25,
+        "mom": -5.36,
+        "ytd": -2.19
+      },
+      "benchmark": {
+        "label": "Nifty Midcap 150",
+        "kind": "index_fund_nav",
+        "wow": -0.18,
+        "mom": -6.03,
+        "ytd": -2.64
+      },
+      "category": {
+        "median": {
+          "wow": -0.21,
+          "mom": -5.61,
+          "ytd": 1.48
+        },
+        "peerCount": 32,
+        "limited": false
+      },
+      "attribution": {
+        "class": "fund_specific",
+        "market": -0.18,
+        "segment": -0.03,
+        "selection": -1.04,
+        "vsBenchmark": -1.07,
+        "relation": "lagged"
+      },
+      "ytdVsPeers": -3.67,
+      "lagDays": 0,
+      "caveats": []
+    }
+  ],
+  "market": [
+    {
+      "label": "Nifty 50",
+      "wow": 0.43,
+      "ytd": -13.13
+    }
+  ],
+  "headlines": [
+    {
+      "title": "Sensex surges 1,534 points to three-week high as crude prices ease",
+      "source": "The New Indian Express",
+      "date": "2026-10-15"
+    }
+  ],
+  "assessment": {
+    "label": "One fund worth watching",
+    "reason": "HDFC Mid Cap Fund is 3.67 points behind its peers this year."
+  }
+}

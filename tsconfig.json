@@ -1,0 +1,51 @@
+{
+  // One config for the engine (lib, scripts, tests: TypeScript, fully checked) and the Next.js app (app and
+  // components: still JavaScript, compiled by Next with allowJs but not type-checked until converted).
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "es2023"],
+    // Next 16 bundles with Turbopack ("bundler" resolution); tests and scripts run through tsx, which
+    // understands the same extensionless ES module imports.
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "allowJs": true,
+    // The app's .js files are compiled but not checked yet; every .ts file is checked in full.
+    "checkJs": false,
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "incremental": true,
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noUncheckedIndexedAccess": true,
+    // Off on purpose: optional fields are written as `x?: T` and assigned `undefined` in many places
+    // (for example spreading optional extras into a headline). With the flag on, every such field would
+    // need `x?: T | undefined`, which adds noise without catching a real bug in this code base.
+    "exactOptionalPropertyTypes": false,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "app/**/*.js",
+    "components/**/*.js",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": ["node_modules", ".next", ".vercel"]
+}

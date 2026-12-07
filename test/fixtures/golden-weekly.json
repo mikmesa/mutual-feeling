@@ -1,0 +1,764 @@
+{
+ "snapshots": [
+  {
+   "scheme_code": 118551,
+   "week_ending": "2026-10-09",
+   "nav": 110.805,
+   "as_of": "2026-10-09",
+   "wow": 0.3,
+   "mom": 1.53,
+   "ytd": 21,
+   "bm_wow": 0.9,
+   "bm_mom": 2.66,
+   "bm_ytd": 16.69,
+   "cat_wow": 0.57,
+   "cat_mom": 1.9,
+   "cat_ytd": 12.42,
+   "peer_count": 5,
+   "market": 0.9,
+   "segment": -0.33,
+   "selection": -0.27,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "S&P 500",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     900401,
+     900402,
+     900404,
+     900405,
+     900403
+    ],
+    "caveats": [
+     "benchmark is a proxy"
+    ]
+   }
+  },
+  {
+   "scheme_code": 118778,
+   "week_ending": "2026-10-09",
+   "nav": 169.0907,
+   "as_of": "2026-10-09",
+   "wow": -0.78,
+   "mom": 1.9,
+   "ytd": -5.08,
+   "bm_wow": -0.28,
+   "bm_mom": 2.88,
+   "bm_ytd": 9.77,
+   "cat_wow": 0.13,
+   "cat_mom": 3.91,
+   "cat_ytd": 13.64,
+   "peer_count": 4,
+   "market": -0.28,
+   "segment": null,
+   "selection": null,
+   "attribution": null,
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty Smallcap 100",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     900201,
+     900202,
+     900204,
+     900203
+    ],
+    "caveats": [
+     "limited peer data",
+     "benchmark is a proxy"
+    ]
+   }
+  },
+  {
+   "scheme_code": 118989,
+   "week_ending": "2026-10-09",
+   "nav": 222.1115,
+   "as_of": "2026-10-09",
+   "wow": -0.12,
+   "mom": 3.45,
+   "ytd": 9.94,
+   "bm_wow": -0.23,
+   "bm_mom": 2.25,
+   "bm_ytd": 7.11,
+   "cat_wow": -0.09,
+   "cat_mom": 3.31,
+   "cat_ytd": 18.65,
+   "peer_count": 5,
+   "market": -0.23,
+   "segment": 0.14,
+   "selection": -0.03,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty Midcap 150",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     900101,
+     900102,
+     900104,
+     900105,
+     900103
+    ],
+    "caveats": []
+   }
+  },
+  {
+   "scheme_code": 119016,
+   "week_ending": "2026-10-09",
+   "nav": 35.1212,
+   "as_of": "2026-10-09",
+   "wow": 0.14,
+   "mom": 0.6,
+   "ytd": 5.78,
+   "bm_wow": 0.14,
+   "bm_mom": 0.64,
+   "bm_ytd": 6.13,
+   "cat_wow": 0.14,
+   "cat_mom": 0.64,
+   "cat_ytd": 6.13,
+   "peer_count": 5,
+   "market": 0.14,
+   "segment": 0,
+   "selection": 0,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty Short Duration Debt Index",
+    "benchmarkKind": "category_median",
+    "peers": [
+     900301,
+     900302,
+     900304,
+     900305,
+     900303
+    ],
+    "caveats": [
+     "benchmark is the category median"
+    ]
+   }
+  },
+  {
+   "scheme_code": 120716,
+   "week_ending": "2026-10-09",
+   "nav": 157.1546,
+   "as_of": "2026-10-09",
+   "wow": -0.3,
+   "mom": 1.87,
+   "ytd": 4.22,
+   "bm_wow": -0.3,
+   "bm_mom": 1.87,
+   "bm_ytd": 4.22,
+   "cat_wow": -0.31,
+   "cat_mom": 1.87,
+   "cat_ytd": 4.21,
+   "peer_count": 6,
+   "market": -0.3,
+   "segment": -0.01,
+   "selection": 0.01,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty 50",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     149373,
+     146376,
+     119063,
+     148978,
+     147794,
+     149039
+    ],
+    "caveats": []
+   }
+  },
+  {
+   "scheme_code": 118551,
+   "week_ending": "2026-10-02",
+   "nav": 110.4782,
+   "as_of": "2026-10-01",
+   "wow": 0.51,
+   "mom": 1.04,
+   "ytd": 20.65,
+   "bm_wow": 1,
+   "bm_mom": 1.95,
+   "bm_ytd": 15.65,
+   "cat_wow": 0.16,
+   "cat_mom": 0.93,
+   "cat_ytd": 11.38,
+   "peer_count": 5,
+   "market": 1,
+   "segment": -0.84,
+   "selection": 0.35,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "S&P 500",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     900401,
+     900402,
+     900404,
+     900405,
+     900403
+    ],
+    "caveats": [
+     "benchmark is a proxy"
+    ]
+   }
+  },
+  {
+   "scheme_code": 118778,
+   "week_ending": "2026-10-02",
+   "nav": 170.4144,
+   "as_of": "2026-10-01",
+   "wow": 1.76,
+   "mom": 0.8,
+   "ytd": -4.34,
+   "bm_wow": 1.82,
+   "bm_mom": 1.73,
+   "bm_ytd": 10.08,
+   "cat_wow": 2,
+   "cat_mom": 2.47,
+   "cat_ytd": 13.97,
+   "peer_count": 4,
+   "market": 1.82,
+   "segment": null,
+   "selection": null,
+   "attribution": null,
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty Smallcap 100",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     900201,
+     900202,
+     900204,
+     900203
+    ],
+    "caveats": [
+     "limited peer data",
+     "benchmark is a proxy"
+    ]
+   }
+  },
+  {
+   "scheme_code": 118989,
+   "week_ending": "2026-10-02",
+   "nav": 222.3717,
+   "as_of": "2026-10-01",
+   "wow": 2.09,
+   "mom": 2.35,
+   "ytd": 10.06,
+   "bm_wow": 1.47,
+   "bm_mom": 1.23,
+   "bm_ytd": 7.35,
+   "cat_wow": 1.79,
+   "cat_mom": 2.41,
+   "cat_ytd": 18.84,
+   "peer_count": 5,
+   "market": 1.47,
+   "segment": 0.32,
+   "selection": 0.3,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty Midcap 150",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     900101,
+     900102,
+     900104,
+     900105,
+     900103
+    ],
+    "caveats": []
+   }
+  },
+  {
+   "scheme_code": 119016,
+   "week_ending": "2026-10-02",
+   "nav": 35.0734,
+   "as_of": "2026-10-01",
+   "wow": 0.14,
+   "mom": 0.62,
+   "ytd": 5.64,
+   "bm_wow": 0.15,
+   "bm_mom": 0.67,
+   "bm_ytd": 5.98,
+   "cat_wow": 0.15,
+   "cat_mom": 0.67,
+   "cat_ytd": 5.98,
+   "peer_count": 5,
+   "market": 0.15,
+   "segment": 0,
+   "selection": -0.01,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty Short Duration Debt Index",
+    "benchmarkKind": "category_median",
+    "peers": [
+     900301,
+     900302,
+     900304,
+     900305,
+     900303
+    ],
+    "caveats": [
+     "benchmark is the category median"
+    ]
+   }
+  },
+  {
+   "scheme_code": 120716,
+   "week_ending": "2026-10-02",
+   "nav": 157.6335,
+   "as_of": "2026-10-01",
+   "wow": 1.33,
+   "mom": 1.01,
+   "ytd": 4.54,
+   "bm_wow": 1.33,
+   "bm_mom": 1.01,
+   "bm_ytd": 4.54,
+   "cat_wow": 1.33,
+   "cat_mom": 1.01,
+   "cat_ytd": 4.53,
+   "peer_count": 6,
+   "market": 1.33,
+   "segment": 0,
+   "selection": 0,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty 50",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     149373,
+     146376,
+     119063,
+     148978,
+     147794,
+     149039
+    ],
+    "caveats": []
+   }
+  },
+  {
+   "scheme_code": 118551,
+   "week_ending": "2026-09-25",
+   "nav": 110.11,
+   "as_of": "2026-09-25",
+   "wow": 0.71,
+   "mom": 1.21,
+   "ytd": 20.24,
+   "bm_wow": 0.71,
+   "bm_mom": 1.27,
+   "bm_ytd": 14.93,
+   "cat_wow": 0.01,
+   "cat_mom": 0.51,
+   "cat_ytd": 11.18,
+   "peer_count": 5,
+   "market": 0.71,
+   "segment": -0.7,
+   "selection": 0.7,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "S&P 500",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     900401,
+     900402,
+     900404,
+     900405,
+     900403
+    ],
+    "caveats": [
+     "benchmark is a proxy"
+    ]
+   }
+  },
+  {
+   "scheme_code": 118778,
+   "week_ending": "2026-09-25",
+   "nav": 168.2336,
+   "as_of": "2026-09-25",
+   "wow": 0.7,
+   "mom": -0.52,
+   "ytd": -5.56,
+   "bm_wow": 0.95,
+   "bm_mom": 1.01,
+   "bm_ytd": 8.62,
+   "cat_wow": 1,
+   "cat_mom": 1.84,
+   "cat_ytd": 12.48,
+   "peer_count": 4,
+   "market": 0.95,
+   "segment": null,
+   "selection": null,
+   "attribution": null,
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty Smallcap 100",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     900201,
+     900202,
+     900204,
+     900203
+    ],
+    "caveats": [
+     "limited peer data",
+     "benchmark is a proxy"
+    ]
+   }
+  },
+  {
+   "scheme_code": 118989,
+   "week_ending": "2026-09-25",
+   "nav": 218.9768,
+   "as_of": "2026-09-25",
+   "wow": 1.08,
+   "mom": 1.04,
+   "ytd": 8.38,
+   "bm_wow": 0.73,
+   "bm_mom": 0.58,
+   "bm_ytd": 6.2,
+   "cat_wow": 1.17,
+   "cat_mom": 2.01,
+   "cat_ytd": 17.35,
+   "peer_count": 5,
+   "market": 0.73,
+   "segment": 0.44,
+   "selection": -0.09,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty Midcap 150",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     900101,
+     900102,
+     900104,
+     900105,
+     900103
+    ],
+    "caveats": []
+   }
+  },
+  {
+   "scheme_code": 119016,
+   "week_ending": "2026-09-25",
+   "nav": 35.0331,
+   "as_of": "2026-09-25",
+   "wow": 0.14,
+   "mom": 0.65,
+   "ytd": 5.51,
+   "bm_wow": 0.15,
+   "bm_mom": 0.7,
+   "bm_ytd": 5.85,
+   "cat_wow": 0.15,
+   "cat_mom": 0.7,
+   "cat_ytd": 5.85,
+   "peer_count": 5,
+   "market": 0.15,
+   "segment": 0,
+   "selection": -0.01,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty Short Duration Debt Index",
+    "benchmarkKind": "category_median",
+    "peers": [
+     900301,
+     900302,
+     900304,
+     900305,
+     900303
+    ],
+    "caveats": [
+     "benchmark is the category median"
+    ]
+   }
+  },
+  {
+   "scheme_code": 120716,
+   "week_ending": "2026-09-25",
+   "nav": 156.1358,
+   "as_of": "2026-09-25",
+   "wow": 0.65,
+   "mom": 0.44,
+   "ytd": 3.54,
+   "bm_wow": 0.65,
+   "bm_mom": 0.44,
+   "bm_ytd": 3.54,
+   "cat_wow": 0.64,
+   "cat_mom": 0.44,
+   "cat_ytd": 3.54,
+   "peer_count": 6,
+   "market": 0.65,
+   "segment": -0.01,
+   "selection": 0.01,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty 50",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     149373,
+     146376,
+     119063,
+     148978,
+     147794,
+     149039
+    ],
+    "caveats": []
+   }
+  },
+  {
+   "scheme_code": 118551,
+   "week_ending": "2026-09-18",
+   "nav": 109.3338,
+   "as_of": "2026-09-18",
+   "wow": -0.08,
+   "mom": 1.68,
+   "ytd": 19.4,
+   "bm_wow": 0.17,
+   "bm_mom": 1.09,
+   "bm_ytd": 14.12,
+   "cat_wow": 0.23,
+   "cat_mom": 1.15,
+   "cat_ytd": 10.95,
+   "peer_count": 5,
+   "market": 0.17,
+   "segment": 0.06,
+   "selection": -0.31,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "S&P 500",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     900401,
+     900402,
+     900404,
+     900405,
+     900403
+    ],
+    "caveats": [
+     "benchmark is a proxy"
+    ]
+   }
+  },
+  {
+   "scheme_code": 118778,
+   "week_ending": "2026-09-18",
+   "nav": 167.0578,
+   "as_of": "2026-09-18",
+   "wow": -0.06,
+   "mom": -0.25,
+   "ytd": -6.22,
+   "bm_wow": 0.08,
+   "bm_mom": 1.15,
+   "bm_ytd": 7.6,
+   "cat_wow": 0.34,
+   "cat_mom": 2.03,
+   "cat_ytd": 11.36,
+   "peer_count": 4,
+   "market": 0.08,
+   "segment": null,
+   "selection": null,
+   "attribution": null,
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty Smallcap 100",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     900201,
+     900202,
+     900204,
+     900203
+    ],
+    "caveats": [
+     "limited peer data",
+     "benchmark is a proxy"
+    ]
+   }
+  },
+  {
+   "scheme_code": 118989,
+   "week_ending": "2026-09-18",
+   "nav": 216.6348,
+   "as_of": "2026-09-18",
+   "wow": 0.17,
+   "mom": 1.19,
+   "ytd": 7.23,
+   "bm_wow": 0.02,
+   "bm_mom": 0.81,
+   "bm_ytd": 5.43,
+   "cat_wow": 0.32,
+   "cat_mom": 2.09,
+   "cat_ytd": 16.14,
+   "peer_count": 5,
+   "market": 0.02,
+   "segment": 0.3,
+   "selection": -0.15,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty Midcap 150",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     900101,
+     900102,
+     900104,
+     900105,
+     900103
+    ],
+    "caveats": []
+   }
+  },
+  {
+   "scheme_code": 119016,
+   "week_ending": "2026-09-18",
+   "nav": 34.9829,
+   "as_of": "2026-09-18",
+   "wow": 0.14,
+   "mom": 0.63,
+   "ytd": 5.36,
+   "bm_wow": 0.15,
+   "bm_mom": 0.69,
+   "bm_ytd": 5.68,
+   "cat_wow": 0.15,
+   "cat_mom": 0.69,
+   "cat_ytd": 5.68,
+   "peer_count": 5,
+   "market": 0.15,
+   "segment": 0,
+   "selection": -0.01,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty Short Duration Debt Index",
+    "benchmarkKind": "category_median",
+    "peers": [
+     900301,
+     900302,
+     900304,
+     900305,
+     900303
+    ],
+    "caveats": [
+     "benchmark is the category median"
+    ]
+   }
+  },
+  {
+   "scheme_code": 120716,
+   "week_ending": "2026-09-18",
+   "nav": 155.1349,
+   "as_of": "2026-09-18",
+   "wow": -0.01,
+   "mom": 0.57,
+   "ytd": 2.88,
+   "bm_wow": -0.01,
+   "bm_mom": 0.57,
+   "bm_ytd": 2.88,
+   "cat_wow": -0.01,
+   "cat_mom": 0.56,
+   "cat_ytd": 2.88,
+   "peer_count": 6,
+   "market": -0.01,
+   "segment": 0,
+   "selection": 0,
+   "attribution": "broad_market",
+   "lag_days": 0,
+   "notes": {
+    "benchmarkLabel": "Nifty 50",
+    "benchmarkKind": "index_fund_nav",
+    "peers": [
+     149373,
+     146376,
+     119063,
+     148978,
+     147794,
+     149039
+    ],
+    "caveats": []
+   }
+  }
+ ],
+ "assessment": {
+  "label": "One fund worth watching",
+  "reason": "HDFC Mid Cap Fund is 8.71 points behind its peers this year.",
+  "watch": [
+   118989
+  ]
+ },
+ "market": [
+  {
+   "label": "Nifty 50",
+   "wow": -0.3,
+   "ytd": 4.22,
+   "kind": "index_fund_nav"
+  },
+  {
+   "label": "Nifty Midcap 150",
+   "wow": -0.23,
+   "ytd": 7.11,
+   "kind": "index_fund_nav"
+  },
+  {
+   "label": "Nifty Smallcap 100",
+   "wow": -0.28,
+   "ytd": 9.77,
+   "kind": "index_fund_nav"
+  }
+ ],
+ "report": {
+  "generator": "template",
+  "funds": [
+   {
+    "code": 120716,
+    "sentences": [
+     "UTI Nifty 50 Index Fund was down 0.30% this week, up 1.87% over the past month and up 4.22% so far this year.",
+     "Over the same week its benchmark Nifty 50 was down 0.30% and similar funds were down 0.31% (middle value of 6), so the fund's return was level with the benchmark and higher than similar funds.",
+     "This looks like a market-wide move, with the fund staying close to similar funds and the benchmark."
+    ]
+   },
+   {
+    "code": 118989,
+    "sentences": [
+     "HDFC Mid Cap Fund was down 0.12% this week, up 3.45% over the past month and up 9.94% so far this year.",
+     "Over the same week its benchmark Nifty Midcap 150 was down 0.23% and similar funds were down 0.09% (middle value of 5), so the fund's return was higher than the benchmark and lower than similar funds.",
+     "This looks like a market-wide move, with the fund staying close to similar funds and the benchmark."
+    ]
+   },
+   {
+    "code": 118778,
+    "sentences": [
+     "Nippon India Small Cap Fund was down 0.78% this week, up 1.90% over the past month and down 5.08% so far this year.",
+     "Over the same week its benchmark Nifty Smallcap 100 was down 0.28%, so the fund's return was lower than the benchmark, with limited peer data.",
+     "There is not enough peer data to tell what drove this week's move (data note: limited peer data; benchmark is a proxy)."
+    ]
+   },
+   {
+    "code": 119016,
+    "sentences": [
+     "HDFC Short Term Fund was up 0.14% this week, up 0.60% over the past month and up 5.78% so far this year.",
+     "Over the same week its benchmark Nifty Short Duration Debt Index was up 0.14% and similar funds were up 0.14% (middle value of 5), so the fund's return was level with the benchmark and level with similar funds.",
+     "This looks like a market-wide move, with the fund staying close to similar funds and the benchmark (data note: benchmark is the category median)."
+    ]
+   },
+   {
+    "code": 118551,
+    "sentences": [
+     "Franklin U. S. Opportunities FoF was up 0.30% this week, up 1.53% over the past month and up 21.00% so far this year.",
+     "Over the same week its benchmark S&P 500 was up 0.90% and similar funds were up 0.57% (middle value of 5), so the fund's return was lower than the benchmark and lower than similar funds.",
+     "This looks like a market-wide move, with the fund staying close to similar funds and the benchmark (data note: benchmark is a proxy)."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,148 @@
+{
+  "weekEnding": "2026-10-16",
+  "funds": [
+    {
+      "schemeCode": "118778",
+      "name": "Nippon India Small Cap Fund - Direct Plan - Growth Plan",
+      "shortName": "Nippon India Small Cap Fund",
+      "kind": "equity",
+      "returns": {
+        "wow": -2.9,
+        "mom": -7.4,
+        "ytd": -18.6
+      },
+      "benchmark": {
+        "label": "Nifty Smallcap 250 (proxy for Smallcap 100)",
+        "kind": "index_fund_nav",
+        "wow": -1.1,
+        "mom": -6.2,
+        "ytd": -15.3
+      },
+      "category": {
+        "median": {
+          "wow": -1.4,
+          "mom": -6.5,
+          "ytd": -14.2
+        },
+        "peerCount": 28,
+        "limited": false
+      },
+      "attribution": {
+        "class": "fund_specific",
+        "market": -1.1,
+        "segment": -0.3,
+        "selection": -1.5,
+        "vsBenchmark": -1.8,
+        "relation": "lagged"
+      },
+      "ytdVsPeers": -4.4,
+      "lagDays": 0,
+      "caveats": ["benchmark is a proxy"]
+    },
+    {
+      "schemeCode": "118989",
+      "name": "HDFC Mid Cap Fund - Direct Plan - Growth Option",
+      "shortName": "HDFC Mid Cap Fund",
+      "kind": "equity",
+      "returns": {
+        "wow": -1.25,
+        "mom": -5.36,
+        "ytd": -2.19
+      },
+      "benchmark": {
+        "label": "Nifty Midcap 150",
+        "kind": "index_fund_nav",
+        "wow": -0.18,
+        "mom": -6.03,
+        "ytd": -2.64
+      },
+      "category": {
+        "median": {
+          "wow": -0.21,
+          "mom": -5.61,
+          "ytd": 1.48
+        },
+        "peerCount": 32,
+        "limited": false
+      },
+      "attribution": {
+        "class": "fund_specific",
+        "market": -0.18,
+        "segment": -0.03,
+        "selection": -1.04,
+        "vsBenchmark": -1.07,
+        "relation": "lagged"
+      },
+      "ytdVsPeers": -3.67,
+      "lagDays": 0,
+      "caveats": []
+    },
+    {
+      "schemeCode": "119016",
+      "name": "HDFC Short Term Debt Fund - Direct Plan - Growth Option",
+      "shortName": "HDFC Short Term Debt Fund",
+      "kind": "debt",
+      "returns": {
+        "wow": 0.12,
+        "mom": 0.61,
+        "ytd": 6.02
+      },
+      "benchmark": {
+        "label": "Short duration category median",
+        "kind": "category_median",
+        "wow": 0.11,
+        "mom": 0.58,
+        "ytd": 5.9
+      },
+      "category": {
+        "median": {
+          "wow": 0.11,
+          "mom": 0.58,
+          "ytd": 5.9
+        },
+        "peerCount": 4,
+        "limited": true
+      },
+      "attribution": {
+        "class": null,
+        "market": 0.11,
+        "segment": null,
+        "selection": null,
+        "vsBenchmark": 0.01,
+        "relation": null
+      },
+      "ytdVsPeers": 0.12,
+      "lagDays": 4,
+      "caveats": ["limited peer data", "latest NAV is from 2026-10-12"]
+    }
+  ],
+  "market": [
+    {
+      "label": "Nifty 50",
+      "wow": -0.85,
+      "ytd": -13.13
+    },
+    {
+      "label": "Nifty Smallcap 250",
+      "wow": -1.1,
+      "ytd": -15.3,
+      "stale": true
+    }
+  ],
+  "headlines": [
+    {
+      "title": "Small caps slide for a third week as foreign investors pull money",
+      "source": "Mint",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "Small caps rebound on bargain hunting",
+      "source": "Moneycontrol",
+      "date": "2026-10-14"
+    }
+  ],
+  "assessment": {
+    "label": "Consider reviewing your allocation",
+    "reason": "Nippon India Small Cap Fund and HDFC Mid Cap Fund have both trailed similar funds, by 4.4 and 3.67 points this year."
+  }
+}

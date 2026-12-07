@@ -1,0 +1,8 @@
+node_modules
+.next
+.vercel
+package-lock.json
+docs
+test/fixtures-web
+test/fixtures
+.data

@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+.vercel/
+*.log
+.data/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/
+.promptfoo/
+eval-results.json

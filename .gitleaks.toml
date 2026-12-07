@@ -1,0 +1,13 @@
+# gitleaks config: the default rules plus the repo's documented exceptions.
+# Run: npm run scan:secrets (needs the gitleaks binary; not installed in CI here, the node test covers the basics).
+title = "meera-mf-tracker"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Recorded public API responses and lockfiles"
+paths = [
+  '''package-lock\.json''',
+  '''test/contract/fixtures/.*''',
+]

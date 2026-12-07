@@ -1,0 +1,67 @@
+[
+  {
+    "scheme_code": "120716",
+    "name": "UTI Nifty 50 Index Fund - Direct Plan - Growth",
+    "category": "Other Scheme - Index Funds",
+    "canonical_category": "index funds",
+    "plan": "Direct",
+    "benchmark_label": null,
+    "benchmark_kind": null,
+    "benchmark_ref": null,
+    "monthly_sip": 10000,
+    "active": true,
+    "added_at": "2026-07-20T10:00:00Z"
+  },
+  {
+    "scheme_code": "127042",
+    "name": "Motilal Oswal Midcap Fund - Direct Plan - Growth",
+    "category": "Equity Scheme - Mid Cap Fund",
+    "canonical_category": "mid cap fund",
+    "plan": "Direct",
+    "benchmark_label": null,
+    "benchmark_kind": null,
+    "benchmark_ref": null,
+    "monthly_sip": 8000,
+    "active": true,
+    "added_at": "2026-07-20T10:00:00Z"
+  },
+  {
+    "scheme_code": "118778",
+    "name": "Nippon India Small Cap Fund - Direct Plan - Growth",
+    "category": "Equity Scheme - Small Cap Fund",
+    "canonical_category": "small cap fund",
+    "plan": "Direct",
+    "benchmark_label": null,
+    "benchmark_kind": null,
+    "benchmark_ref": null,
+    "monthly_sip": 8000,
+    "active": true,
+    "added_at": "2026-07-20T10:00:00Z"
+  },
+  {
+    "scheme_code": "119016",
+    "name": "HDFC Short Term Debt Fund - Direct Plan - Growth",
+    "category": "Debt Scheme - Short Duration Fund",
+    "canonical_category": "short duration fund",
+    "plan": "Direct",
+    "benchmark_label": null,
+    "benchmark_kind": null,
+    "benchmark_ref": null,
+    "monthly_sip": 5000,
+    "active": true,
+    "added_at": "2026-07-20T10:00:00Z"
+  },
+  {
+    "scheme_code": "145552",
+    "name": "Motilal Oswal Nasdaq 100 FOF - Direct Plan - Growth",
+    "category": "Other Scheme - FoF Overseas",
+    "canonical_category": "fof overseas",
+    "plan": "Direct",
+    "benchmark_label": null,
+    "benchmark_kind": null,
+    "benchmark_ref": null,
+    "monthly_sip": 5000,
+    "active": true,
+    "added_at": "2026-07-20T10:00:00Z"
+  }
+]

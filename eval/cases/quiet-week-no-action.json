@@ -1,0 +1,104 @@
+{
+  "weekEnding": "2026-10-16",
+  "funds": [
+    {
+      "schemeCode": "120716",
+      "name": "UTI Nifty 50 Index Fund - Direct Plan - Growth Option",
+      "shortName": "UTI Nifty 50 Index Fund",
+      "kind": "equity",
+      "returns": {
+        "wow": -0.82,
+        "mom": -2.1,
+        "ytd": -12.95
+      },
+      "benchmark": {
+        "label": "Nifty 50",
+        "kind": "price_index",
+        "wow": -0.85,
+        "mom": -2.2,
+        "ytd": -13.13
+      },
+      "category": {
+        "median": {
+          "wow": -0.83,
+          "mom": -2.15,
+          "ytd": -13.05
+        },
+        "peerCount": 24,
+        "limited": false
+      },
+      "attribution": {
+        "class": "broad_market",
+        "market": -0.85,
+        "segment": 0.02,
+        "selection": 0.01,
+        "vsBenchmark": 0.03,
+        "relation": "in_line"
+      },
+      "ytdVsPeers": 0.1,
+      "lagDays": 0,
+      "caveats": []
+    },
+    {
+      "schemeCode": "118551",
+      "name": "Franklin U. S. Opportunities Equity Active Fund of Funds - Direct Plan - Growth",
+      "shortName": "Franklin U. S. Opportunities Equity Active Fund of Funds",
+      "kind": "overseas",
+      "returns": {
+        "wow": 1.9,
+        "mom": 6.56,
+        "ytd": 20.48
+      },
+      "benchmark": {
+        "label": "S&P 500",
+        "kind": "index_fund_nav",
+        "wow": 2.33,
+        "mom": 4.06,
+        "ytd": 23.07
+      },
+      "category": {
+        "median": {
+          "wow": 1.52,
+          "mom": 0.21,
+          "ytd": 19.74
+        },
+        "peerCount": 40,
+        "limited": false
+      },
+      "attribution": {
+        "class": "broad_market",
+        "market": 2.33,
+        "segment": -0.81,
+        "selection": 0.38,
+        "vsBenchmark": -0.43,
+        "relation": "in_line"
+      },
+      "ytdVsPeers": 0.74,
+      "lagDays": 0,
+      "caveats": ["benchmark is a proxy"]
+    }
+  ],
+  "market": [
+    {
+      "label": "Nifty 50",
+      "wow": -0.85,
+      "ytd": -13.13
+    },
+    {
+      "label": "Nifty Midcap 150",
+      "wow": -0.4,
+      "ytd": -2.64
+    }
+  ],
+  "headlines": [
+    {
+      "title": "Markets end flat as investors await quarterly results",
+      "source": "Business Standard",
+      "date": "2026-10-16"
+    }
+  ],
+  "assessment": {
+    "label": "No action needed",
+    "reason": "Every fund moved with its market and none has trailed its peers for long."
+  }
+}

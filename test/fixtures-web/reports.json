@@ -1,0 +1,545 @@
+[
+  {
+    "week_ending": "2026-10-10",
+    "created_at": "2026-10-10T02:31:00Z",
+    "label": "One fund worth watching",
+    "reason": "Nippon India Small Cap Fund has trailed its peers in 4 of the last 4 weeks.",
+    "headline": "A mixed week: large caps steady, small caps slipped.",
+    "body": {
+      "funds": [
+        {
+          "schemeCode": "120716",
+          "name": "UTI Nifty 50 Index Fund - Direct Plan - Growth",
+          "sentences": [
+            "UTI Nifty 50 Index Fund returned -0.4% this week, -1.44% over the month and 0.4% so far this year.",
+            "Its benchmark, Nifty 50, moved -0.12% this week and similar funds moved a median -0.31%, so the fund was behind its peers.",
+            "This looks like a market-wide move; headlines point to a mixed week for Indian shares."
+          ],
+          "returns": {
+            "wow": -0.4,
+            "mom": -1.44,
+            "ytd": 0.4
+          },
+          "benchmark": {
+            "label": "Nifty 50",
+            "kind": "price_index",
+            "wow": -0.12,
+            "mom": -0.43,
+            "ytd": 3.42
+          },
+          "category": {
+            "median": {
+              "wow": -0.31,
+              "mom": -1.12,
+              "ytd": 1.41
+            },
+            "peerCount": 40
+          },
+          "attribution": {
+            "class": "broad_market",
+            "market": -0.12,
+            "segment": -0.19,
+            "selection": -0.09
+          },
+          "lagDays": 0,
+          "notes": []
+        },
+        {
+          "schemeCode": "127042",
+          "name": "Motilal Oswal Midcap Fund - Direct Plan - Growth",
+          "sentences": [
+            "Motilal Oswal Midcap Fund returned 0.75% this week, 2.7% over the month and 10.75% so far this year.",
+            "Its benchmark, Nifty Midcap 150, moved 0.28% this week and similar funds moved a median 0.38%, so the fund was ahead of its peers.",
+            "This looks like a market-wide move; headlines point to a mixed week for Indian shares."
+          ],
+          "returns": {
+            "wow": 0.75,
+            "mom": 2.7,
+            "ytd": 10.75
+          },
+          "benchmark": {
+            "label": "Nifty Midcap 150",
+            "kind": "index_fund_nav",
+            "wow": 0.28,
+            "mom": 1.01,
+            "ytd": 7.02
+          },
+          "category": {
+            "median": {
+              "wow": 0.38,
+              "mom": 1.37,
+              "ytd": 7.62
+            },
+            "peerCount": 40
+          },
+          "attribution": {
+            "class": "broad_market",
+            "market": 0.28,
+            "segment": 0.1,
+            "selection": 0.37
+          },
+          "lagDays": 0,
+          "notes": []
+        },
+        {
+          "schemeCode": "118778",
+          "name": "Nippon India Small Cap Fund - Direct Plan - Growth",
+          "sentences": [
+            "Nippon India Small Cap Fund returned -1.64% this week, -5.9% over the month and -10.76% so far this year.",
+            "Its benchmark, Nifty Smallcap 100 (proxy: Nifty Smallcap 250), moved -0.7% this week and similar funds moved a median -0.24%, so the fund was behind its peers.",
+            "This looks like something specific to this fund; headlines point to a mixed week for Indian shares."
+          ],
+          "returns": {
+            "wow": -1.64,
+            "mom": -5.9,
+            "ytd": -10.76
+          },
+          "benchmark": {
+            "label": "Nifty Smallcap 100 (proxy: Nifty Smallcap 250)",
+            "kind": "index_fund_nav",
+            "wow": -0.7,
+            "mom": -2.52,
+            "ytd": -1.8
+          },
+          "category": {
+            "median": {
+              "wow": -0.24,
+              "mom": -0.86,
+              "ytd": 2.04
+            },
+            "peerCount": 40
+          },
+          "attribution": {
+            "class": "fund_specific",
+            "market": -0.7,
+            "segment": 0.46,
+            "selection": -1.4
+          },
+          "lagDays": 0,
+          "notes": [
+            "Nifty Smallcap 250 used as the proxy for Smallcap 100."
+          ]
+        },
+        {
+          "schemeCode": "119016",
+          "name": "HDFC Short Term Debt Fund - Direct Plan - Growth",
+          "sentences": [
+            "HDFC Short Term Debt Fund returned 0.19% this week, 0.68% over the month and 5.71% so far this year.",
+            "Its benchmark, Short duration category median, moved 0.17% this week and similar funds moved a median 0.19%, so the fund was ahead of its peers.",
+            "This looks like a market-wide move; headlines point to a mixed week for Indian shares."
+          ],
+          "returns": {
+            "wow": 0.19,
+            "mom": 0.68,
+            "ytd": 5.71
+          },
+          "benchmark": {
+            "label": "Short duration category median",
+            "kind": "category_median",
+            "wow": 0.17,
+            "mom": 0.61,
+            "ytd": 6.03
+          },
+          "category": {
+            "median": {
+              "wow": 0.19,
+              "mom": 0.68,
+              "ytd": 5.91
+            },
+            "peerCount": 40
+          },
+          "attribution": {
+            "class": "broad_market",
+            "market": 0.17,
+            "segment": 0.02,
+            "selection": 0
+          },
+          "lagDays": 0,
+          "notes": [
+            "No public index series is available for short duration debt, so the category median is used as the benchmark."
+          ]
+        },
+        {
+          "schemeCode": "145552",
+          "name": "Motilal Oswal Nasdaq 100 FOF - Direct Plan - Growth",
+          "sentences": [
+            "Motilal Oswal Nasdaq 100 FOF returned 1.28% this week, 4.61% over the month and 15.52% so far this year.",
+            "Its benchmark, Nasdaq 100 (INR, index fund NAV), moved 1.28% this week and similar funds moved a median 1.32%, so the fund was behind its peers.",
+            "This looks like a market-wide move; headlines point to a mixed week for Indian shares."
+          ],
+          "returns": {
+            "wow": 1.28,
+            "mom": 4.61,
+            "ytd": 15.52
+          },
+          "benchmark": {
+            "label": "Nasdaq 100 (INR, index fund NAV)",
+            "kind": "index_fund_nav",
+            "wow": 1.28,
+            "mom": 4.61,
+            "ytd": 16.02
+          },
+          "category": {
+            "median": {
+              "wow": 1.32,
+              "mom": 4.75,
+              "ytd": 16.08
+            },
+            "peerCount": 4
+          },
+          "attribution": {
+            "class": "broad_market",
+            "market": 1.28,
+            "segment": 0.04,
+            "selection": -0.04
+          },
+          "lagDays": 4,
+          "notes": [
+            "Latest NAV is 4 days behind the other funds (overseas holdings are priced later).",
+            "Limited peer data: only 4 comparable funds."
+          ]
+        }
+      ],
+      "market": {
+        "indices": [
+          {
+            "label": "Nifty 50",
+            "wow": 0.42,
+            "note": null
+          },
+          {
+            "label": "Nifty Midcap 150",
+            "wow": -0.31,
+            "note": null
+          },
+          {
+            "label": "Nifty Smallcap 100",
+            "wow": -1.12,
+            "note": "Nifty Smallcap 250 used as the proxy for Smallcap 100."
+          }
+        ],
+        "headlines": [
+          {
+            "title": "Sensex, Nifty end week higher as banks gain",
+            "source": "Sample Wire",
+            "date": "2026-10-09",
+            "url": "https://example.com/sample-1"
+          },
+          {
+            "title": "Small caps slip for a second week on profit taking",
+            "source": "Sample Wire",
+            "date": "2026-10-08",
+            "url": "https://example.com/sample-2"
+          },
+          {
+            "title": "RBI keeps policy rate unchanged",
+            "source": "Sample Daily",
+            "date": "2026-10-07",
+            "url": "https://example.com/sample-3"
+          }
+        ]
+      },
+      "weights": [
+        {
+          "schemeCode": "120716",
+          "weight": 0.28
+        },
+        {
+          "schemeCode": "127042",
+          "weight": 0.22
+        },
+        {
+          "schemeCode": "118778",
+          "weight": 0.22
+        },
+        {
+          "schemeCode": "119016",
+          "weight": 0.14
+        },
+        {
+          "schemeCode": "145552",
+          "weight": 0.14
+        }
+      ],
+      "changes": [
+        {
+          "kind": "watch_on",
+          "code": 118989,
+          "text": "HDFC Mid Cap Fund is now on the watch list."
+        },
+        {
+          "kind": "stale",
+          "text": "Nifty Smallcap 100: Unavailable this week; last value from 2026-10-09 shown."
+        }
+      ]
+    },
+    "generator": "template",
+    "model": null
+  },
+  {
+    "week_ending": "2026-10-03",
+    "created_at": "2026-10-03T02:31:00Z",
+    "label": "No action needed",
+    "reason": "Every fund moved in line with its peers this week.",
+    "headline": "A quiet week.",
+    "body": {
+      "funds": [
+        {
+          "schemeCode": "120716",
+          "name": "UTI Nifty 50 Index Fund - Direct Plan - Growth",
+          "sentences": [
+            "UTI Nifty 50 Index Fund returned -0.4% this week, -1.44% over the month and 0.4% so far this year.",
+            "Its benchmark, Nifty 50, moved -0.12% this week and similar funds moved a median -0.31%, so the fund was behind its peers.",
+            "This looks like a market-wide move; headlines point to a mixed week for Indian shares."
+          ],
+          "returns": {
+            "wow": -0.4,
+            "mom": -1.44,
+            "ytd": 0.4
+          },
+          "benchmark": {
+            "label": "Nifty 50",
+            "kind": "price_index",
+            "wow": -0.12,
+            "mom": -0.43,
+            "ytd": 3.42
+          },
+          "category": {
+            "median": {
+              "wow": -0.31,
+              "mom": -1.12,
+              "ytd": 1.41
+            },
+            "peerCount": 40
+          },
+          "attribution": {
+            "class": "broad_market",
+            "market": -0.12,
+            "segment": -0.19,
+            "selection": -0.09
+          },
+          "lagDays": 0,
+          "notes": []
+        },
+        {
+          "schemeCode": "127042",
+          "name": "Motilal Oswal Midcap Fund - Direct Plan - Growth",
+          "sentences": [
+            "Motilal Oswal Midcap Fund returned 0.75% this week, 2.7% over the month and 10.75% so far this year.",
+            "Its benchmark, Nifty Midcap 150, moved 0.28% this week and similar funds moved a median 0.38%, so the fund was ahead of its peers.",
+            "This looks like a market-wide move; headlines point to a mixed week for Indian shares."
+          ],
+          "returns": {
+            "wow": 0.75,
+            "mom": 2.7,
+            "ytd": 10.75
+          },
+          "benchmark": {
+            "label": "Nifty Midcap 150",
+            "kind": "index_fund_nav",
+            "wow": 0.28,
+            "mom": 1.01,
+            "ytd": 7.02
+          },
+          "category": {
+            "median": {
+              "wow": 0.38,
+              "mom": 1.37,
+              "ytd": 7.62
+            },
+            "peerCount": 40
+          },
+          "attribution": {
+            "class": "broad_market",
+            "market": 0.28,
+            "segment": 0.1,
+            "selection": 0.37
+          },
+          "lagDays": 0,
+          "notes": []
+        },
+        {
+          "schemeCode": "118778",
+          "name": "Nippon India Small Cap Fund - Direct Plan - Growth",
+          "sentences": [
+            "Nippon India Small Cap Fund returned -1.64% this week, -5.9% over the month and -10.76% so far this year.",
+            "Its benchmark, Nifty Smallcap 100 (proxy: Nifty Smallcap 250), moved -0.7% this week and similar funds moved a median -0.24%, so the fund was behind its peers.",
+            "This looks like something specific to this fund; headlines point to a mixed week for Indian shares."
+          ],
+          "returns": {
+            "wow": -1.64,
+            "mom": -5.9,
+            "ytd": -10.76
+          },
+          "benchmark": {
+            "label": "Nifty Smallcap 100 (proxy: Nifty Smallcap 250)",
+            "kind": "index_fund_nav",
+            "wow": -0.7,
+            "mom": -2.52,
+            "ytd": -1.8
+          },
+          "category": {
+            "median": {
+              "wow": -0.24,
+              "mom": -0.86,
+              "ytd": 2.04
+            },
+            "peerCount": 40
+          },
+          "attribution": {
+            "class": "fund_specific",
+            "market": -0.7,
+            "segment": 0.46,
+            "selection": -1.4
+          },
+          "lagDays": 0,
+          "notes": [
+            "Nifty Smallcap 250 used as the proxy for Smallcap 100."
+          ]
+        },
+        {
+          "schemeCode": "119016",
+          "name": "HDFC Short Term Debt Fund - Direct Plan - Growth",
+          "sentences": [
+            "HDFC Short Term Debt Fund returned 0.19% this week, 0.68% over the month and 5.71% so far this year.",
+            "Its benchmark, Short duration category median, moved 0.17% this week and similar funds moved a median 0.19%, so the fund was ahead of its peers.",
+            "This looks like a market-wide move; headlines point to a mixed week for Indian shares."
+          ],
+          "returns": {
+            "wow": 0.19,
+            "mom": 0.68,
+            "ytd": 5.71
+          },
+          "benchmark": {
+            "label": "Short duration category median",
+            "kind": "category_median",
+            "wow": 0.17,
+            "mom": 0.61,
+            "ytd": 6.03
+          },
+          "category": {
+            "median": {
+              "wow": 0.19,
+              "mom": 0.68,
+              "ytd": 5.91
+            },
+            "peerCount": 40
+          },
+          "attribution": {
+            "class": "broad_market",
+            "market": 0.17,
+            "segment": 0.02,
+            "selection": 0
+          },
+          "lagDays": 0,
+          "notes": [
+            "No public index series is available for short duration debt, so the category median is used as the benchmark."
+          ]
+        },
+        {
+          "schemeCode": "145552",
+          "name": "Motilal Oswal Nasdaq 100 FOF - Direct Plan - Growth",
+          "sentences": [
+            "Motilal Oswal Nasdaq 100 FOF returned 1.28% this week, 4.61% over the month and 15.52% so far this year.",
+            "Its benchmark, Nasdaq 100 (INR, index fund NAV), moved 1.28% this week and similar funds moved a median 1.32%, so the fund was behind its peers.",
+            "This looks like a market-wide move; headlines point to a mixed week for Indian shares."
+          ],
+          "returns": {
+            "wow": 1.28,
+            "mom": 4.61,
+            "ytd": 15.52
+          },
+          "benchmark": {
+            "label": "Nasdaq 100 (INR, index fund NAV)",
+            "kind": "index_fund_nav",
+            "wow": 1.28,
+            "mom": 4.61,
+            "ytd": 16.02
+          },
+          "category": {
+            "median": {
+              "wow": 1.32,
+              "mom": 4.75,
+              "ytd": 16.08
+            },
+            "peerCount": 4
+          },
+          "attribution": {
+            "class": "broad_market",
+            "market": 1.28,
+            "segment": 0.04,
+            "selection": -0.04
+          },
+          "lagDays": 4,
+          "notes": [
+            "Latest NAV is 4 days behind the other funds (overseas holdings are priced later).",
+            "Limited peer data: only 4 comparable funds."
+          ]
+        }
+      ],
+      "market": {
+        "indices": [
+          {
+            "label": "Nifty 50",
+            "wow": 0.42,
+            "note": null
+          },
+          {
+            "label": "Nifty Midcap 150",
+            "wow": -0.31,
+            "note": null
+          },
+          {
+            "label": "Nifty Smallcap 100",
+            "wow": -1.12,
+            "note": "Nifty Smallcap 250 used as the proxy for Smallcap 100."
+          }
+        ],
+        "headlines": [
+          {
+            "title": "Sensex, Nifty end week higher as banks gain",
+            "source": "Sample Wire",
+            "date": "2026-10-09",
+            "url": "https://example.com/sample-1"
+          },
+          {
+            "title": "Small caps slip for a second week on profit taking",
+            "source": "Sample Wire",
+            "date": "2026-10-08",
+            "url": "https://example.com/sample-2"
+          },
+          {
+            "title": "RBI keeps policy rate unchanged",
+            "source": "Sample Daily",
+            "date": "2026-10-07",
+            "url": "https://example.com/sample-3"
+          }
+        ]
+      },
+      "weights": [
+        {
+          "schemeCode": "120716",
+          "weight": 0.28
+        },
+        {
+          "schemeCode": "127042",
+          "weight": 0.22
+        },
+        {
+          "schemeCode": "118778",
+          "weight": 0.22
+        },
+        {
+          "schemeCode": "119016",
+          "weight": 0.14
+        },
+        {
+          "schemeCode": "145552",
+          "weight": 0.14
+        }
+      ]
+    },
+    "generator": "template",
+    "model": null
+  }
+]

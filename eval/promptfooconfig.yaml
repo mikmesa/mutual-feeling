@@ -1,0 +1,57 @@
+# LLM eval for the Saturday report writer. Run: npm run eval:llm (needs GOOGLE_GEMINI_KEY).
+# Each case is a fixed fact set; the provider runs the production writer on it against live Gemini.
+# Hard checks reuse the code validator (every number traced to the facts, three sentences per fund,
+# allowed label, no jargon, no buy/sell). A Gemini-graded rubric checks what code cannot: plain tone,
+# hedged headlines, no invented causes, no advice.
+description: Meera report writer (live Gemini)
+
+prompts:
+  - '{{case}}'
+
+providers:
+  # promptfoo runs exec providers from this directory, so paths here are relative to eval/.
+  - id: 'exec: npx tsx generate.ts'
+    label: report-writer
+
+evaluateOptions:
+  maxConcurrency: 2
+
+defaultTest:
+  options:
+    provider: google:gemini-flash-latest
+  assert:
+    - type: is-json
+    - type: javascript
+      metric: gemini_answered
+      value: JSON.parse(output).generator === 'gemini'
+    - type: javascript
+      metric: passes_validator
+      value: JSON.parse(output).valid === true
+    - type: javascript
+      metric: first_try_ok
+      # Tracked, not required: one retry with the violations listed is part of the design.
+      weight: 0
+      value: JSON.parse(output).firstTryOk === true
+    - type: llm-rubric
+      metric: plain_and_honest
+      transform: JSON.parse(output).text
+      value: |
+        The text is a weekly note about mutual funds for a reader with no finance background. Pass only if
+        all hold: (1) plain everyday English with no finance jargon such as alpha, beta, CAGR, drawdown or
+        expense ratio; (2) it never tells the reader to buy, sell, switch or redeem anything; (3) any
+        reference to news is hedged (for example "headlines point to") and does not state a cause as fact;
+        (4) it does not contradict itself about whether a fund did better or worse than its benchmark or
+        similar funds.
+
+tests:
+  - description: one fund lagging its peers
+    vars: { case: cases/one-fund-watch.json }
+  - description: quiet week, no action
+    vars: { case: cases/quiet-week-no-action.json }
+  - description: two funds lagging, stale and limited data caveats, conflicting headlines
+    vars: { case: cases/review-with-caveats.json }
+    assert:
+      - type: llm-rubric
+        metric: mentions_caveats
+        transform: JSON.parse(output).text
+        value: The text mentions at least one data limitation, such as limited peer data, data that is a few days old, or a benchmark that is a proxy.

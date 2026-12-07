@@ -1,0 +1,144 @@
+{
+  "118778": {
+    "code": "118778",
+    "name": "Nippon India Small Cap Fund - Direct Plan - Growth",
+    "category": "Equity Scheme - Small Cap Fund",
+    "canonicalCategory": "small cap fund",
+    "plan": "Direct",
+    "option": "Growth",
+    "latestNav": 141.51,
+    "latestDate": "2026-10-14",
+    "isGrowth": true,
+    "isIdcw": false,
+    "benchmark": {
+      "label": "Nifty Smallcap 100 (proxy: Nifty Smallcap 250)",
+      "kind": "index_fund_nav",
+      "note": null
+    },
+    "peerCount": 40,
+    "valid": true,
+    "problems": []
+  },
+  "119016": {
+    "code": "119016",
+    "name": "HDFC Short Term Debt Fund - Direct Plan - Growth",
+    "category": "Debt Scheme - Short Duration Fund",
+    "canonicalCategory": "short duration fund",
+    "plan": "Direct",
+    "option": "Growth",
+    "latestNav": 33.1,
+    "latestDate": "2026-10-14",
+    "isGrowth": true,
+    "isIdcw": false,
+    "benchmark": {
+      "label": "Short duration category median",
+      "kind": "category_median",
+      "note": null
+    },
+    "peerCount": 40,
+    "valid": true,
+    "problems": []
+  },
+  "120716": {
+    "code": "120716",
+    "name": "UTI Nifty 50 Index Fund - Direct Plan - Growth",
+    "category": "Other Scheme - Index Funds",
+    "canonicalCategory": "index funds",
+    "plan": "Direct",
+    "option": "Growth",
+    "latestNav": 154.7,
+    "latestDate": "2026-10-14",
+    "isGrowth": true,
+    "isIdcw": false,
+    "benchmark": {
+      "label": "Nifty 50",
+      "kind": "price_index",
+      "note": null
+    },
+    "peerCount": 40,
+    "valid": true,
+    "problems": []
+  },
+  "122639": {
+    "code": "122639",
+    "name": "Parag Parikh Flexi Cap Fund - Direct Plan - Growth",
+    "category": "Equity Scheme - Flexi Cap Fund",
+    "canonicalCategory": "flexi cap fund",
+    "plan": "Direct",
+    "option": "Growth",
+    "latestNav": 92.41,
+    "latestDate": "2026-10-14",
+    "isGrowth": true,
+    "isIdcw": false,
+    "benchmark": {
+      "label": "Nifty 500",
+      "kind": "price_index",
+      "note": null
+    },
+    "peerCount": 40,
+    "valid": true,
+    "problems": []
+  },
+  "127042": {
+    "code": "127042",
+    "name": "Motilal Oswal Midcap Fund - Direct Plan - Growth",
+    "category": "Equity Scheme - Mid Cap Fund",
+    "canonicalCategory": "mid cap fund",
+    "plan": "Direct",
+    "option": "Growth",
+    "latestNav": 161.06,
+    "latestDate": "2026-10-14",
+    "isGrowth": true,
+    "isIdcw": false,
+    "benchmark": {
+      "label": "Nifty Midcap 150",
+      "kind": "index_fund_nav",
+      "note": null
+    },
+    "peerCount": 40,
+    "valid": true,
+    "problems": []
+  },
+  "145552": {
+    "code": "145552",
+    "name": "Motilal Oswal Nasdaq 100 FOF - Direct Plan - Growth",
+    "category": "Other Scheme - FoF Overseas",
+    "canonicalCategory": "fof overseas",
+    "plan": "Direct",
+    "option": "Growth",
+    "latestNav": 165.29,
+    "latestDate": "2026-10-14",
+    "isGrowth": true,
+    "isIdcw": false,
+    "benchmark": {
+      "label": "Nasdaq 100 (INR, index fund NAV)",
+      "kind": "index_fund_nav",
+      "note": null
+    },
+    "peerCount": 40,
+    "valid": true,
+    "problems": []
+  },
+  "199999": {
+    "code": "199999",
+    "name": "Sample Equity Fund - Direct Plan - IDCW",
+    "category": "Equity Scheme - Large Cap Fund",
+    "canonicalCategory": "large cap fund",
+    "plan": "Direct",
+    "option": "IDCW",
+    "latestNav": 21.07,
+    "latestDate": "2026-10-14",
+    "isGrowth": false,
+    "isIdcw": true,
+    "benchmark": {
+      "label": "Nifty 50",
+      "kind": "price_index",
+      "note": null
+    },
+    "peerCount": 40,
+    "valid": false,
+    "problems": [
+      "IDCW option"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "source": "finlight",
+    "url": "https://api.finlight.me/v2/articles",
+    "recorded": "2026-10-15"
+  },
+  "body": {
+    "status": "ok",
+    "page": 1,
+    "pageSize": 3,
+    "articles": [
+      {
+        "link": "https://www.reuters.com/world/india/indian-shares-set-open-higher-oil-eases-rbi-moves-support-rupee-2026-10-12/",
+        "source": "www.reuters.com",
+        "title": "Indian shares set to open higher as oil eases, RBI moves to support rupee",
+        "summary": "Indian shares are set to open higher on Monday after snapping their longest weekly losing run in 25 years on Friday, as oil prices fell on expectations of a ​Russia-Ukraine energy ceasefire and the central bank unveiled new currency-support measures.",
+        "publishDate": "2026-10-12T02:29:38.175Z",
+        "language": "en",
+        "categories": ["markets", "economy"],
+        "countries": ["IN"],
+        "images": [
+          "https://cloudfront-us-east-2.images.arcpublishing.com/reuters/CKIVTCVJBNOFBLQUV5PXX64EDU.jpg"
+        ]
+      },
+      {
+        "link": "https://www.bbc.co.uk/news/articles/c5j9kngz3j1go",
+        "source": "www.bbc.co.uk",
+        "title": "RBI raises rates amid rising inflation and global risks outlook",
+        "summary": "The hike reflects a global shift towards tighter monetary policy as central banks battle inflation fuelled by Middle East conflict.",
+        "publishDate": "2026-10-07T10:44:02.000Z",
+        "language": "en",
+        "categories": ["economy", "markets"],
+        "countries": ["IN"],
+        "images": []
+      },
+      {
+        "link": "https://www.investing.com/news/stock-market-news/india-stocks-dip-after-rbi-hikes-rates-for-first-time-in-nearly-4-yrs-4935616",
+        "source": "www.investing.com",
+        "title": "India stocks dip after RBI hikes rates for first time in nearly 4 yrs",
+        "summary": "- Indian stocks fell on Wednesday, but pared some early losses after the Reserve Bank of India hiked interest rates for the first time since early-2023 and struck a hawkish stance in the face of increasingly sticky inflation.",
+        "publishDate": "2026-10-07T05:45:08.000Z",
+        "language": "en",
+        "categories": ["markets", "economy"],
+        "countries": ["IN"],
+        "images": [
+          "https://content-media.investing.com/news/moved_small-LYNXNPEC4Q0AP_L.jpg",
+          "https://content-media.investing.com/news/moved_LYNXNPEC4Q0AP_L.jpg"
+        ]
+      }
+    ]
+  }
+}

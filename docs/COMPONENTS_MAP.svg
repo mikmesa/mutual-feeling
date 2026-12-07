@@ -1,0 +1,289 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1316" viewBox="0 0 2000 1316" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title>Components Map: Meera's Mutual Fund Tracker</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4d4d48"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d7261e"/></marker></defs>
+<rect x="0" y="0" width="2000" height="1316" fill="#fafaf7"/>
+<text x="32.0" y="44.0" font-size="26" font-weight="bold" fill="#111111" text-anchor="start">Components Map: Meera&#x27;s Mutual Fund Tracker</text>
+<text x="32.0" y="70.0" font-size="14" font-weight="normal" fill="#4d4d48" text-anchor="start">The job: every Saturday, in under two minutes, Meera knows whether each of her five funds is doing its job and whether she needs to act.</text>
+<text x="32.0" y="90.0" font-size="14" font-weight="normal" fill="#4d4d48" text-anchor="start">Her real question: &quot;Is my fund bad, or is the market bad?&quot;  Every number is computed by rules; the AI only turns those numbers into plain sentences.</text>
+<rect x="24.0" y="108.0" width="1952.0" height="112.0" rx="4" fill="#f1f1ec" stroke="#cfcfc8" stroke-width="1.0"/>
+<text x="40.0" y="132.0" font-size="13" font-weight="bold" fill="#4d4d48" text-anchor="start">ACTORS</text>
+<rect x="40.0" y="142.0" width="468.0" height="68.0" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.0"/>
+<text x="52.0" y="161.0" font-size="14" font-weight="bold" fill="#111111" text-anchor="start">Meera</text>
+<text x="102.0" y="161.0" font-size="12.5" font-weight="normal" fill="#4d4d48" text-anchor="start" font-style="italic">Investor, owns every decision</text>
+<text x="52.0" y="180.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Reads the Saturday note, adds or removes a fund, writes notes, rules</text>
+<text x="52.0" y="195.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">and decisions, confirms what was found.</text>
+<rect x="524.0" y="142.0" width="468.0" height="68.0" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.0"/>
+<text x="536.0" y="161.0" font-size="14" font-weight="bold" fill="#111111" text-anchor="start">Vercel Cron</text>
+<text x="636.4" y="161.0" font-size="12.5" font-weight="normal" fill="#4d4d48" text-anchor="start" font-style="italic">Scheduler</text>
+<text x="536.0" y="180.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Starts the daily job at 01:00 and the Saturday job at 08:00 IST,</text>
+<text x="536.0" y="195.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">with a secret key.</text>
+<rect x="1008.0" y="142.0" width="468.0" height="68.0" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.0"/>
+<text x="1020.0" y="161.0" font-size="14" font-weight="bold" fill="#111111" text-anchor="start">Builder</text>
+<text x="1086.8" y="161.0" font-size="12.5" font-weight="normal" fill="#4d4d48" text-anchor="start" font-style="italic">Owns the pipeline</text>
+<text x="1020.0" y="180.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Sets thresholds and benchmarks, loads fund holdings files, runs the</text>
+<text x="1020.0" y="195.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">replay and the AI eval.</text>
+<rect x="1492.0" y="142.0" width="468.0" height="68.0" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.0"/>
+<text x="1504.0" y="161.0" font-size="14" font-weight="bold" fill="#111111" text-anchor="start">Publishers</text>
+<text x="1596.0" y="161.0" font-size="12.5" font-weight="normal" fill="#4d4d48" text-anchor="start" font-style="italic">Outside data, read only</text>
+<text x="1504.0" y="180.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">AMFI, mfapi.in, Yahoo, news sites and the fund houses publish what</text>
+<text x="1504.0" y="195.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">the system reads.</text>
+<rect x="174.0" y="244.0" width="272.0" height="46.0" rx="4" fill="#ececE6" stroke="#111111" stroke-width="1.5"/>
+<text x="310.0" y="265.0" font-size="15" font-weight="bold" fill="#111111" text-anchor="middle">1 · TRIGGER</text>
+<text x="310.0" y="282.0" font-size="12" font-weight="normal" fill="#4d4d48" text-anchor="middle" font-style="italic">What starts it</text>
+<rect x="480.0" y="244.0" width="272.0" height="46.0" rx="4" fill="#ececE6" stroke="#111111" stroke-width="1.5"/>
+<text x="616.0" y="265.0" font-size="15" font-weight="bold" fill="#111111" text-anchor="middle">2 · INPUT</text>
+<text x="616.0" y="282.0" font-size="12" font-weight="normal" fill="#4d4d48" text-anchor="middle" font-style="italic">What comes in</text>
+<rect x="786.0" y="244.0" width="272.0" height="46.0" rx="4" fill="#ececE6" stroke="#111111" stroke-width="1.5"/>
+<text x="922.0" y="265.0" font-size="15" font-weight="bold" fill="#111111" text-anchor="middle">3 · CONTEXT</text>
+<text x="922.0" y="282.0" font-size="12" font-weight="normal" fill="#4d4d48" text-anchor="middle" font-style="italic">What it needs to judge</text>
+<rect x="1092.0" y="244.0" width="272.0" height="46.0" rx="4" fill="#ececE6" stroke="#111111" stroke-width="1.5"/>
+<text x="1228.0" y="265.0" font-size="15" font-weight="bold" fill="#111111" text-anchor="middle">4 · PROCESSING</text>
+<text x="1228.0" y="282.0" font-size="12" font-weight="normal" fill="#4d4d48" text-anchor="middle" font-style="italic">Rules, no AI</text>
+<rect x="1398.0" y="244.0" width="272.0" height="46.0" rx="4" fill="#e8eefc" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="1534.0" y="265.0" font-size="15" font-weight="bold" fill="#1d4ed8" text-anchor="middle">5 · AI</text>
+<text x="1534.0" y="282.0" font-size="12" font-weight="normal" fill="#4d4d48" text-anchor="middle" font-style="italic">Language only</text>
+<rect x="1704.0" y="244.0" width="272.0" height="46.0" rx="4" fill="#ececE6" stroke="#111111" stroke-width="1.5"/>
+<text x="1840.0" y="265.0" font-size="15" font-weight="bold" fill="#111111" text-anchor="middle">6 · OUTPUT</text>
+<text x="1840.0" y="282.0" font-size="12" font-weight="normal" fill="#4d4d48" text-anchor="middle" font-style="italic">What Meera gets</text>
+<rect x="24.0" y="306.0" width="136.0" height="164.0" rx="4" fill="#111111" stroke="#111111" stroke-width="1.0"/>
+<text x="38.0" y="336.0" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="start">Flow A</text>
+<text x="38.0" y="356.0" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="start">Saturday report</text>
+<text x="38.0" y="377.0" font-size="12" font-weight="normal" fill="#e0e0da" text-anchor="start" font-style="italic">Main flow, weekly</text>
+<rect x="174.0" y="306.0" width="272.0" height="164.0" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="186.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="198.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Vercel Cron, Saturday 08:00 IST</text>
+<text x="186.0" y="346.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="198.0" y="346.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Or Meera presses &quot;Write this week&#x27;s</text>
+<text x="198.0" y="363.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">report&quot;</text>
+<line x1="449.0" y1="388.0" x2="476.0" y2="388.0" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="480.0" y="306.0" width="272.0" height="164.0" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="492.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="504.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Price (NAV) history of her 5 funds</text>
+<text x="492.0" y="346.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="504.0" y="346.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Up to 40 similar funds per category</text>
+<text x="504.0" y="363.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">(AMFI)</text>
+<text x="492.0" y="379.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="504.0" y="379.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Index moves: Nifty 50, Midcap 150,</text>
+<text x="504.0" y="396.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Smallcap</text>
+<text x="492.0" y="412.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="504.0" y="412.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">This week&#x27;s market headlines</text>
+<line x1="755.0" y1="388.0" x2="782.0" y2="388.0" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="786.0" y="306.0" width="272.0" height="164.0" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="798.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="810.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Benchmark for each fund, with any</text>
+<text x="810.0" y="346.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">stand-in named</text>
+<text x="798.0" y="363.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="810.0" y="363.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Noise band and the watch rule (behind</text>
+<text x="810.0" y="379.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">peers 3 of 4 weeks)</text>
+<text x="798.0" y="396.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="810.0" y="396.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Last 4 to 12 weeks and last</text>
+<text x="810.0" y="412.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Saturday&#x27;s report</text>
+<text x="798.0" y="429.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="810.0" y="429.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Her SIP amounts, rules and check-back</text>
+<text x="810.0" y="445.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">dates</text>
+<line x1="1061.0" y1="388.0" x2="1088.0" y2="388.0" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="1092.0" y="306.0" width="272.0" height="164.0" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="1104.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1116.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Week, month, year-to-date returns</text>
+<text x="1104.0" y="346.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1116.0" y="346.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Split each move: market, segment,</text>
+<text x="1116.0" y="363.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">this fund</text>
+<text x="1104.0" y="379.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1116.0" y="379.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Watch list and one of three labels</text>
+<text x="1104.0" y="396.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1116.0" y="396.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">What changed since last Saturday</text>
+<text x="1104.0" y="412.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1116.0" y="412.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Check every AI number; else a fixed</text>
+<text x="1116.0" y="429.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">template</text>
+<line x1="1367.0" y1="388.0" x2="1394.0" y2="388.0" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="1398.0" y="306.0" width="272.0" height="164.0" rx="4" fill="#eef3ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="1410.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1422.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Gemini Flash rewrites the computed</text>
+<text x="1422.0" y="346.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">facts as 3 plain sentences per fund</text>
+<text x="1422.0" y="363.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">and the reason in plain words</text>
+<text x="1410.0" y="379.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1422.0" y="379.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Cannot change a number or the label;</text>
+<text x="1422.0" y="396.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">hedges headlines</text>
+<line x1="1673.0" y1="388.0" x2="1700.0" y2="388.0" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="1704.0" y="306.0" width="272.0" height="164.0" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="1716.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1728.0" y="330.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Telegram note: label first, what</text>
+<text x="1728.0" y="346.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">changed, 3 sentences per fund, not-</text>
+<text x="1728.0" y="363.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">advice line</text>
+<text x="1716.0" y="379.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1728.0" y="379.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Report and history pages</text>
+<text x="1716.0" y="396.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1728.0" y="396.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Saved for next week&#x27;s comparison</text>
+<line x1="1394.0" y1="414.0" x2="1367.0" y2="414.0" stroke="#d7261e" stroke-width="1.8" marker-end="url(#ahr)"/>
+<text x="1381.0" y="432.0" font-size="11" font-weight="normal" fill="#d7261e" text-anchor="middle" font-style="italic">check</text>
+<rect x="24.0" y="484.0" width="136.0" height="114.5" rx="4" fill="#33332f" stroke="#111111" stroke-width="1.0"/>
+<text x="38.0" y="514.0" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="start">Flow B</text>
+<text x="38.0" y="534.0" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="start">Daily check</text>
+<text x="38.0" y="555.0" font-size="12" font-weight="normal" fill="#e0e0da" text-anchor="start" font-style="italic">Prices and blind</text>
+<text x="38.0" y="570.0" font-size="12" font-weight="normal" fill="#e0e0da" text-anchor="start" font-style="italic">spots</text>
+<rect x="174.0" y="484.0" width="272.0" height="114.5" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="186.0" y="508.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="198.0" y="508.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Vercel Cron, daily 01:00 IST, after</text>
+<text x="198.0" y="524.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">AMFI publishes</text>
+<line x1="449.0" y1="541.2" x2="476.0" y2="541.2" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="480.0" y="484.0" width="272.0" height="114.5" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="492.0" y="508.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="504.0" y="508.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Latest price of each fund</text>
+<text x="492.0" y="524.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="504.0" y="524.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">AMFI&#x27;s full scheme list</text>
+<text x="492.0" y="541.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="504.0" y="541.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">News search per fund for event words</text>
+<line x1="755.0" y1="541.2" x2="782.0" y2="541.2" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="786.0" y="484.0" width="272.0" height="114.5" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="798.0" y="508.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="810.0" y="508.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Six blind spots the numbers cannot</text>
+<text x="810.0" y="524.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">see</text>
+<text x="798.0" y="541.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="810.0" y="541.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Fixed keyword topics: manager change,</text>
+<text x="810.0" y="557.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">merger, suspension, limits,</text>
+<text x="810.0" y="574.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">downgrade, benchmark change</text>
+<line x1="1061.0" y1="541.2" x2="1088.0" y2="541.2" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="1092.0" y="484.0" width="272.0" height="114.5" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="1104.0" y="508.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1116.0" y="508.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Save the day&#x27;s price</text>
+<text x="1104.0" y="524.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1116.0" y="524.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Compare her schemes with AMFI&#x27;s list</text>
+<text x="1104.0" y="541.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1116.0" y="541.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Match headlines that name the fund</text>
+<text x="1116.0" y="557.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">and a topic</text>
+<line x1="1367.0" y1="541.2" x2="1394.0" y2="541.2" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="1398.0" y="484.0" width="272.0" height="114.5" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1.4"/>
+<text x="1410.0" y="508.0" font-size="12.5" font-weight="normal" fill="#4d4d48" text-anchor="start">•</text>
+<text x="1422.0" y="508.0" font-size="12.5" font-weight="normal" fill="#4d4d48" text-anchor="start">No AI in this flow: matches are</text>
+<text x="1422.0" y="524.5" font-size="12.5" font-weight="normal" fill="#4d4d48" text-anchor="start">literal, so each one can be checked</text>
+<line x1="1673.0" y1="541.2" x2="1700.0" y2="541.2" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="1704.0" y="484.0" width="272.0" height="114.5" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="1716.0" y="508.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1728.0" y="508.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Items marked &quot;Found automatically,</text>
+<text x="1728.0" y="524.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">not confirmed&quot;</text>
+<text x="1716.0" y="541.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1728.0" y="541.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Blind-spot status on each fund page:</text>
+<text x="1728.0" y="557.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">found, nothing found, or not checked</text>
+<rect x="24.0" y="612.5" width="136.0" height="124.0" rx="4" fill="#33332f" stroke="#111111" stroke-width="1.0"/>
+<text x="38.0" y="642.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="start">Flow C</text>
+<text x="38.0" y="662.5" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="start">Meera changes</text>
+<text x="38.0" y="679.5" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="start">her funds</text>
+<text x="38.0" y="700.5" font-size="12" font-weight="normal" fill="#e0e0da" text-anchor="start" font-style="italic">Booklet</text>
+<text x="38.0" y="715.5" font-size="12" font-weight="normal" fill="#e0e0da" text-anchor="start" font-style="italic">requirement 10</text>
+<rect x="174.0" y="612.5" width="272.0" height="124.0" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="186.0" y="636.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="198.0" y="636.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Meera types a scheme code on the</text>
+<text x="198.0" y="653.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Funds page</text>
+<text x="186.0" y="669.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="198.0" y="669.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Or writes a note, rule or decision</text>
+<line x1="449.0" y1="674.5" x2="476.0" y2="674.5" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="480.0" y="612.5" width="272.0" height="124.0" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="492.0" y="636.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="504.0" y="636.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">The scheme code, SIP amount, or her</text>
+<text x="504.0" y="653.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">note with a reason</text>
+<line x1="755.0" y1="674.5" x2="782.0" y2="674.5" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="786.0" y="612.5" width="272.0" height="124.0" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="798.0" y="636.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="810.0" y="636.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Growth options only; IDCW refused</text>
+<text x="798.0" y="653.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="810.0" y="653.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Benchmark map and category rules</text>
+<line x1="1061.0" y1="674.5" x2="1088.0" y2="674.5" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="1092.0" y="612.5" width="272.0" height="124.0" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="1104.0" y="636.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1116.0" y="636.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Check the code live on mfapi.in</text>
+<text x="1104.0" y="653.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1116.0" y="653.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Show name, category, price and</text>
+<text x="1116.0" y="669.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">benchmark before saving</text>
+<line x1="1367.0" y1="674.5" x2="1394.0" y2="674.5" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="1398.0" y="612.5" width="272.0" height="124.0" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1.4"/>
+<text x="1410.0" y="636.5" font-size="12.5" font-weight="normal" fill="#4d4d48" text-anchor="start">•</text>
+<text x="1422.0" y="636.5" font-size="12.5" font-weight="normal" fill="#4d4d48" text-anchor="start">No AI: the check is exact</text>
+<line x1="1673.0" y1="674.5" x2="1700.0" y2="674.5" stroke="#4d4d48" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="1704.0" y="612.5" width="272.0" height="124.0" rx="4" fill="#ffffff" stroke="#8a8a82" stroke-width="1"/>
+<text x="1716.0" y="636.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1728.0" y="636.5" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Fund saved or removed; history kept</text>
+<text x="1716.0" y="653.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1728.0" y="653.0" font-size="12.5" font-weight="normal" fill="#33332f" text-anchor="start">Next Saturday&#x27;s report includes it</text>
+<rect x="24.0" y="754.5" width="1952.0" height="64.0" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.0"/>
+<text x="40.0" y="776.5" font-size="13" font-weight="bold" fill="#111111" text-anchor="start">TOOLS</text>
+<text x="92.0" y="776.5" font-size="12.5" font-weight="normal" fill="#4d4d48" text-anchor="start" font-style="italic">chosen last, once the six components were settled</text>
+<text x="40.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Vercel Cron + Next.js 16 on Vercel</text>
+<text x="40.0" y="811.5" font-size="11" font-weight="normal" fill="#1d4ed8" text-anchor="start" font-family="'SFMono-Regular', Menlo, Consolas, monospace">vercel.json</text>
+<text x="280.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Neon Postgres</text>
+<text x="280.0" y="811.5" font-size="11" font-weight="normal" fill="#1d4ed8" text-anchor="start" font-family="'SFMono-Regular', Menlo, Consolas, monospace">db/schema.sql</text>
+<text x="520.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">mfapi.in</text>
+<text x="520.0" y="811.5" font-size="11" font-weight="normal" fill="#1d4ed8" text-anchor="start" font-family="'SFMono-Regular', Menlo, Consolas, monospace">lib/sources/mfapi.ts</text>
+<text x="760.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">AMFI NAVAll</text>
+<text x="760.0" y="811.5" font-size="11" font-weight="normal" fill="#1d4ed8" text-anchor="start" font-family="'SFMono-Regular', Menlo, Consolas, monospace">lib/sources/amfi.ts</text>
+<text x="1000.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Yahoo chart API</text>
+<text x="1000.0" y="811.5" font-size="11" font-weight="normal" fill="#1d4ed8" text-anchor="start" font-family="'SFMono-Regular', Menlo, Consolas, monospace">lib/sources/indices.ts</text>
+<text x="1240.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">finlight, GNews, Google News RSS</text>
+<text x="1240.0" y="811.5" font-size="11" font-weight="normal" fill="#1d4ed8" text-anchor="start" font-family="'SFMono-Regular', Menlo, Consolas, monospace">lib/sources/news.ts</text>
+<text x="1480.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Gemini Flash</text>
+<text x="1480.0" y="811.5" font-size="11" font-weight="normal" fill="#1d4ed8" text-anchor="start" font-family="'SFMono-Regular', Menlo, Consolas, monospace">lib/gemini.ts</text>
+<text x="1720.0" y="796.5" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Telegram Bot API</text>
+<text x="1720.0" y="811.5" font-size="11" font-weight="normal" fill="#1d4ed8" text-anchor="start" font-family="'SFMono-Regular', Menlo, Consolas, monospace">lib/telegram.ts</text>
+<rect x="24.0" y="836.5" width="640.0" height="174.0" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text x="40.0" y="862.5" font-size="14" font-weight="bold" fill="#111111" text-anchor="start">WHAT THE SYSTEM DOES</text>
+<text x="40.0" y="888.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="52.0" y="888.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Fetches prices, peers, index moves and headlines on a schedule</text>
+<text x="40.0" y="906.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="52.0" y="906.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Computes every return, comparison and split by fixed rules</text>
+<text x="40.0" y="924.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="52.0" y="924.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Sets the label by rules: the same facts always give the same answer</text>
+<text x="40.0" y="942.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="52.0" y="942.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Writes &quot;what changed&quot; and checks every number the AI writes (to 0.01)</text>
+<text x="40.0" y="960.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="52.0" y="960.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Sends the note; files what the watcher finds, unconfirmed</text>
+<rect x="680.0" y="836.5" width="640.0" height="174.0" rx="4" fill="#eef3ff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="696.0" y="862.5" font-size="14" font-weight="bold" fill="#1d4ed8" text-anchor="start">WHERE AI ADDS VALUE</text>
+<text x="696.0" y="888.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="708.0" y="888.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Turns the computed facts into three plain sentences per fund</text>
+<text x="696.0" y="906.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="708.0" y="906.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Rewords the label&#x27;s reason without changing a number</text>
+<text x="696.0" y="924.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="708.0" y="924.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Writes a one-line headline for the week</text>
+<text x="696.0" y="942.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="708.0" y="942.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Maker-checker: Gemini is the maker of the words; code is the checker of the numbers,</text>
+<text x="708.0" y="960.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">with one retry and then a fixed template</text>
+<rect x="1336.0" y="836.5" width="640.0" height="174.0" rx="4" fill="#fff6f5" stroke="#d7261e" stroke-width="1.6"/>
+<text x="1352.0" y="862.5" font-size="14" font-weight="bold" fill="#d7261e" text-anchor="start">WHAT STAYS HUMAN</text>
+<text x="1352.0" y="888.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1364.0" y="888.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Meera decides whether to do anything; the system never says buy, sell, switch or redeem</text>
+<text x="1352.0" y="906.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1364.0" y="906.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">She confirms or ignores each item found automatically</text>
+<text x="1352.0" y="924.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1364.0" y="924.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">She adds or removes funds and writes her own rules</text>
+<text x="1352.0" y="942.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1364.0" y="942.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Every decision in her journal needs her own reason</text>
+<text x="1352.0" y="960.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1364.0" y="960.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">The builder owns the thresholds and the run log</text>
+<line x1="1328.0" y1="826.5" x2="1328.0" y2="1020.5" stroke="#d7261e" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="32.0" y="1036.5" font-size="14" font-weight="bold" fill="#d7261e" text-anchor="start">HUMAN BOUNDARY (THE CUT)</text>
+<text x="270.0" y="1036.5" font-size="13.5" font-weight="normal" fill="#111111" text-anchor="start">The automation stops at information. The highest risk (checks 7 and 8 in BRIEF) is Meera acting on a wrong number or an invented reason, so numbers never come from the AI, the label never comes from the AI, and nothing is bought or sold for</text>
+<text x="270.0" y="1054.5" font-size="13.5" font-weight="normal" fill="#111111" text-anchor="start">her. Human-in-the-loop level: L2 Prepare for the report text (AI drafts, code checks), L3 Approve for anything found automatically (stays &quot;not confirmed&quot; until she confirms), and the action itself stays with Meera. The site has no login; its</text>
+<text x="270.0" y="1072.5" font-size="13.5" font-weight="normal" fill="#111111" text-anchor="start">write routes are open by design.</text>
+<rect x="24" y="1106.5" width="1952" height="186.0" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="40.0" y="1132.5" font-size="14" font-weight="bold" fill="#111111" text-anchor="start">WHY EACH CHOICE</text>
+<text x="40.0" y="1158.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="52.0" y="1158.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Rules before AI: the label and every number come from code, so the same week always gets the same answer and every answer can be traced to</text>
+<text x="52.0" y="1176.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">a rule.</text>
+<text x="1008.0" y="1158.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1020.0" y="1158.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Three-way split (market, segment, this fund): answers &quot;fund or market?&quot; directly, which a single return number cannot.</text>
+<text x="40.0" y="1198.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="52.0" y="1198.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Median of up to 40 similar funds from AMFI: the real category, and one odd fund cannot move it.</text>
+<text x="1008.0" y="1180.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1020.0" y="1180.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Index fund price as the benchmark: net of costs with dividends reinvested, fairer than a price index; any stand-in is named in the note.</text>
+<text x="40.0" y="1220.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="52.0" y="1220.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Gemini Flash only rephrases (exam rule); the number checker and the template mean a report always ships and nothing is invented.</text>
+<text x="1008.0" y="1202.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1020.0" y="1202.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">&quot;What changed&quot; first: most Saturdays nothing changes, so a quiet week reads in seconds instead of 15 sentences.</text>
+<text x="40.0" y="1242.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="52.0" y="1242.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Keyword watcher instead of AI: literal, checkable matches on public sources; low confidence and unconfirmed by design.</text>
+<text x="1008.0" y="1224.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1020.0" y="1224.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Telegram: the channel Meera already uses, free and open to bots. Neon: serverless Postgres with throwaway test copies.</text>
+<text x="40.0" y="1264.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="52.0" y="1264.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Label replay over 64 past Saturdays: measures whether the watch flag carried information before anyone relies on it.</text>
+<text x="1008.0" y="1246.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">•</text>
+<text x="1020.0" y="1246.5" font-size="13" font-weight="normal" fill="#33332f" text-anchor="start">Three flows, one map: the report, the daily check and her own edits are separate triggers, so each can fail without stopping the others.</text>
+</svg>
