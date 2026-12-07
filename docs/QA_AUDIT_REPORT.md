@@ -48,7 +48,7 @@ The audit found and fixed:
 
 - **P0-2:** because the site is public with no sign-in (the owner's explicit choice), anyone with the link can change the fund list, benchmarks, SIP amounts and journal entries.
 - A one-setting fix is built and tested: `APP_PASSCODE` + `PUBLIC_READS=1` keeps reading public and locks changes to the owner.
-- It is **not switched on**, because it reverses a decision the owner made.
+- It is **not switched on**. On 7 Dec 2026, after this audit, the owner decided to keep the site publicly editable. This is recorded as an **accepted risk**, not a fixed defect.
 
 ---
 
@@ -61,7 +61,7 @@ Status: **Fixed** = code changed, regression test added, deployed. **Open** = di
 | ID | Defect | Evidence | Status |
 |---|---|---|---|
 | P0-1 / QA-16 | Anyone could POST `/api/run` in a loop. That would: (a) burn Gemini, news and Vercel quota, (b) send Telegram messages to Meera (`sendTelegram:true` was accepted from the body), (c) race two writers on the same report. | `app/api/run/route.js`, security review | **Fixed**: `/api/run` never sends Telegram; only the authenticated cron does. A 10-minute cooldown per job kind is stored in the database, so it holds across serverless instances. |
-| P0-2 / QA-18 | No sign-in means any stranger can add or remove funds, re-point a benchmark, change SIP amounts, disable rules, write journal entries marked as Meera's, and import fake exposure. Reports built afterwards would be silently wrong. | `app/api/funds`, `rules`, `signals`, `decisions`, `exposure/import` | **Open, owner decision.** Mitigation built and tested (`PUBLIC_READS` mode, `test/security/proxy-modes.test.ts`). To turn it on, set `APP_PASSCODE` and `PUBLIC_READS=1` in Vercel production. |
+| P0-2 / QA-18 | No sign-in means any stranger can add or remove funds, re-point a benchmark, change SIP amounts, disable rules, write journal entries marked as Meera's, and import fake exposure. Reports built afterwards would be silently wrong. | `app/api/funds`, `rules`, `signals`, `decisions`, `exposure/import` | **Accepted risk (owner decision, 7 Dec 2026).** Mitigation built and tested but not enabled (`PUBLIC_READS` mode, `test/security/proxy-modes.test.ts`). To turn it on, set `APP_PASSCODE` and `PUBLIC_READS=1` in Vercel production. |
 
 ### P1: High
 
@@ -222,7 +222,7 @@ All dates are ISO strings computed in UTC, and the IST wall clock is derived as 
 | Cron endpoints | `CRON_SECRET` as a Bearer token, compared in constant time, never in the query string. Without it: 401 (verified live). |
 | Supabase RLS (verified live) | RLS is on for **all 11** `mf` tables with 0 policies. `anon` and `authenticated` have no table privileges and no usage on schema `mf`. The app connects as the `mf_app` role, never the service role. |
 | Dependencies | `npm audit --omit=dev`: 0 vulnerabilities. Next 16.4.6. |
-| Writes by strangers | **Open P0-2**, see B. |
+| Writes by strangers | **P0-2, accepted risk** (owner decision), see B. |
 
 ---
 
@@ -245,7 +245,7 @@ The results below are from checks run after this audit's deploy. See the final s
 
 ## G. Remaining limitations (candid)
 
-1. **Anyone can edit (P0-2)** until the owner enables `PUBLIC_READS` with a passcode.
+1. **Anyone can edit (P0-2).** The owner has chosen to keep it that way. Any report can be wrong if someone changes the inputs, and nothing records who did.
 2. **Gemini is off in production.** Reports are template text: accurate, but plain.
 3. **No scheduled run has executed yet.** The cron is configured, but there is no evidence of a successful unattended run.
 4. **Benchmarks are proxies.**
@@ -264,7 +264,9 @@ The results below are from checks run after this audit's deploy. See the final s
 
 ## H. Release recommendation
 
-**READY FOR DEMONSTRATION.**
+**NOT READY** for unsupervised use, under this audit's own rubric (a critical problem remains). The core workflows are demonstrable.
+
+The grade was first given as "Ready for demonstration". It was revised after a devil's-advocate review: P0-2 is critical, and the owner has accepted it rather than closed it.
 
 **What is ready:**
 
@@ -273,9 +275,9 @@ The results below are from checks run after this audit's deploy. See the final s
 - The AI layer cannot override the rules.
 - Missing or stale data now produces "inconclusive" rather than reassurance.
 
-**What blocks "Conditionally ready" or "Production ready":**
+**What blocks a higher grade:**
 
-- Open P0-2: public writes. Enabling `PUBLIC_READS` with `APP_PASSCODE` would close it.
+- P0-2, public writes, accepted by the owner. Enabling `PUBLIC_READS` with `APP_PASSCODE` would close it whenever that decision changes.
 - No observed successful scheduled run.
 - Gemini has not been exercised live.
 
