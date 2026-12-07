@@ -58,10 +58,10 @@ export const INDEX_SYMBOLS: Readonly<Record<MarketIndexKey, MarketIndexConfig>> 
   },
   SMALLCAP100: {
     label: 'Nifty Smallcap 100',
-    // ^CNXSC returns about one point per range and is unusable; Smallcap 250 is the documented proxy.
-    yahoo: ['^CNXSC', 'NIFTYSMLCAP250.NS'],
-    proxyLabel: 'Nifty Smallcap 250',
-    fund: { code: 147623, name: 'Motilal Oswal Nifty Smallcap 250 Index Fund - Direct Plan - Growth' },
+    // ^CNXSC returns about one point per range and is unusable, so the Nifty Smallcap 100 ETF's daily NAV
+    // (public AMFI data via mfapi) measures the index: the real index, after the ETF's small costs.
+    yahoo: ['^CNXSC'],
+    fund: { code: 153837, name: 'Zerodha CASE Nifty Smallcap 100 ETF - Direct Plan' },
   },
 };
 

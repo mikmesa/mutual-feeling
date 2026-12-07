@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { getIndexSeries, parseYahoo } from '../../lib/sources/indices';
 import { getHeadlines, parseRss, dedupe } from '../../lib/sources/news';
 import { response, makeFetch } from '../fixtures/mockFetch';
-import { must, schemeCodeOf, symbolOf } from '../helpers';
+import { must, schemeCodeOf } from '../helpers';
 
 function yahooChart(n: number): unknown {
   const start = Date.parse('2026-06-01T03:45:00Z') / 1000;
@@ -42,13 +42,25 @@ test('getIndexSeries: Yahoo price index when it works', async () => {
   assert.equal(r.series.length, 29);
 });
 
-test('getIndexSeries: ^CNXSC with one point falls back to the Smallcap 250 symbol and says so', async () => {
+test('getIndexSeries: ^CNXSC with one point falls back to the Nifty Smallcap 100 ETF NAV, with no proxy', async () => {
+  const navs = Array.from({ length: 30 }, (_, i) => ({
+    date: new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10).split('-').reverse().join('-'),
+    nav: String(10 + i / 10),
+  })).reverse();
   const r = await getIndexSeries('SMALLCAP100', {
-    fetchImpl: async (u) => response(200, yahooChart(u.includes('CNXSC') ? 1 : 30)),
+    fetchImpl: async (u) =>
+      u.includes('CNXSC')
+        ? response(200, yahooChart(1))
+        : response(200, {
+            meta: { scheme_name: 'Zerodha CASE Nifty Smallcap 100 ETF - Direct Plan' },
+            data: navs,
+            status: 'SUCCESS',
+          }),
   });
-  assert.equal(r.kind, 'price_index');
-  assert.equal(symbolOf(r.ref), 'NIFTYSMLCAP250.NS');
-  assert.match(r.note, /Nifty Smallcap 250 used as the proxy for Smallcap 100/);
+  assert.equal(r.kind, 'index_fund_nav');
+  assert.equal(r.label, 'Nifty Smallcap 100');
+  assert.doesNotMatch(r.note, /proxy/);
+  assert.match(r.note, /Smallcap 100 ETF/);
 });
 
 test('getIndexSeries: Yahoo 429 falls back to an index fund NAV from mfapi', async () => {
@@ -56,7 +68,7 @@ test('getIndexSeries: Yahoo 429 falls back to an index fund NAV from mfapi', asy
   const r = await getIndexSeries('MIDCAP150', { fetchImpl });
   assert.equal(r.kind, 'index_fund_nav');
   assert.equal(schemeCodeOf(r.ref), 147622);
-  assert.match(r.note, /Yahoo was unavailable/);
+  assert.match(r.note, /Yahoo had no usable series/);
   assert.ok(r.series.length > 100);
 });
 

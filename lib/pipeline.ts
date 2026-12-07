@@ -821,7 +821,8 @@ export async function runWeekly({
         provider: env.NEWS_API_PROVIDER,
         finlightKey: env.FINLIGHT_API_KEY,
         fetchImpl,
-        now,
+        // Only the report's own week: a late or re-run report must not quote later news.
+        now: new Date(Math.min(now.getTime(), Date.parse(`${we}T18:30:00Z`))),
         max: 8,
       });
       headlines = got.headlines;
@@ -870,6 +871,7 @@ export async function runWeekly({
         returns: f.returns,
         benchmark: { ...f.benchmark, note: snap?.notes.benchmarkNote ?? '' },
         category_median: f.category.median,
+        category_mean: (snap?.notes.categoryMean as Partial<WindowValues> | undefined) ?? {},
         peerCount: f.category.peerCount,
         attribution: f.attribution,
         ytdVsPeers: f.ytdVsPeers,

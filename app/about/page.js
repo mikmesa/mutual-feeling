@@ -46,8 +46,8 @@ export default function AboutPage() {
               limited and does not judge the fund on it.
             </li>
             <li>
-              If the site has to use a stand-in (for example the Nifty Smallcap 250 for the Smallcap 100), the
-              report says so under &ldquo;Data caveats&rdquo;.
+              If the site has to use a stand-in (for example the S&P 500 for an overseas fund whose own index
+              has no public series), the report says so under &ldquo;Data caveats&rdquo;.
             </li>
           </ul>
         </Section>

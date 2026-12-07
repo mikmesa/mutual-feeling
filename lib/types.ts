@@ -565,6 +565,8 @@ export interface ReportFund {
   returns: WindowValues;
   benchmark: FactBenchmark & { note: string };
   category_median: Partial<WindowValues>;
+  /** Plain average of the same peers (the brief's "category average"); the median is the comparison used. */
+  category_mean?: Partial<WindowValues>;
   peerCount: number;
   attribution: FactAttribution;
   ytdVsPeers: number | null | undefined;

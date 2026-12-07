@@ -251,7 +251,7 @@ The results below are from checks run after this audit's deploy. See the final s
 3. **No scheduled run has been observed yet.** The cron route works when called with the production secret (follow-up, section I), but Vercel's own scheduler has not yet fired one; the first is due 01:00 IST on 8 Dec 2026. `/api/health` now reports `dailyStale` / `weeklyStale`, so a silent failure is visible.
 4. **Benchmarks are proxies.**
    - Index-fund NAVs are used instead of TRI indices, so tracking error and expenses are included.
-   - Smallcap 100 is proxied by Smallcap 250.
+   - Smallcap 100 is proxied by Smallcap 250. (Fixed after the audit: small-cap funds now use their stated benchmark, Nifty Smallcap 250, and the market strip measures Smallcap 100 with a Smallcap 100 ETF.)
    - The overseas fund is compared with the S&P 500 in rupees, not its own stated index.
    - The short-duration debt fund is compared with its category median.
 5. **Peer medians have biases:** an alphabetical cap of 40, survivorship bias and equal weighting (section C).

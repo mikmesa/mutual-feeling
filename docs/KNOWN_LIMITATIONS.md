@@ -6,7 +6,7 @@
 2. **Short-duration debt has no index benchmark**; the category median is used and labelled.
 3. **Category figure is a median of today's category members**, so funds that closed or merged are missing
    (survivorship bias), and at most 40 peers are sampled.
-4. **Market strip is price-return** (Yahoo), labelled as such; Smallcap 100 is replaced by Smallcap 250.
+4. **Market strip is price-return** (Yahoo), labelled as such; Smallcap 100 is measured with the Zerodha Nifty Smallcap 100 ETF's daily NAV (153837) because Yahoo's series is unusable. Small-cap funds are compared with their stated benchmark, Nifty Smallcap 250.
 5. **mfapi.in is unofficial** (no SLA); AMFI is used for identity and the scheme list.
 6. **Fund-level returns only.** Meera's personal SIP XIRR needs her transactions, which v1 does not store.
 7. **IDCW options are refused** rather than supported (their NAV falls on payouts).

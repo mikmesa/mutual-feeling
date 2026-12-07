@@ -11,7 +11,7 @@ import { fetchJson, HttpError } from '../../lib/http';
 import { assess } from '../../lib/assessment';
 import { validateReport, directionClash } from '../../lib/reportValidator';
 import { generateReport, _resetKeyIndex } from '../../lib/gemini';
-import { buildTemplate } from '../../lib/template';
+import { buildTemplate, relevantHeadline } from '../../lib/template';
 import { LABELS } from '../../lib/config';
 import { createStore } from '../../lib/store';
 import * as pipeline from '../../lib/pipeline';
@@ -690,4 +690,25 @@ test('QA-24: 400 random series with random holidays and outages match the indepe
       else assert.ok(Math.abs(g - want) <= 0.01 + 1e-9, `case ${k} ${w} asOf ${asOf}: ${g} vs ${want}`);
     }
   }
+});
+
+// ------------------------------------------------------------------ follow-up: market context in S3
+test("QA-25: S3 quotes the week's relevant headline as context, never an unquotable one, and still validates", () => {
+  const heads = [
+    { title: 'Sell these stocks before Diwali, says broker', source: 'Spam Wire', date: '2026-12-04' },
+    { title: 'Fed signals pause as Wall Street rallies', source: 'Wire A', date: '2026-12-03' },
+    { title: 'Sensex and Nifty end the week higher', source: 'Wire B', date: '2026-12-04' },
+  ];
+  const facts: ReportFacts = { ...FACTS, headlines: heads };
+  const equity = must(facts.funds[0]);
+  const overseas = { ...equity, kind: 'overseas' as const };
+  assert.equal(relevantHeadline(equity, heads)?.source, 'Wire B');
+  assert.equal(relevantHeadline(overseas, heads)?.source, 'Wire A');
+  assert.equal(relevantHeadline(equity, [must(heads[0])]), null);
+  const t = buildTemplate(facts);
+  assert.match(
+    must(must(t.funds[0]).sentences[2]),
+    /the week's news included “Sensex and Nifty end the week higher” \(Wire B\)\.$/,
+  );
+  assert.deepEqual(validateReport(t, facts).violations, []);
 });

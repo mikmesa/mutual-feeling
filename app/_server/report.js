@@ -26,6 +26,7 @@ function normFundEntry(f) {
     benchmark: f.benchmark || {},
     category: {
       median: (catObj && catObj.median) || f.category_median || {},
+      mean: (catObj && catObj.mean) || f.category_mean || {},
       peerCount:
         catObj && catObj.peerCount != null ? catObj.peerCount : f.peerCount != null ? f.peerCount : null,
     },

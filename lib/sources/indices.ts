@@ -115,7 +115,7 @@ export async function getIndexSeries(
       label: cfg.label,
       kind: 'index_fund_nav',
       ref: { schemeCode: cfg.fund.code },
-      note: `${proxied}index fund NAV (${meta.name || cfg.fund.name}) used because Yahoo was unavailable.`,
+      note: `${proxied}measured with the NAV of ${meta.name || cfg.fund.name}, a fund that tracks it (Yahoo had no usable series).`,
       tried,
     };
   } catch (e) {

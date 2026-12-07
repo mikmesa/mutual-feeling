@@ -56,7 +56,7 @@
    "attribution": null,
    "lag_days": 0,
    "notes": {
-    "benchmarkLabel": "Nifty Smallcap 100",
+    "benchmarkLabel": "Nifty Smallcap 250",
     "benchmarkKind": "index_fund_nav",
     "peers": [
      900201,
@@ -65,8 +65,7 @@
      900203
     ],
     "caveats": [
-     "limited peer data",
-     "benchmark is a proxy"
+     "limited peer data"
     ]
    }
   },
@@ -228,7 +227,7 @@
    "attribution": null,
    "lag_days": 0,
    "notes": {
-    "benchmarkLabel": "Nifty Smallcap 100",
+    "benchmarkLabel": "Nifty Smallcap 250",
     "benchmarkKind": "index_fund_nav",
     "peers": [
      900201,
@@ -237,8 +236,7 @@
      900203
     ],
     "caveats": [
-     "limited peer data",
-     "benchmark is a proxy"
+     "limited peer data"
     ]
    }
   },
@@ -400,7 +398,7 @@
    "attribution": null,
    "lag_days": 0,
    "notes": {
-    "benchmarkLabel": "Nifty Smallcap 100",
+    "benchmarkLabel": "Nifty Smallcap 250",
     "benchmarkKind": "index_fund_nav",
     "peers": [
      900201,
@@ -409,8 +407,7 @@
      900203
     ],
     "caveats": [
-     "limited peer data",
-     "benchmark is a proxy"
+     "limited peer data"
     ]
    }
   },
@@ -572,7 +569,7 @@
    "attribution": null,
    "lag_days": 0,
    "notes": {
-    "benchmarkLabel": "Nifty Smallcap 100",
+    "benchmarkLabel": "Nifty Smallcap 250",
     "benchmarkKind": "index_fund_nav",
     "peers": [
      900201,
@@ -581,8 +578,7 @@
      900203
     ],
     "caveats": [
-     "limited peer data",
-     "benchmark is a proxy"
+     "limited peer data"
     ]
    }
   },
@@ -724,7 +720,7 @@
     "sentences": [
      "UTI Nifty 50 Index Fund was down 0.30% this week, up 1.87% over the past month and up 4.22% so far this year.",
      "Over the same week its benchmark Nifty 50 was down 0.30% and similar funds were down 0.31% (middle value of 6), so the fund's return was level with the benchmark and higher than similar funds.",
-     "This looks like a market-wide move, with the fund staying close to similar funds and the benchmark."
+     "This looks like a market-wide move, with the fund staying close to similar funds and the benchmark; the week's news included “Nifty ends week higher as banks gain” (Example Times)."
     ]
    },
    {
@@ -732,15 +728,15 @@
     "sentences": [
      "HDFC Mid Cap Fund was down 0.12% this week, up 3.45% over the past month and up 9.94% so far this year.",
      "Over the same week its benchmark Nifty Midcap 150 was down 0.23% and similar funds were down 0.09% (middle value of 5), so the fund's return was higher than the benchmark and lower than similar funds.",
-     "This looks like a market-wide move, with the fund staying close to similar funds and the benchmark."
+     "This looks like a market-wide move, with the fund staying close to similar funds and the benchmark; the week's news included “Nifty ends week higher as banks gain” (Example Times)."
     ]
    },
    {
     "code": 118778,
     "sentences": [
      "Nippon India Small Cap Fund was down 0.78% this week, up 1.90% over the past month and down 5.08% so far this year.",
-     "Over the same week its benchmark Nifty Smallcap 100 was down 0.28%, so the fund's return was lower than the benchmark, with limited peer data.",
-     "There is not enough peer data to tell what drove this week's move (data note: limited peer data; benchmark is a proxy)."
+     "Over the same week its benchmark Nifty Smallcap 250 was down 0.28%, so the fund's return was lower than the benchmark, with limited peer data.",
+     "There is not enough peer data to tell what drove this week's move (data note: limited peer data); the week's news included “Nifty ends week higher as banks gain” (Example Times)."
     ]
    },
    {
@@ -748,7 +744,7 @@
     "sentences": [
      "HDFC Short Term Fund was up 0.14% this week, up 0.60% over the past month and up 5.78% so far this year.",
      "Over the same week its benchmark Nifty Short Duration Debt Index was up 0.14% and similar funds were up 0.14% (middle value of 5), so the fund's return was level with the benchmark and level with similar funds.",
-     "This looks like a market-wide move, with the fund staying close to similar funds and the benchmark (data note: benchmark is the category median)."
+     "This looks like a market-wide move, with the fund staying close to similar funds and the benchmark (data note: benchmark is the category median); the week's news included “RBI keeps repo rate unchanged” (Daily Ledger)."
     ]
    },
    {

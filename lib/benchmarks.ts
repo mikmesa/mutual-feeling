@@ -174,9 +174,10 @@ export function resolveBenchmark(
   if (cat === 'large cap fund') return indexFundBenchmark('NIFTY50', fund);
   if (cat === 'mid cap fund') return indexFundBenchmark('MIDCAP150', fund);
   if (cat === 'small cap fund')
+    // Nifty Smallcap 250 TRI is the AMFI tier-1 benchmark for small-cap funds (Nippon India Small Cap's
+    // stated benchmark), so it is the fund's benchmark. Smallcap 100 appears in the weekly market strip.
     return indexFundBenchmark('SMALLCAP250', fund, {
-      label: 'Nifty Smallcap 100',
-      note: 'Nifty Smallcap 250 used as the proxy for Smallcap 100 (no Smallcap 100 index fund or usable public series).',
+      note: 'Nifty Smallcap 250 is the stated (tier-1) benchmark for small-cap funds.',
     });
   if (cat === 'short duration fund')
     return {

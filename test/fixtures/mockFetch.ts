@@ -66,8 +66,11 @@ interface MfapiJson {
   status: string;
 }
 
+// The Nifty Smallcap 100 ETF (153837) is served from the synthetic small-cap index series.
+const ALIASES: Readonly<Record<string, string>> = { '153837': '147623' };
+
 export function mfapiJson(data: Synthetic, code: string, { upTo }: { upTo?: string } = {}): MfapiJson | null {
-  const s = data.schemes[code];
+  const s = data.schemes[code] ?? data.schemes[ALIASES[code] ?? ''];
   if (!s) return null;
   const pts = data.days
     .map((d, i) => ({ d, nav: s.navs[i] ?? 0 }))

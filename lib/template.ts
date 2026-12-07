@@ -3,7 +3,7 @@
 
 import { FOOTER } from './config';
 import { relationOfFact } from './attribution';
-import type { FundFact, ReportDraft, ReportFacts } from './types';
+import type { FundFact, HeadlineFact, ReportDraft, ReportFacts } from './types';
 
 const pct = (x: number): string => `${Math.abs(x).toFixed(2)}%`;
 const pts = (x: number | null | undefined): string => Math.abs(x ?? 0).toFixed(2);
@@ -24,8 +24,39 @@ function caveatText(f: FundFact): string {
   return c.length > 0 ? ` (data note: ${c.join('; ')})` : '';
 }
 
-/** The three sentences for one fund, built only from numbers in the fact. */
-export function fundSentences(f: FundFact): [string, string, string] {
+// Which of the week's headlines is relevant to a fund, by the kind of market it invests in. A match is
+// quoted as what was in the news that week; it is never presented as the cause of the move.
+const TOPICS: Readonly<Record<string, RegExp>> = {
+  overseas: /\b(US|U\.S\.|Fed|Federal Reserve|Wall Street|Nasdaq|S&P|Dow|dollar|Treasury|global|tariffs?)\b/i,
+  debt: /\b(RBI|repo|bonds?|yields?|interest rates?|rate cut|rate hike|inflation|liquidity|G-?secs?|MPC)\b/i,
+  equity:
+    /\b(Sensex|Nifty|stocks?|equit(y|ies)|share market|stock market|markets?|FIIs?|FPIs?|RBI|rupee|GDP|inflation)\b/i,
+};
+// Headlines that would read as advice or use banned words are never quoted.
+const UNQUOTABLE =
+  /\b(buy|sell|selling|redeem|switch|exit|recommend|should|alpha|beta|expense ratio|TER|CAGR|draw-?downs?|invest more)\b/i;
+
+/** The most recent quotable headline relevant to this fund's kind of market, or null. */
+export function relevantHeadline(f: FundFact, headlines: readonly HeadlineFact[] = []): HeadlineFact | null {
+  const re =
+    TOPICS[f.kind === 'overseas' ? 'overseas' : f.kind === 'debt' ? 'debt' : 'equity'] ?? TOPICS.equity;
+  const ok = headlines.filter(
+    (h) =>
+      h.title.length > 10 &&
+      h.title.length < 160 &&
+      re?.test(h.title) &&
+      !UNQUOTABLE.test(h.title) &&
+      !/[“”"]/.test(h.title),
+  );
+  ok.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+  return ok[0] ?? null;
+}
+
+/** The three sentences for one fund, built only from numbers in the fact (and, in S3, one quoted headline). */
+export function fundSentences(
+  f: FundFact,
+  headlines: readonly HeadlineFact[] = [],
+): [string, string, string] {
   const r = f.returns;
   const name = f.shortName || f.name;
   const s1 = `${name} was ${move(r.wow)} this week, ${move(r.mom)} over the past month and ${move(r.ytd)} so far this year.`;
@@ -74,13 +105,15 @@ export function fundSentences(f: FundFact): [string, string, string] {
   else if (a.class === 'broad_market')
     s3 = `This looks like a market-wide move, with the fund staying close to similar funds and the benchmark`;
   else s3 = "There is not enough peer data to tell what drove this week's move";
-  return [s1, s2, `${s3}${caveatText(f)}.`];
+  const h = relevantHeadline(f, headlines);
+  const news = h ? `; the week's news included “${h.title}” (${h.source})` : '';
+  return [s1, s2, `${s3}${caveatText(f)}${news}.`];
 }
 
 export function buildTemplate(facts: ReportFacts): ReportDraft & { footer: string } {
   const funds = facts.funds.map((f) => ({
     schemeCode: f.schemeCode,
-    sentences: fundSentences(f),
+    sentences: fundSentences(f, facts.headlines ?? []),
   }));
   const a = facts.assessment;
   return {

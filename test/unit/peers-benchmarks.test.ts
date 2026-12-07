@@ -211,8 +211,8 @@ test('resolveBenchmark: regular plans get regular-plan proxies', () => {
 
 test('resolveBenchmark: fallback notes for small cap, short duration, overseas and unknown categories', () => {
   const sc = resolveBenchmark({ code: 4, name: 'S', canonicalCategory: 'small cap fund', plan: 'direct' });
-  assert.equal(sc.label, 'Nifty Smallcap 100');
-  assert.match(sc.note, /Nifty Smallcap 250 used as the proxy for Smallcap 100/);
+  assert.equal(sc.label, 'Nifty Smallcap 250');
+  assert.match(sc.note, /stated \(tier-1\) benchmark/);
   assert.equal(schemeCodeOf(sc.ref), 147623);
 
   const sd = resolveBenchmark({

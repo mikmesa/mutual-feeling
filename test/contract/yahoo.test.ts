@@ -99,6 +99,6 @@ test('yahoo mutated: too few usable points throws and falls through to the mfapi
   ]);
   const r = await getIndexSeries('NIFTY50', { fetchImpl: f });
   assert.strictEqual(r.kind, 'index_fund_nav');
-  assert.match(r.note, /Yahoo was unavailable/);
+  assert.match(r.note, /Yahoo had no usable series/);
   assert.ok(must(r.tried).length >= 1);
 });
