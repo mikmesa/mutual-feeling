@@ -24,13 +24,13 @@ All write journeys ran on the in-memory sample store (`DEMO_FIXTURE=1`).
 
 | | Count |
 |---|---|
-| Automated tests executed (unit, contract, security, integration, smoke) | **281** |
-| Passed | **278** |
+| Automated tests executed (unit, contract, security, integration, smoke) | **295** (281 at the audit; 14 added in the follow-up, section I) |
+| Passed | **292** |
 | Failed | **0** |
 | Blocked / skipped | **3**: real-Postgres contract and migration tests need `TEST_DATABASE_URL` (a disposable database). Covered in part by the live read-only RLS check in section E. |
 | New adversarial regression tests from this audit | **37** in `test/unit/qa-audit.test.ts` and **3** in `test/security/proxy-modes.test.ts`, all passing |
-| End-to-end browser tests (Playwright, sample data) | **23 / 23 passed**, including phone width (412 px) overflow and axe WCAG 2.2 AA on 9 pages |
-| Independent financial recalculations against production | **30 / 30 match**: 15 fund returns, 12 benchmark returns, 3 peer medians (one only after the point-in-time explanation in C) |
+| End-to-end browser tests (Playwright, sample data) | **24 / 24 passed** (23 at the audit, plus the edit log), including phone width (412 px) overflow and axe WCAG 2.2 AA on 9 pages |
+| Independent financial recalculations against production | **30 / 30 match** at the audit (15 fund returns, 12 benchmark returns, 3 peer medians). Follow-up: **180 / 180** history values (12 weeks × 5 funds × 3 windows) and **87 / 87** cached peer values, recomputed in Python from raw MFAPI data (section I) |
 | Lint / typecheck / production build | clean / clean / succeeds |
 
 **Overall health.** The core financial engine is correct.
@@ -49,6 +49,7 @@ The audit found and fixed:
 - **P0-2:** because the site is public with no sign-in (the owner's explicit choice), anyone with the link can change the fund list, benchmarks, SIP amounts and journal entries.
 - A one-setting fix is built and tested: `APP_PASSCODE` + `PUBLIC_READS=1` keeps reading public and locks changes to the owner.
 - It is **not switched on**. On 7 Dec 2026, after this audit, the owner decided to keep the site publicly editable. This is recorded as an **accepted risk**, not a fixed defect.
+- Since then, every change made through the site is recorded in a public **edit log** (`/edits`), and nothing entered on the site is labelled as Meera's own. Tampering is now visible, though still not prevented (section I).
 
 ---
 
@@ -245,9 +246,9 @@ The results below are from checks run after this audit's deploy. See the final s
 
 ## G. Remaining limitations (candid)
 
-1. **Anyone can edit (P0-2).** The owner has chosen to keep it that way. Any report can be wrong if someone changes the inputs, and nothing records who did.
+1. **Anyone can edit (P0-2).** The owner has chosen to keep it that way. Any report can be wrong if someone changes the inputs. Changes are now recorded in the edit log (when, what, result, approximate place, device), but the log cannot say *who* made a change, and it does not undo anything.
 2. **Gemini is off in production.** Reports are template text: accurate, but plain.
-3. **No scheduled run has executed yet.** The cron is configured, but there is no evidence of a successful unattended run.
+3. **No scheduled run has been observed yet.** The cron route works when called with the production secret (follow-up, section I), but Vercel's own scheduler has not yet fired one; the first is due 01:00 IST on 8 Dec 2026. `/api/health` now reports `dailyStale` / `weeklyStale`, so a silent failure is visible.
 4. **Benchmarks are proxies.**
    - Index-fund NAVs are used instead of TRI indices, so tracking error and expenses are included.
    - Smallcap 100 is proxied by Smallcap 250.
@@ -255,10 +256,10 @@ The results below are from checks run after this audit's deploy. See the final s
    - The short-duration debt fund is compared with its category median.
 5. **Peer medians have biases:** an alphabetical cap of 40, survivorship bias and equal weighting (section C).
 6. **Debt and international context is limited.** The rules apply wider or narrower bands per fund type (tested). There are no yield-curve or currency series, so the report cannot explain *why* debt or overseas funds moved, and it is now forbidden to guess.
-7. **No database lock.** Overlapping runs are limited by the cooldown and are idempotent, but not strictly serialised.
+7. **No database lock.** A run is refused while another of the same kind is running, and runs are idempotent, but two requests in the same instant could still both start.
 8. **The 3 database contract tests were not executed** (no disposable `TEST_DATABASE_URL`). Live RLS was checked by SQL instead.
-9. **No strict Content Security Policy** yet.
-10. **Holiday calendar.** Holidays are handled by "last NAV on or before" plus a gap limit, not by an NSE holiday calendar. A gap longer than 5 days in a week window gives "not available" rather than a number, by design.
+9. **Partial Content Security Policy.** Framing, plugins, `<base>` and form targets are locked; scripts and styles are not, because antd and Next inject inline code (a strict CSP needs nonces).
+10. **Holiday calendar.** Holidays are handled by "last NAV on or before" plus a gap limit, not by an NSE holiday calendar. A gap longer than 5 days in a week window gives "not available" rather than a number, by design. Checked against 20 years of real NAV history (section I): the limit never blanks a real window.
 
 ---
 
@@ -278,8 +279,8 @@ The grade was first given as "Ready for demonstration". It was revised after a d
 **What blocks a higher grade:**
 
 - P0-2, public writes, accepted by the owner. Enabling `PUBLIC_READS` with `APP_PASSCODE` would close it whenever that decision changes.
-- No observed successful scheduled run.
-- Gemini has not been exercised live.
+- No observed scheduled run (the route itself works; the first scheduled run is due 01:00 IST, 8 Dec 2026).
+- Gemini has not been exercised live (needs a key from the owner).
 
 ---
 
@@ -304,3 +305,48 @@ These were run against the production deployment of commit `04a445c` (GitHub `mi
 | Journeys B and D (add, edit, remove) | Playwright on sample data (not production, to protect real data) | Passed |
 
 The final commit (this report and the QA-21 caption fix) was deployed after these checks. It changes only CSS and documentation.
+
+---
+
+## I. Follow-up: fixing the devil's-advocate criticisms (7 Dec 2026)
+
+After the audit the owner asked for the weaknesses raised in the devil's-advocate review to be fixed. What was done, and how it was checked:
+
+| Criticism | Change | Evidence |
+|---|---|---|
+| Anyone can edit and nothing records it (P0-2) | Edit log of every write made through the site: action, time, result (including refused attempts), approximate place from Vercel's network headers, device label. A truncated address (IPv4 /24, IPv6 /48) is stored for investigation but never shown or returned by `/api/edits`. Free text (notes, reasons, CSV) is stored only as its length. Kept one year. Linked from every page footer and the Funds page. | `test/unit/edit-log.test.ts` (7), e2e test; live: two production runs appear on `/edits` with place and device, no address |
+| Entries made on the site were labelled "Meera" | Labelled "Added on the site" / "confirmed on the site" | smoke and e2e tests updated |
+| The 10-minute cooldown could block Meera after a failed run | Refused only while a run of the same kind is still in progress, or after 4 runs of that kind in an hour. A finished or failed run never blocks a retry. | `test/unit/runs-guard.test.ts`; live: a second backfill right after the first was accepted |
+| Runs killed by the 300 s limit stayed "running" forever | Rows still running after 15 minutes are closed as errors when the next run starts | `runs-guard.test.ts` |
+| Stale peer values cached before QA-09 were still served | Only complete (lag 0) cache entries are used; older ones are refetched | `peers-benchmarks.test.ts`; production has 2 such rows, now ignored |
+| Snapshots did not record which calculation made them | `calcVersion` stored in every snapshot | All 60 production snapshots show `calc-2026.12.2` after the re-run backfill |
+| Validator could reject honest caveats | "due to limited peer data", "because of a market holiday" and "exit load" are allowed; market causation ("due to rising bond yields") and exit advice still rejected | QA-23 in `qa-audit.test.ts` |
+| Calculation tests used hand-picked cases | 400 random series with random holidays and outages compared with an independent oracle (seeded, reproducible) | QA-24 |
+| Gap limits were a guess | Scanned real MFAPI history for 7 schemes (2006–2026): longest gap between NAVs 6 days (Oct 2014), largest base gap actually used 3 days, so limits of 5/7/7 never blank a real window. The only blanks are YTD on a 1 January with no new-year NAV yet, which is correct. | one-off script, results here |
+| No CSP; health said "neon"; "up 0.00%" | Partial CSP (see G9); health shows `database: supabase (postgres)` and freshness flags; template says "flat at 0.00%" | live headers and `/api/health` checked |
+| Nothing stopped a broken build from deploying | Vercel build runs lint, typecheck and 248 unit and access-mode tests before `next build` | Vercel build log for `dpl_6JLKq5RyDJG7piuNudpgKzodn7xU` shows the gate running and passing |
+
+**Production actions (all additive or derived data):**
+
+- Created table `mf.edit_log`: RLS on, owner `mf_app`, no policies, no anon/authenticated access (checked by SQL).
+- Deployed commit `c5e31bd` (Vercel `dpl_6JLKq5RyDJG7piuNudpgKzodn7xU`, READY).
+- Called `/api/cron/daily` with the production secret: 200, 5 funds saved.
+- Re-ran the 12-week backfill: 12 weeks, no errors. The 4 Dec report was not changed.
+
+**Independent re-verification after the backfill (Python, no shared code with `lib/`):**
+
+- **180 / 180** values match: 12 weeks × 5 funds × WoW, MoM, YTD.
+  - A first pass showed 10 mismatches, all in the week ending 2 Oct 2026, a market holiday (Gandhi Jayanti).
+  - The cause was the check script, not the app: the script measured windows from the calendar Friday, while the app measures from the fund's last NAV date (Thursday), as `docs/ANALYTICS_METHODOLOGY.md` documents.
+  - With the documented convention all 180 match exactly. The convention is defensible but worth knowing: in a holiday week, "this week" runs Thursday to Thursday.
+- **87 / 87** cached peer values match: 29 randomly sampled peers × 3 windows, including a new fund correctly showing no YTD.
+
+**Still needs the owner:**
+
+- A Gemini API key, for a live shadow test of the AI layer.
+- GitHub `workflow` scope (`gh auth refresh -s workflow`), so the CI workflow file can be pushed.
+- Connecting Vercel auto-deploy to the GitHub repository. Deploys are currently triggered by hand; the new build gate applies either way.
+- Write protection, if the decision on P0-2 changes: set `APP_PASSCODE` and `PUBLIC_READS=1`.
+
+**Grade:** unchanged, **NOT READY** for unsupervised use under the audit's rubric. P0-2 is still open by choice: it is now visible, but not prevented. Everything else raised in the review has been fixed or measured.
+
