@@ -1,7 +1,7 @@
 # Analytics methodology
 
 All arithmetic is in code (`lib/`), deterministic and unit tested. Gemini never calculates.
-Versions: `calc-2026.12.1`, `rules-2026.12.1` (stamped on each stored report).
+Versions: `calc-2026.12.2`, `rules-2026.12.2` (the audit changes; reports written before 7 Dec 2026 carry `.1`) (stamped on each stored report).
 
 ## Dates
 - `asOf` = date of the fund's latest NAV. A NAV "on or before" date d is the last NAV dated ≤ d, so weekends

@@ -1532,10 +1532,20 @@ button.solid-btn {
   }
 }
 
-.wrap h3 {
+.wrap h3:not(.market-headlines-label):not(.fund-name) {
   font-family: var(--display);
   font-weight: 600;
   font-size: 24px;
   letter-spacing: 0;
   color: var(--navy);
+}
+
+/* Small caption labels (headlines, what changed) stay small UI labels, not display headings. */
+.wrap h3.market-headlines-label {
+  font-family: var(--font);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
