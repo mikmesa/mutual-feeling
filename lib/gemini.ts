@@ -25,6 +25,113 @@ const KEY_NAMES = ['GOOGLE_GEMINI_KEY', 'GOOGLE_GEMINI_KEY_2', 'GOOGLE_GEMINI_KE
 // key is tried too; 400 is a problem with the request and would fail on every key.
 const RETRY_STATUS: ReadonlySet<number> = new Set([401, 403, 408, 429, 500, 502, 503, 504]);
 const DEFAULT_MODEL = 'gemini-flash-latest';
+// Gemini through OpenRouter, for when no Google AI Studio key is available. Same model family, same prompt,
+// same validator and template fallback; only the transport differs.
+const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
+const DEFAULT_OPENROUTER_MODEL = 'google/gemini-3.7-flash';
+
+/** 'google' when a Google key is set, else 'openrouter' when an OpenRouter key is set, else null. */
+export function llmRoute(env: Env = process.env): 'google' | 'openrouter' | null {
+  if (geminiKeys(env).length > 0) return 'google';
+  return (env.OPENROUTER_API_KEY || '').trim() ? 'openrouter' : null;
+}
+
+/** The model that will write the report on the active route. */
+export function activeModel(env: Env = process.env): string {
+  return llmRoute(env) === 'openrouter'
+    ? env.OPENROUTER_MODEL || DEFAULT_OPENROUTER_MODEL
+    : env.GEMINI_MODEL || DEFAULT_MODEL;
+}
+
+/** Gemini's OpenAPI-style schema as standard JSON Schema (for OpenRouter's response_format). */
+export function toJsonSchema(s: GeminiSchema): Record<string, unknown> {
+  const out: Record<string, unknown> = { type: s.type.toLowerCase() };
+  if (s.enum) out.enum = [...s.enum];
+  if (s.items) out.items = toJsonSchema(s.items);
+  if (s.properties) {
+    out.properties = Object.fromEntries(Object.entries(s.properties).map(([k, v]) => [k, toJsonSchema(v)]));
+    out.required = [...(s.required ?? Object.keys(s.properties))];
+    out.additionalProperties = false;
+  }
+  return out;
+}
+
+const openRouterSchema = z.object({
+  choices: z.array(z.object({ message: z.object({ content: z.string().nullish() }).optional() })).optional(),
+  error: z
+    .object({ message: z.string().optional(), code: z.union([z.number(), z.string()]).optional() })
+    .optional(),
+});
+
+async function callOpenRouter({
+  key,
+  model,
+  systemPrompt,
+  prompt,
+  schema,
+  fetchImpl,
+  timeoutMs,
+  noReasoning = true,
+}: {
+  key: string;
+  model: string;
+  systemPrompt: string;
+  prompt: string;
+  schema: GeminiSchema;
+  fetchImpl: FetchLike;
+  timeoutMs: number;
+  noReasoning?: boolean;
+}): Promise<string> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => {
+    ctrl.abort();
+  }, timeoutMs);
+  try {
+    const res = await fetchImpl(OPENROUTER_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${key}`,
+        'X-Title': 'Mutual Feeling',
+      },
+      body: JSON.stringify({
+        model,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: prompt },
+        ],
+        response_format: {
+          type: 'json_schema',
+          json_schema: { name: 'saturday_report', strict: true, schema: toJsonSchema(schema) },
+        },
+        temperature: 0.2,
+        // No thinking: rephrasing computed facts needs none, and it keeps the call well inside the timeout.
+        // Some models refuse this (HTTP 400); the caller then retries once without it.
+        ...(noReasoning ? { reasoning: { enabled: false } } : {}),
+      }),
+      signal: ctrl.signal,
+    });
+    if (!res.ok)
+      throw new GeminiError(`OpenRouter HTTP ${res.status}`, {
+        status: res.status,
+        retryable: [408, 429, 500, 502, 503, 504].includes(res.status),
+      });
+    const parsed = openRouterSchema.safeParse(await res.json());
+    if (!parsed.success) throw new GeminiError('OpenRouter returned an unexpected shape');
+    if (parsed.data.error)
+      throw new GeminiError(`OpenRouter error: ${parsed.data.error.message ?? 'unknown'}`);
+    const text = parsed.data.choices?.[0]?.message?.content;
+    if (!text) throw new GeminiError('OpenRouter returned no text');
+    return text;
+  } catch (e) {
+    if (e instanceof GeminiError) throw e;
+    if (e instanceof Error && e.name === 'AbortError')
+      throw new GeminiError('OpenRouter timeout', { retryable: true });
+    throw new GeminiError(errorMessage(e), { retryable: true });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 /** A failed Gemini call. retryable decides whether the next key is tried. */
 export class GeminiError extends Error {
@@ -208,7 +315,37 @@ export async function callGemini(
   }: GeminiCallOptions = {},
 ): Promise<GeminiCallResult> {
   const keys = geminiKeys(env);
-  if (keys.length === 0) throw new GeminiError('no GOOGLE_GEMINI_KEY set', { skipped: true });
+  if (keys.length === 0) {
+    const orKey = (env.OPENROUTER_API_KEY || '').trim();
+    if (!orKey) throw new GeminiError('no GOOGLE_GEMINI_KEY or OPENROUTER_API_KEY set', { skipped: true });
+    const model = activeModel(env);
+    const tried: GeminiTry[] = [];
+    const args = {
+      key: orKey,
+      model,
+      systemPrompt: systemPrompt || SYSTEM_PROMPT,
+      prompt,
+      schema: schema ?? RESPONSE_SCHEMA,
+      fetchImpl,
+      timeoutMs,
+    };
+    try {
+      let text: string;
+      try {
+        text = await callOpenRouter(args);
+      } catch (e) {
+        if (!(e instanceof GeminiError && e.status === 400)) throw e;
+        tried.push({ slot: 1, error: `${e.message} with reasoning off; retried with the model's default` });
+        text = await callOpenRouter({ ...args, noReasoning: false });
+      }
+      return { json: parseJson(text), model, keySlot: 1, tried };
+    } catch (e) {
+      const err = e instanceof GeminiError ? e : new GeminiError(errorMessage(e));
+      tried.push({ slot: 1, error: err.message });
+      err.tried = tried;
+      throw err;
+    }
+  }
   const model = env.GEMINI_MODEL || DEFAULT_MODEL;
   const body: GenerateBody = {
     systemInstruction: { parts: [{ text: systemPrompt || SYSTEM_PROMPT }] },
@@ -283,7 +420,7 @@ export async function generateReport(
     timeoutMs,
   }: { env?: Env; fetchImpl?: FetchLike; timeoutMs?: number } = {},
 ): Promise<GeneratedReport> {
-  const model = env.GEMINI_MODEL || DEFAULT_MODEL;
+  const model = activeModel(env);
   const attempts: GeminiAttempt[] = [];
   let prompt = `FACTS:\n${JSON.stringify(facts)}`;
   let error: string | null = null;

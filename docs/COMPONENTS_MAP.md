@@ -73,12 +73,12 @@ flowchart LR
 | | Attribution | `lib/attribution.ts` | Splits each move into market, segment and fund-specific parts. |
 | | Assessment | `lib/assessment.ts`, `lib/rules.ts`, `lib/config.ts` | Deterministic label: No action needed / One fund worth watching / Consider reviewing your allocation. Missing or stale data makes the reason start "Inconclusive" instead of reassuring. Same facts give the same answer. |
 | | Pipeline | `lib/pipeline.ts` | Orchestrates daily, weekly and backfill runs; idempotent; records each run. |
-| Gemini | Report writer | `lib/gemini.ts` | Rewrites computed facts as plain sentences. Cannot set the label or numbers. |
+| Gemini | Report writer | `lib/gemini.ts` | Rewrites computed facts as plain sentences. Cannot set the label or numbers. Reached directly with `GOOGLE_GEMINI_KEY`, or through OpenRouter (`OPENROUTER_API_KEY`, default model `google/gemini-3.7-flash`). |
 | | Validator and fallback | `lib/reportValidator.ts`, `lib/template.ts` | Rejects any number not in the facts, advice and causal claims; after two failures the template is used. |
 | Supabase | Storage | `db/schema.sql`, `lib/store/index.ts` | Tables `funds`, `nav_daily`, `weekly_snapshots`, `reports`, `runs`, `peer_returns`, `edit_log` and decision-support tables. RLS on, no public access; only the server role reads or writes. |
 
 ## What is live and what is not
 
 - **Live:** real NAVs, returns, benchmarks, category medians, attribution, the deterministic label, Supabase storage, scheduled routes, fund management, edit log.
-- **Gemini:** integrated and tested with mocked responses, but **no API key is set in production**. Reports are written by the checked template until a key is added (`GOOGLE_GEMINI_KEY` in Vercel).
+- **Gemini:** integrated and tested with mocked responses (Google directly or through OpenRouter). It runs in production once `GOOGLE_GEMINI_KEY` or `OPENROUTER_API_KEY` is set in Vercel; until then the checked template writes the report.
 - **Telegram:** optional; not configured.

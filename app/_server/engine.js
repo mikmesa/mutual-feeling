@@ -2,7 +2,7 @@
 import storeLib from '../../lib/store/index';
 import pipeline from '../../lib/pipeline';
 import { createFixtureStore, fixturePreview } from './fixtureStore';
-import { geminiKeys } from '../../lib/gemini';
+import { llmRoute } from '../../lib/gemini';
 
 export function isDemo() {
   return process.env.DEMO_FIXTURE === '1';
@@ -57,7 +57,7 @@ export function summarizeRun(r) {
   // QA-15: a finished job can still have quietly degraded. Say so instead of a plain success message.
   const warnings = [];
   if (r.telegram && r.telegram.error) warnings.push('The Telegram message could not be sent.');
-  if (r.report && r.report.generator === 'template' && geminiKeys(process.env).length > 0)
+  if (r.report && r.report.generator === 'template' && llmRoute(process.env) !== null)
     warnings.push('The AI writer was unavailable, so the plain template wrote the report.');
   if (Array.isArray(r.saved) && r.saved.length === 0 && !out.failed)
     warnings.push('No new prices were saved.');

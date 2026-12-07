@@ -712,3 +712,68 @@ test("QA-25: S3 quotes the week's relevant headline as context, never an unquota
   );
   assert.deepEqual(validateReport(t, facts).violations, []);
 });
+
+// ------------------------------------------------------------------ follow-up: Gemini through OpenRouter
+test('QA-26: with only OPENROUTER_API_KEY, Gemini is called through OpenRouter and its checked words are used', async () => {
+  let sent: { url: string; auth: string | null; body: Record<string, unknown> } | null = null;
+  const fetchImpl = async (
+    url: string,
+    init?: { headers?: Record<string, string>; body?: string },
+  ): Promise<HttpResponse> => {
+    sent = {
+      url,
+      auth: init?.headers?.Authorization ?? null,
+      body: JSON.parse(init?.body ?? '{}') as Record<string, unknown>,
+    };
+    return response(200, { choices: [{ message: { content: JSON.stringify(goodDraft()) } }] });
+  };
+  const r = await generateReport(FACTS, { env: { OPENROUTER_API_KEY: 'test-or-key' }, fetchImpl });
+  assert.equal(r.generator, 'gemini');
+  assert.equal(r.model, 'google/gemini-3.7-flash');
+  const s = must(sent as { url: string; auth: string | null; body: Record<string, unknown> } | null);
+  assert.equal(s.url, 'https://openrouter.ai/api/v1/chat/completions');
+  assert.equal(s.auth, 'Bearer test-or-key');
+  assert.equal(s.body.model, 'google/gemini-3.7-flash');
+  assert.match(JSON.stringify(s.body.response_format), /"type":"json_schema"/);
+  assert.match(JSON.stringify(s.body.messages), /You write a short Saturday note/);
+});
+
+test('QA-26: an OpenRouter failure (bad key, no credit) falls back to the checked template', async () => {
+  for (const status of [401, 402, 503]) {
+    const r = await generateReport(FACTS, {
+      env: { OPENROUTER_API_KEY: 'bad' },
+      fetchImpl: async () => response(status, { error: { message: 'nope' } }),
+    });
+    assert.equal(r.generator, 'template', `status ${status}`);
+    assert.match(String(r.error), new RegExp(`OpenRouter HTTP ${status}`));
+  }
+});
+
+test('QA-26: a Google key wins over OpenRouter when both are set', async () => {
+  const urls: string[] = [];
+  await generateReport(FACTS, {
+    env: { GOOGLE_GEMINI_KEY: 'g', OPENROUTER_API_KEY: 'o' },
+    fetchImpl: async (u: string) => {
+      urls.push(u);
+      return response(500, {});
+    },
+  });
+  assert.ok(urls.length > 0 && urls.every((u) => u.includes('generativelanguage.googleapis.com')));
+});
+
+test('QA-26: a 400 for "reasoning off" is retried once without it', async () => {
+  const bodies: Record<string, unknown>[] = [];
+  const r = await generateReport(FACTS, {
+    env: { OPENROUTER_API_KEY: 'k' },
+    fetchImpl: async (_u: string, init?: { body?: string }) => {
+      bodies.push(JSON.parse(init?.body ?? '{}') as Record<string, unknown>);
+      return bodies.length === 1
+        ? response(400, { error: { message: 'Reasoning is mandatory for this endpoint' } })
+        : response(200, { choices: [{ message: { content: JSON.stringify(goodDraft()) } }] });
+    },
+  });
+  assert.equal(r.generator, 'gemini');
+  assert.equal(bodies.length, 2);
+  assert.ok('reasoning' in must(bodies[0]));
+  assert.equal('reasoning' in must(bodies[1]), false);
+});

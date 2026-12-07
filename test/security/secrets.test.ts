@@ -91,8 +91,8 @@ test('.env.example holds names only, no values', () => {
   for (const [i, line] of fs.readFileSync(f, 'utf8').split('\n').entries()) {
     const m = /^([A-Z0-9_]+)=(.*)$/.exec(line);
     if (!m) continue;
-    // GEMINI_MODEL is a public model name, not a credential.
-    if (m[1] === 'GEMINI_MODEL') continue;
+    // Model names are public, not credentials.
+    if (m[1] === 'GEMINI_MODEL' || m[1] === 'OPENROUTER_MODEL') continue;
     assert.strictEqual(must(m[2]).trim(), '', `.env.example:${i + 1} must be empty`);
   }
 });

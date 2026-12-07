@@ -21,6 +21,8 @@ export interface Env {
   readonly GOOGLE_GEMINI_KEY?: string;
   readonly GOOGLE_GEMINI_KEY_2?: string;
   readonly GOOGLE_GEMINI_KEY_3?: string;
+  readonly OPENROUTER_API_KEY?: string;
+  readonly OPENROUTER_MODEL?: string;
   readonly GEMINI_MODEL?: string;
   readonly TELEGRAM_BOT_TOKEN?: string;
   readonly TELEGRAM_CHAT_ID?: string;
