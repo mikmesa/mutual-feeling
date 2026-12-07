@@ -2,7 +2,7 @@
 
 A personal mutual fund intelligence system for India: it explains what happened to each fund this week, compares it
 with the right benchmark and similar funds, tells market moves from fund-specific ones, and gives one calm,
-rule-based answer. Built on the original `meera-mf-tracker` engine. Product, architecture, data, methodology,
+rule-based answer. Built on the original `meera-mf-tracker` engine, used with its author's permission. Product, architecture, data, methodology,
 security, test, deployment and limitation docs are in [docs/](docs/) (start with
 [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
