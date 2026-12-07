@@ -350,3 +350,12 @@ After the audit the owner asked for the weaknesses raised in the devil's-advocat
 
 **Grade:** unchanged, **NOT READY** for unsupervised use under the audit's rubric. P0-2 is still open by choice: it is now visible, but not prevented. Everything else raised in the review has been fixed or measured.
 
+
+### Alignment pass against the problem statement (7 Dec 2026)
+
+- **Market events in each fund's third sentence.** S3 now ends with the most relevant headline from the report's own week, matched by fund type (Indian market news for equity, RBI and rates for debt, US news for overseas). It is written as "the week's news included …", never as a cause, because the data cannot prove causation. Gemini gets the same instruction.
+- **Smallcap 100.** The market strip now measures Nifty Smallcap 100 with a real Smallcap 100 series (Zerodha Nifty Smallcap 100 ETF NAV, 153837), not Smallcap 250. Small-cap funds are compared with their stated benchmark, Nifty Smallcap 250 TRI, labelled as such.
+- **Category average.** Shown beside the median (the median stays the comparison used by the rules).
+- **Badge consistency.** A fund that did worse than both comparators is tagged "Behind both", not "Market-wide".
+- **Regenerated 4 Dec report:** label changed from "Consider reviewing your allocation" to **"One fund worth watching"**. The overseas fund's peer YTD median is now 5.01% (was 6.55%, which included stale peer values removed by the cache fix), so its YTD gap is −1.74 points, inside the 3-point limit. Recomputed independently in Python from the stored 40-peer list: weekly median 1.17%, YTD median 5.01%, average 1.40% / 5.12%, all matching production.
+- **Gemini:** still not live. The key supplied on 7 Dec was an OpenRouter key and OpenRouter rejected it (401 "User not found").
